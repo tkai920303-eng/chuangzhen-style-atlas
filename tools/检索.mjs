@@ -8,7 +8,7 @@
 //
 //   选项：
 //     --cat=分类名     按分类精确过滤（分类名从 --list-cats 拿）
-//     --source=来源    按来源过滤：local / atlas / motion-prompt / web
+//     --source=来源    按来源过滤：local / atlas / motion-prompt / web / sakuga-vfx
 //     --limit=N        最多输出 N 条（默认 20）
 //     --json           输出 JSON（便于脚本消费）
 //     --full           输出完整 prompt（默认只截断到 160 字）

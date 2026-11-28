@@ -18,7 +18,7 @@ console.log('=== 1. 产出文件 ===');
 console.log(`  布局：${P.layout}（根目录 ${P.root}）`);
 const files = [
   ['风格库.json', 567],
-  ['动效库.json', 384],
+  ['动效库.json', 385],
   ['光影库.json', 141],
 ];
 const docs = {};
@@ -95,7 +95,7 @@ check(
   `${dirs['风格参考图']}`
 );
 check('动效预览图 436 个（216 条 × 海报+动图，再加工程实拍 2 条）', dirs['动效预览图'] === 436, `${dirs['动效预览图']}`);
-check('动效参考图 144 个', dirs['动效参考图'] === 144, `${dirs['动效参考图']}`);
+check('动效参考图 147 个', dirs['动效参考图'] === 147, `${dirs['动效参考图']}`);
 check('光影参考图 64 个', dirs['光影参考图'] === 64, `${dirs['光影参考图']}`);
 let palCount = 0;
 try {
@@ -118,7 +118,7 @@ check(
   S.every(hasImg),
   sStrip ? `${S.length - sStrip} 条有图 + ${sStrip} 条版权保留已剔除` : `${S.length} 条`
 );
-check('动效库 384 条全部有图', M.every((x) => (x.refs || []).length > 0));
+check('动效库 385 条全部有图', M.every((x) => (x.refs || []).length > 0));
 check(
   '光影库 141 条全部有图（版权保留条目除外）',
   L.every(hasImg),
