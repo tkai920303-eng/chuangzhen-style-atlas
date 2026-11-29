@@ -62,7 +62,7 @@
 - **motion-prompt 240 条** —— 10 个包 × 24 条：动效图形、镜头运动、UI 组件、LP 图形、摄影、动效图形（第二弹）、LP（第二弹）、镜头（第二弹）、画风、图表
 - **sakuga-vfx 孔版 1 条** —— [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx)（MIT）的孔版改编：弹簧挤压、平面色块特效、中文拟声字；随包分发改编后的 `core.js` 与确定性 seek 封装，不搬开关位图。说明见 [`docs/sakuga-vfx-孔版.md`](docs/sakuga-vfx-孔版.md)
 
-![图鉴界面 · 动效库 384 条](assets/界面截图/图鉴总览_动效库网格_界面.jpg)
+![图鉴界面 · 动效库 385 条](assets/界面截图/图鉴总览_动效库网格_界面.jpg)
 
 *动效库页签：本地条目带「本地已实现动效」标记，motion-prompt 条目带循环动图。*
 
