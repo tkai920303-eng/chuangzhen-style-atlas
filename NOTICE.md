@@ -33,6 +33,7 @@
 | [LabNol](https://www.labnol.com/photography/portrait-lighting) | 人物光位的文字描述 | 公开网页内容 | 同上 |
 | [HeyChengC/vibe-knowledge-film](https://github.com/HeyChengC/vibe-knowledge-film) | **Vibe 画法库**的方法条目（`data/Vibe画法库.json`）、件名表（`data/vibe件清单.json`）、引擎件源码（`tools/vibe引擎/`） | **MIT**（引擎件源码随 `tools/vibe引擎/LICENSE`）；字体为 **SIL OFL** | 方法条目由本项目**重新组织与转述**（不逐句复制上游参考片的字幕原文）；引擎件源码原样分发并保留 MIT 声明 |
 | [finktheartist/sakuga-vfx](https://github.com/finktheartist/sakuga-vfx) | **孔版打击特效**的改编核心（`tools/sakuga-vfx/core.js`、`kbfx.mjs`）与动效库条目 `sk-fx-sakuga-kongban` | **MIT**（许可原文随 `tools/sakuga-vfx/LICENSE`） | 只收录改编后的核心与 seek 封装，不搬上游整仓、不含开关位图；色板、中文拟声字与确定性 seek 为本项目改编。逐帧参考图为自产截图（MIT） |
+| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | **游戏开发 Agent 技能**的精选指针（`docs/awesome-gamedev-agent-skills.md`） | **Apache-2.0**（Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors） | 只收录中文说明与 10 项精选清单，**不搬运**上游 79 个技能原文；引用技能请到上游取，并保留其 LICENSE 与 NOTICE |
 
 ## ⚠️ atlas 主参考图：逐条授权不同
 

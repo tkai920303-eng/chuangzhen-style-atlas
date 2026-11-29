@@ -101,6 +101,12 @@
 
 上游的 MIT 是**枚举式**的，只覆盖「引擎、脚本和文档里的方法说明」；上游自己的 README 写得很直白 ——「能带走的是做法，不是画面」。所以那 4 张样片图、Python 渲染管线，以及一段「按他人成片填好的 brief」与两段复刻片（字幕与画面设计属原作者），本仓库**一样都没收**（见 `NOTICE.md` 的「Vibe 画法库」一节）。收进来的只有 MIT 的方法结论与纯浏览器引擎件。
 
+### 游戏开发 Agent 技能指针（精选 10 项）
+
+来自开源合集 [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills)（Apache-2.0，79 项）。本仓库**不搬运技能原文**，只留一份精选说明：[`docs/awesome-gamedev-agent-skills.md`](docs/awesome-gamedev-agent-skills.md)。
+
+选用的是打击感、成套素材、HUD、镜头、着色、游戏音频，以及以后可能用到的 three.js / PixiJS 共 10 项，给万物拆解局以后往「游戏解说 / 游戏实况」观感靠时当参考。主流程仍是 MotionHarness + GSAP 的孔版动画。没有装路由和 genres / workflows，也不改三库条数。
+
 ---
 
 ## 快速开始
@@ -245,7 +251,8 @@ GET /atlas-img/<目录>/<文件>       取参考图
 │   ├── 图源署名.md          atlas 主参考图逐条署名表
 │   ├── GFDL许可全文.txt     GNU Free Documentation License v1.3 全文（GFDL 主图再分发必须附全文）
 │   ├── 第三方素材剔除记录.md    本地库保留、发布包剔除的第三方素材清单与执行结果
-│   └── 数据来源与授权.md      逐来源授权说明
+│   ├── 数据来源与授权.md      逐来源授权说明
+│   └── awesome-gamedev-agent-skills.md  游戏开发 Agent 技能精选指针（Apache-2.0 上游，不搬运原文）
 ├── skill.md                给 AI Agent 用的说明书（数据在哪、怎么检索、授权红线）
 └── .cache/                 采集中间产物（不入库）
 ```
@@ -319,6 +326,8 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
 - **Vibe 画法库**：上游 [HeyChengC/vibe-knowledge-film](https://github.com/HeyChengC/vibe-knowledge-film) 为 **MIT**，
   引擎件源码许可见 `tools/vibe引擎/LICENSE`，字体为 **SIL OFL**。方法条目由本项目重新组织与转述，
   不含上游仓库里「按他人成片填好的 brief」与复刻片（那部分字幕与画面设计属原作者，未随包分发）。
+- **游戏开发 Agent 技能指针**：上游 [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) 为 **Apache-2.0**。
+  本仓库只收录中文说明（见 [`docs/awesome-gamedev-agent-skills.md`](docs/awesome-gamedev-agent-skills.md)），不搬运 79 个技能原文。
 - **逐条署名**：504 张 atlas 主参考图的作者与权利声明，逐条列在 [`docs/图源署名.md`](docs/图源署名.md)
   （机器可读：`data/atlas-image-credits.json`）
 - **自产内容**：布光示意图、规格卡、本机渲染的预览图归本项目所有

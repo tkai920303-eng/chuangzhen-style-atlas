@@ -38,6 +38,7 @@ tools/检索.mjs               离线检索（推荐入口）
 tools/检索Vibe画法.mjs       Vibe 画法库离线检索（两层命中 + --kit 件清单）
 tools/vibe引擎/              上游 MIT 件库源码（vk.js / vk-kit.js）+ 许可 + 说明
 tools/sakuga-vfx/            Sakuga VFX 孔版改编核心（core.js / kbfx.mjs）+ 上游 MIT 许可
+docs/awesome-gamedev-agent-skills.md  游戏开发 Agent 技能精选指针（Apache-2.0 上游，不搬运原文）
 tools/库源/                  条目数据源：本地风格 / 画面设计沉淀 / 光影库条目 / 光影示意图 + 第三方剔除清单
 我的作品/                    （可选）用户自己扫描的作品索引，在 .gitignore 里，不入库
 ```
@@ -245,6 +246,9 @@ curl -O "http://127.0.0.1:5178/atlas-img/动效预览图/动效预览_motion_pop
    上游仓库里「按他人成片填好的 brief」与两段复刻片**字幕与画面设计属原作者，未收录、未随包分发**。
    上游的**样片拼图与样例分镜表也未随包分发**——上游 MIT 只授权「引擎、脚本和文档里的方法说明」，
    未列举 `examples/` 下的图。包内因此没有 Vibe 的参考图，条目以文字规则 + 配色 token 呈现。
+8. **游戏开发 Agent 技能指针为 Apache-2.0 上游**：说明见 `docs/awesome-gamedev-agent-skills.md`。
+   本仓库只收录精选 10 项的中文指针，**不搬运**上游 79 个技能原文。引用技能请到
+   `gamedev-skills/awesome-gamedev-agent-skills` 取，并保留其 LICENSE 与 NOTICE。
 
 > 受限主图已在构建时自动剔除；仓库维护者若要再清一次：`npm run strip:restricted`（幂等，先用 `npm run strip:restricted:dry` 看清单）。
 
