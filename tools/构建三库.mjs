@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildLightingEntries } from './库源/光影库条目.mjs';
 import { styles as VD_STYLES, motions as VD_MOTIONS, lighting as VD_LIGHTING } from './库源/画面设计沉淀.mjs';
+import { motions as SK_MOTIONS } from './库源/sakuga-vfx-kongban.mjs';
 import { classifyCredit } from './授权分类.mjs';
 import P, { IMG_STYLE, IMG_MOTION, IMG_LIGHT, rel, abs } from './paths.mjs';
 
@@ -375,6 +376,12 @@ for (const c of COMPONENTS) {
 for (const e of VD_MOTIONS) {
   const refs = (e.refs || []).filter((r) => fs.existsSync(abs(r)));
   motions.push({ ...e, sourcePath: vdSourcePath(e.id), refs, preview: null, local: false });
+}
+
+// ---- Sakuga VFX 孔版改编：一条完整核心 + 逐帧参考图（MIT，不搬上游整仓）----
+for (const e of SK_MOTIONS) {
+  const refs = (e.refs || []).filter((r) => fs.existsSync(abs(r)));
+  motions.push({ ...e, refs });
 }
 
 // ---- motion-prompt 240 条 ----

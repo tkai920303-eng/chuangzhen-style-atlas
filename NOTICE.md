@@ -34,6 +34,9 @@
 | [HeyChengC/vibe-knowledge-film](https://github.com/HeyChengC/vibe-knowledge-film) | **Vibe 画法库**的方法条目（`data/Vibe画法库.json`）、件名表（`data/vibe件清单.json`）、引擎件源码（`tools/vibe引擎/`） | **MIT**（引擎件源码随 `tools/vibe引擎/LICENSE`）；字体为 **SIL OFL** | 方法条目由本项目**重新组织与转述**（不逐句复制上游参考片的字幕原文）；引擎件源码原样分发并保留 MIT 声明 |
 | [yihui-dev/awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos) | **Opus 提示词库**的提示词原文与元数据（`data/提示词库.json`，703 条 / 616 位作者） | **MIT**（覆盖上游仓库内的提示词汇编） | 原文与元数据整份随包分发，每条保留作者、原帖链接与 MIT 声明 |
 | 同上 | 703 条提示词的**海报图**（托管于 `media.skillry.dev`，**不在上游仓库内**） | 第三方作者的作品画面，**无明示再分发授权** | **未随包分发**；只留在本地库供检索与复刻参考，条目标注「海报未随包分发」 |
+| [finktheartist/sakuga-vfx](https://github.com/finktheartist/sakuga-vfx) | **孔版打击特效**的改编核心（`tools/sakuga-vfx/core.js`、`kbfx.mjs`）与动效库条目 `sk-fx-sakuga-kongban` | **MIT**（许可原文随 `tools/sakuga-vfx/LICENSE`） | 只收录改编后的核心与 seek 封装，不搬上游整仓、不含开关位图；色板、中文拟声字与确定性 seek 为本项目改编。逐帧参考图为自产截图（MIT） |
+| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | **游戏开发 Agent 技能**的精选指针（`docs/awesome-gamedev-agent-skills.md`） | **Apache-2.0**（Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors） | 只收录中文说明与 10 项精选清单，**不搬运**上游 79 个技能原文；引用技能请到上游取，并保留其 LICENSE 与 NOTICE |
+| 西瓜视频短片《Fable 100》（第三方作品） | **界面叙事拆解**的方法结论（`docs/界面叙事拆解_伪产品演示.md`） | 原片未授权再分发；本包只收录自产分析结论（随仓库 MIT） | **不收录**原片画面、论文版面、配乐、界面标识、字幕原文、关键帧与拼版；完整拆解包仅留本机对照 |
 
 ## ⚠️ atlas 主参考图：逐条授权不同
 
@@ -161,7 +164,7 @@ docs/GFDL许可全文.txt
 以下内容由本项目自行生成，版权归本项目所有（MIT）：
 
 - `assets/光影参考图/*.png` —— 依据布光参数绘制的布光示意图（俯视灯位图 + 色温条 + 光比条 + 光质标记），**64 张**
-- `assets/动效参考图/*.png` —— 本地工程动效与组件的规格卡（源码位置、参数、依赖、状态），**144 张**
+- `assets/动效参考图/*.png` —— 本地工程动效与组件的规格卡（源码位置、参数、依赖、状态），**144 张**；另有 Sakuga VFX 孔版改编的逐帧表 **3 张**（由改编后的核心在本机逐步截得）
 - `assets/风格参考图/风格图鉴_画面设计沉淀_*.jpg` —— 《画面设计沉淀》条目的自绘风格示意图，**15 张**
 - `assets/光影参考图/光影示意_*.png` 与 `assets/动效参考图/动效规格卡_vd-*.png` —— 《画面设计沉淀》条目的自绘示意图，**25 张（光影 11 + 动效 14）**
 - `assets/动效预览图/动效预览_<pack>_<slug>.{webp,png}` —— 由 motion-prompt 的 MIT 元素代码**在本机渲染**得到（Canvas 绘制函数原样执行，未改动作者内容），**216 条**
