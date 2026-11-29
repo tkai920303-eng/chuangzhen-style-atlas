@@ -32,6 +32,8 @@
 | [Filmfarm](https://filmfarm.de/zh/key-light-2) | 光影术语、自然光、人物光位的文字描述 | 公开网页内容 | **未复制其图片**，仅使用文字参数并据此**自产**示意图 |
 | [LabNol](https://www.labnol.com/photography/portrait-lighting) | 人物光位的文字描述 | 公开网页内容 | 同上 |
 | [HeyChengC/vibe-knowledge-film](https://github.com/HeyChengC/vibe-knowledge-film) | **Vibe 画法库**的方法条目（`data/Vibe画法库.json`）、件名表（`data/vibe件清单.json`）、引擎件源码（`tools/vibe引擎/`） | **MIT**（引擎件源码随 `tools/vibe引擎/LICENSE`）；字体为 **SIL OFL** | 方法条目由本项目**重新组织与转述**（不逐句复制上游参考片的字幕原文）；引擎件源码原样分发并保留 MIT 声明 |
+| [yihui-dev/awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos) | **Opus 提示词库**的提示词原文与元数据（`data/提示词库.json`，703 条 / 616 位作者） | **MIT**（覆盖上游仓库内的提示词汇编） | 原文与元数据整份随包分发，每条保留作者、原帖链接与 MIT 声明 |
+| 同上 | 703 条提示词的**海报图**（托管于 `media.skillry.dev`，**不在上游仓库内**） | 第三方作者的作品画面，**无明示再分发授权** | **未随包分发**；只留在本地库供检索与复刻参考，条目标注「海报未随包分发」 |
 
 ## ⚠️ atlas 主参考图：逐条授权不同
 
@@ -124,6 +126,35 @@ docs/GFDL许可全文.txt
 
 `npm run verify` 有一条断言「**包内无版权受限文件（brief / 复刻片）**」，
 按 SHA-256 逐文件比对本地库保留的受限目录，防止它们被误带进公开包。
+
+## ⚠️ Opus 提示词库：文字进包，画面不进包
+
+「Opus 提示词库」（`data/提示词库.json`）来自开源项目
+[yihui-dev/awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos)，
+收录其 `data/videos.json` 里的 703 条公开提示词。
+
+上游仓库的 `LICENSE` 是 **MIT**，授权覆盖「本仓库及其文档文件」。提示词原文、元数据、
+作者与原帖链接都写在该仓库的文件里，因此可以随包分发，并按 MIT 署名 yihui-dev。
+本仓库未改动提示词文字，只在条目上补了中文字段（分类中文名、技术标签、摘要）并加了出处链接。
+
+**但 703 张海报图不在上游仓库里** —— 它们托管在 `media.skillry.dev`，内容是 616 位作者
+发布在 X 上的作品画面。上游的 MIT 授权并不覆盖这些文件，画面著作权仍属各原作者。
+
+所以本仓库的处置是：
+
+| 内容 | 处置 |
+|---|---|
+| 提示词原文（703 条） | **随包分发**，一字未改 |
+| 作者名 / 作者主页 / 原帖链接 / 技术标签 / 分类 | **随包分发**，逐条可溯源 |
+| 海报图（703 张，13.99 MB） | **未随包分发**，只留在本地库 |
+
+包内 `data/提示词库.json` 的 `refs` 已全部置空并标记 `refsStripped`，
+图鉴里对应条目会显示「海报未随包分发」。
+
+> 一句话：**能带走的是指令，不是别人的成片。**
+> 提示词是作者主动公开的文字；画面是作品本身。按本库一贯口径，无明示授权的图片不外发。
+
+`npm run verify` 有对应断言：「包内无提示词参考图目录」「包内提示词库已剥除海报引用」。
 
 ## 自产内容
 

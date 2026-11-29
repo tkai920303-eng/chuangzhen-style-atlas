@@ -3,7 +3,7 @@
 // 用法：
 //   node tools/检索.mjs <库> [关键词] [选项]
 //
-//   库：styles（风格库） | motions（动效库） | lighting（光影库） | all（全部三库）
+//   库：styles（风格库） | motions（动效库） | lighting（光影库） | prompts（Opus 提示词库） | all（全部四库）
 //   关键词：匹配名称 / 英文名 / 分类 / 标签 / 提示词正文（不区分大小写）
 //
 //   选项：
@@ -25,12 +25,12 @@ const flag = (name) => {
 };
 const has = (name) => argv.includes(`--${name}`);
 
-const LIB_NAME = { styles: '风格库.json', motions: '动效库.json', lighting: '光影库.json' };
-const LIB_LABEL = { styles: '风格库', motions: '动效库', lighting: '光影库' };
+const LIB_NAME = { styles: '风格库.json', motions: '动效库.json', lighting: '光影库.json', prompts: '提示词库.json' };
+const LIB_LABEL = { styles: '风格库', motions: '动效库', lighting: '光影库', prompts: 'Opus 提示词库' };
 
 const libArg = (argv.find((a) => !a.startsWith('--')) || 'all').toLowerCase();
-if (!['styles', 'motions', 'lighting', 'all'].includes(libArg)) {
-  console.error(`未知库名：${libArg}（可用：styles / motions / lighting / all）`);
+if (!['styles', 'motions', 'lighting', 'prompts', 'all'].includes(libArg)) {
+  console.error(`未知库名：${libArg}（可用：styles / motions / lighting / prompts / all）`);
   process.exit(1);
 }
 const libs = libArg === 'all' ? Object.keys(LIB_NAME) : [libArg];
@@ -74,7 +74,7 @@ for (const lib of libs) {
     const q = keyword.toLowerCase();
     items = items.filter((x) =>
       [x.name, x.nameEn, x.id, x.category, x.packName, x.meaning, x.description, x.effect,
-        x.prompt, (x.tags || []).join(' ')]
+        x.prompt, x.summary, x.author, (x.techTags || []).join(' '), (x.tags || []).join(' ')]
         .filter(Boolean)
         .join(' ')
         .toLowerCase()
@@ -98,6 +98,8 @@ for (const lib of libs) {
   for (const it of shown) {
     console.log(`  ${it.name}${it.nameEn ? `（${it.nameEn}）` : ''}  [${it.id}]`);
     console.log(`    分类 ${it.category || it.packName || '-'}   来源 ${it.source || '-'}${it.license ? `   授权 ${it.license}` : ''}`);
+    if (it.author) console.log(`    作者 ${it.author}${it.techTags && it.techTags.length ? '   技术 ' + it.techTags.join(' / ') : ''}`);
+    if (it.postUrl) console.log(`    原帖 ${it.postUrl}`);
     if (it.imageLicense) console.log(`    主图授权 ${it.imageLicense}${it.imageRedistributable === false ? '（不可再分发）' : ''}`);
     if (it.refs?.length) console.log(`    参考图 ${it.refs.join(', ')}`);
     if (it.preview) console.log(`    循环动图 ${it.preview}`);

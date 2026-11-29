@@ -51,19 +51,23 @@ npm start                            # 然后打开 http://127.0.0.1:5178/mywork
     <li><b>风格库</b>：画面 / 配色 / 动法 / 光影四位一体的风格条目，每条给出可直接投喂给绘图或动效模型的提示词。</li>
     <li><b>动效库</b>：运动语言条目，附时序、缓动、幅度三段参数，并提供去风格化的「白模版」，方便与任意风格混搭。</li>
     <li><b>光影库</b>：光位、光质、光比、色温，配自产的布光示意图。</li>
+    <li><b>Vibe 画法库</b>：一条无旁白知识短片的方法条目 —— 六种画法、画面语法、外观规格、分镜表与引擎件清单。</li>
+    <li><b>Opus 提示词库</b>：703 条「用代码拍视频」的公开提示词原文，附作者与原帖链接。</li>
     <li>每个条目都能一键复制提示词；动效条目在详情里可以直接播放循环预览动图。</li>
   </ul>
 
   <h2>本地运行</h2>
   <pre><code>npm install     # 运行时零依赖，仅预览渲染工具需要 playwright-core
 npm start       # 启动后打开 http://127.0.0.1:5178/atlas
-npm run verify  # 校验三库结构、参考图引用与图鉴产物</code></pre>
+npm run verify  # 校验各库结构、参考图引用与图鉴产物</code></pre>
 
   <h2>接口</h2>
-  <pre><code>GET /api/atlas                 三个库的概要与分类
+  <pre><code>GET /api/atlas                 各库的概要与分类
 GET /api/atlas/styles            风格库全量（?q= 搜索，?cat= 分类）
 GET /api/atlas/motions           动效库全量
 GET /api/atlas/lighting          光影库全量
+GET /api/atlas/vibe              Vibe 画法库全量（?q= 搜索，?cat= 分类）
+GET /api/atlas/prompts           Opus 提示词库全量（?q= 搜索，?cat= 分类）
 GET /atlas-img/&lt;目录&gt;/&lt;文件&gt;   参考图</code></pre>
 
   <footer id="foot">素材风格图鉴 · 零第三方依赖的本地素材库</footer>
@@ -75,6 +79,8 @@ fetch('/api/atlas').then(r=>r.json()).then(d=>{
     ['styles','风格库','视觉风格条目，含画面 / 配色 / 动法 / 光影'],
     ['motions','动效库','运动语言条目，附白模版与循环预览'],
     ['lighting','光影库','光位 / 光质 / 光比 / 色温'],
+    ['vibe','Vibe 画法库','知识短片的方法条目（文字规则 + 配色 token）'],
+    ['prompts','Opus 提示词库','公开提示词原文，附作者与原帖'],
   ];
   document.getElementById('stats').innerHTML=rows.map(([k,t,desc])=>{
     const lib=L[k]||{};const c=lib.counts||{};const n=c.total!==undefined?c.total:(c.items||0);

@@ -7,24 +7,24 @@
 
 <div align="center">
 
-**563** 风格 &nbsp;·&nbsp; **380** 动效 &nbsp;·&nbsp; **138** 光影 &nbsp;·&nbsp; **26** 画法 &nbsp;·&nbsp; **1162** 参考图 &nbsp;·&nbsp; **944** 配色板
+**567** 风格 &nbsp;·&nbsp; **384** 动效 &nbsp;·&nbsp; **141** 光影 &nbsp;·&nbsp; **26** 画法 &nbsp;·&nbsp; **703** 提示词 &nbsp;·&nbsp; **1173** 参考图 &nbsp;·&nbsp; **961** 配色板
 
 </div>
 
-> 三个可以直接抄作业的参考库 —— 视觉风格、动效语言、光影布光；
-> 外加一个讲清楚「一条无旁白知识短片到底怎么做」的方法库。
-> 每一条都带参考图与成品提示词，每一条都能一键复制。
+> 五个可以直接抄作业的参考库 —— 视觉风格、动效语言、光影布光、提示词原文、知识短片方法；
+> 每一条都带参考图或原文出处，每一条都能一键复制。
 
 > [!WARNING]
 > **许可范围先看这里**：`LICENSE` 只覆盖本仓库的**代码与自产内容**；图片素材**逐条授权不同，不适用 MIT**。
 > 引用任何一张图之前，先看 [`NOTICE.md`](NOTICE.md) 与 [`docs/图源署名.md`](docs/图源署名.md)。
 > 「Vibe 画法库」的上游方法是 **MIT**、字体是 **SIL OFL**，可自由引用（见 NOTICE）。
+> 「Opus 提示词库」的提示词原文来自 **MIT** 汇编仓库，**海报图不是** —— 画面只留本地，不随包分发。
 
 零第三方依赖的本地素材库：克隆下来 `npm start` 就能用 —— 不要数据库，不要构建，不要联网，也不要账号。
 
 ![图鉴界面 · 风格库 567 条](assets/界面截图/图鉴总览_风格库网格_界面.jpg)
 
-*`npm start` 之后的真实界面：四个页签、分类筛选、条目卡片与实拍配色。*
+*`npm start` 之后的真实界面：五个页签、分类筛选、条目卡片与实拍配色。*
 
 ---
 
@@ -37,7 +37,7 @@
 
 ---
 
-## 四个库
+## 五个库
 
 | 库 | 条&nbsp;目 | 解决什么问题 | 参考图 |
 |---|:--:|---|---|
@@ -45,6 +45,7 @@
 | **动效库** `motions` | 384 | 这个动效**怎么动**：时序、缓动、幅度三段参数 | 384 条有图，218 条带**循环动图** |
 | **光影库** `lighting` | 141 | 光**打在哪**、软不软、比多少、多冷 | 134 条有图，含自产布光示意图 |
 | **Vibe 画法库** `vibe` | 26 | 一条知识短片**怎么做**：六种画法、画面语法、外观规格、分镜表、引擎件 | 无 —— 方法库，条目是文字规则 + 配色 token |
+| **Opus 提示词库** `prompts` | 703 | 「用代码拍视频」**该怎么下指令**：616 位作者的公开提示词原文 | 703 张海报**未随包分发**（第三方作品画面） |
 
 ### 风格库 567 条怎么来的
 
@@ -100,6 +101,23 @@
 
 上游的 MIT 是**枚举式**的，只覆盖「引擎、脚本和文档里的方法说明」；上游自己的 README 写得很直白 ——「能带走的是做法，不是画面」。所以那 4 张样片图、Python 渲染管线，以及一段「按他人成片填好的 brief」与两段复刻片（字幕与画面设计属原作者），本仓库**一样都没收**（见 `NOTICE.md` 的「Vibe 画法库」一节）。收进来的只有 MIT 的方法结论与纯浏览器引擎件。
 
+### Opus 提示词库 703 条怎么来的
+
+来自开源项目 [yihui-dev/awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos)（MIT），本仓库把它的 `data/videos.json` 整份收进来：
+
+- **703 条提示词原文** —— 616 位作者公开发布的「用代码拍视频」指令，一条不改，含原帖链接与作者主页
+- **四类题材** —— 动态图形 369 / 三维渲染 117 / 科普讲解 116 / 交互作品 101
+- **技术标签** —— canvas 267、svg 183、threejs 131、shader 92、gsap 86、css 57、audio 39、playable 22、particles 17、pixel 15、webgl 9、physics 9、ai-image 6
+- **418 条**上游已标注存在复刻版
+
+每条能一键复制**提示词原文**，也能复制**提示词 + 出处**（作者、原帖、MIT 声明一起带走）。
+
+**海报图为什么不在包里？** 上游的 MIT 覆盖「本仓库及其文档文件」，而 703 张海报托管在 `media.skillry.dev`，**不在上游仓库内**，内容是 616 位作者的作品画面 —— 提示词是文字指令，画面是别人的作品。按本库「无明示授权不外发」的一贯口径：**提示词进包，海报只留本地**，条目标注「海报未随包分发」，条目文本、提示词与署名一条不少。
+
+> 克隆之后打开图鉴的「Opus 提示词库」页签，每张卡片的图片位会写「海报未随包分发」——**那是刻意的，不是缺图**。这个库的价值在提示词原文，不在别人的成片画面。
+
+这也是这个库与前三个库最大的差别：**前三个库卖的是方法，第五个库卖的是别人的原话**。所以它不给参考图，只给原文、出处与作者。
+
 ---
 
 ## 快速开始
@@ -111,7 +129,7 @@ npm ci           # 运行时零依赖；playwright-core 仅供预览渲染工具
 npm start        # → http://127.0.0.1:5178
 ```
 
-打开 <http://127.0.0.1:5178/atlas> 就是**视觉参考图鉴**：四个页签、分类筛选、全文搜索，点条目开抽屉看详情。
+打开 <http://127.0.0.1:5178/atlas> 就是**视觉参考图鉴**：五个页签、分类筛选、全文搜索，点条目开抽屉看详情。
 
 **图鉴也可以直接双击打开**：`server/public/atlas.html` 是单文件自包含 HTML（零外部脚本与链接，数据全部内联），用 `file://` 打开时会自动改走相对路径读本地图片。
 
@@ -139,6 +157,8 @@ npm start                            # 然后打开 http://127.0.0.1:5178/mywork
 | 动效库条目 | 复制白模版 | 去风格化的白模提示词 |
 | 动效库条目 | 复制元素代码 | motion-prompt 的 MIT 元素代码（首行授权注释保留） |
 | 光影库条目 | 复制光影提示词 | 光位 / 光质 / 光比 / 色温 |
+| Opus 提示词库条目 | 复制提示词原文 | 作者公开的提示词原文 |
+| Opus 提示词库条目 | 复制提示词 + 出处 | 提示词 + 作者 + 原帖 + MIT 声明 |
 | 顶栏 | 复制筛选清单 / 复制全部提示词 | 当前筛选结果 / 全库 |
 
 ![图鉴界面 · 条目详情与一键复制](assets/界面截图/图鉴总览_条目抽屉_界面.jpg)
@@ -159,6 +179,8 @@ npm start                            # 然后打开 http://127.0.0.1:5178/mywork
 npm run search -- styles bloom --limit=3      # 风格库按关键词
 npm run search -- motions pop-in --cat=镜头运动 # 动效库 + 分类
 npm run search -- lighting 逆光                # 光影库
+npm run search -- prompts three.js            # Opus 提示词库（可搜提示词正文 / 作者 / 技术标签）
+npm run search -- prompts --list-cats          # 先看有哪些分类
 npm run search -- motions --list-cats          # 先看有哪些分类
 npm run search -- styles bloom --json          # JSON 输出，供脚本消费
 ```
@@ -178,11 +200,12 @@ cp skill.md <agent-skills-dir>/style-atlas/SKILL.md
 ### HTTP 接口
 
 ```
-GET /api/atlas                    四个库概要
+GET /api/atlas                    五个库概要
 GET /api/atlas/styles             风格库（?q= 搜索 &cat= 分类过滤）
 GET /api/atlas/motions            动效库
 GET /api/atlas/lighting           光影库
 GET /api/atlas/vibe               Vibe 画法库（?q= 搜索 &cat= 分类）
+GET /api/atlas/prompts            Opus 提示词库（?q= 搜索 &cat= 分类）
 GET /atlas-img/<目录>/<文件>       取参考图
 ```
 
@@ -194,11 +217,12 @@ GET /atlas-img/<目录>/<文件>       取参考图
 
 ```
 .
-├── data/                  四个库 JSON + 组件清单 + 配色板 + 图源署名表
+├── data/                  五个库 JSON + 组件清单 + 配色板 + 图源署名表
 │   ├── 风格库.json          567 条
 │   ├── 动效库.json          384 条
 │   ├── 光影库.json          141 条
 │   ├── Vibe画法库.json      26 条   知识短片的方法条目（六种画法 / 画面语法 / 外观规格 / 分镜表 / 引擎件）
+│   ├── 提示词库.json        703 条   Opus 5.5 视频提示词原文 + 作者 + 原帖 + 技术标签
 │   ├── components.json      组件清单（已脱敏：只留元数据，剥掉本机路径）
 │   ├── 配色板.json          961 条参考图的实解码配色（随包分发，CI 无 ffmpeg 无法重算）
 │   ├── vibe件清单.json      VKit 25 件 + VK 核心 API 21 项（从上游代码实际解析）
@@ -227,7 +251,7 @@ GET /atlas-img/<目录>/<文件>       取参考图
 │   ├── 提取配色.mjs          从参考图实际提取配色
 │   ├── 生成图鉴HTML.mjs       生成单文件图鉴
 │   ├── 生成抽检拼版.mjs        抽检拼版图
-│   ├── 检索.mjs             四库离线检索
+│   ├── 检索.mjs             五库离线检索
 │   ├── 检索Vibe画法.mjs        Vibe 画法库离线检索（两层命中 + --kit 件清单）
 │   ├── 最终复核.mjs          交付前校验
 │   ├── 验收开源包.mjs          启动服务并跑接口 / 图片 / 目录穿越断言
@@ -268,11 +292,12 @@ GET /                             简版首页
 GET /atlas                        视觉参考图鉴
 GET /myworks                      我自己的作品（需先 npm run scan）
 GET /atlas-img/<目录>/<文件>       参考图（只允许 assets/ 下最多一级子目录）
-GET /api/atlas                    四个库的概要与分类
+GET /api/atlas                    五个库的概要与分类
 GET /api/atlas/styles             风格库全量（?q= 搜索 &cat= 分类）
 GET /api/atlas/motions            动效库全量
 GET /api/atlas/lighting           光影库全量
 GET /api/atlas/vibe               Vibe 画法库全量（?q= 搜索 &cat= 分类）
+GET /api/atlas/prompts            Opus 提示词库全量（?q= 搜索 &cat= 分类）
 GET /api/health                   健康检查
 
 GET /api/myworks                  我的作品概要（作品清单 + 统计）
@@ -314,11 +339,16 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
 
 - **代码**：MIT，见 [`LICENSE`](LICENSE)
 - **第三方内容**：Atlas 图片**逐条授权不同**，motion-prompt 为 MIT。详见 [`NOTICE.md`](NOTICE.md)
+- **Opus 提示词库**：上游 [yihui-dev/awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos) 为 **MIT**，
+  覆盖其仓库内的提示词汇编，故 `data/提示词库.json` 可随包分发（署名 yihui-dev）；
+  **703 张海报图不在上游仓库内**（托管于 `media.skillry.dev`），内容是第三方作者的作品画面，
+  按「无明示授权不外发」处理，**未随包分发**。
 - **Vibe 画法库**：上游 [HeyChengC/vibe-knowledge-film](https://github.com/HeyChengC/vibe-knowledge-film) 为 **MIT**，
   引擎件源码许可见 `tools/vibe引擎/LICENSE`，字体为 **SIL OFL**。方法条目由本项目重新组织与转述，
   不含上游仓库里「按他人成片填好的 brief」与复刻片（那部分字幕与画面设计属原作者，未随包分发）。
 - **逐条署名**：504 张 atlas 主参考图的作者与权利声明，逐条列在 [`docs/图源署名.md`](docs/图源署名.md)
-  （机器可读：`data/atlas-image-credits.json`）
+  （机器可读：`data/atlas-image-credits.json`）；703 条提示词的作者与原帖逐条列在 `data/提示词库.json` 的
+  `author` / `authorUrl` / `postUrl` 字段
 - **自产内容**：布光示意图、规格卡、本机渲染的预览图归本项目所有
 - **第三方作品不入包**：本地库保留第三方素材供检索与复刻参考，发布包按清单一律剔除
   （路径 / 内容哈希 / 引用三道防线）。清单与执行结果见 [`docs/第三方素材剔除记录.md`](docs/第三方素材剔除记录.md)
@@ -344,12 +374,12 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
 
 | | 本地库（不公开） | 本仓库（公开） |
 |---|---|---|
-| 规模 | 全量素材（14 万+，300+ 作品） | 公开子集 —— **本次导出的文件数、体积、三库条数、参考图数见 [`docs/同步状态.md`](docs/同步状态.md)** |
-| 内容 | 全量索引 + 私有工程路径 + 第三方原片 | 四个参考库 + 全部参考图 + 采集/构建脚本 + CI |
+| 规模 | 全量素材（14 万+，300+ 作品） | 公开子集 —— **本次导出的文件数、体积、各库条数、参考图数见 [`docs/同步状态.md`](docs/同步状态.md)** |
+| 内容 | 全量索引 + 私有工程路径 + 第三方原片 | 五个参考库 + 全部参考图 + 采集/构建脚本 + CI |
 | 隐私 | 保留本机路径 | 全部脱敏为 `<私有工程>/…` |
 | 你的作品 | 属于你，不在这里 | 用 `npm run scan` 在你本地索引，**永远不入库** |
 
-三库（风格 567 / 动效 384 / 光影 141）与参考图会随本地库一起增长，
+各库（风格 567 / 动效 384 / 光影 141 / Vibe 画法 26 / Opus 提示词 703）与参考图会随本地库一起增长，
 每次发布都会**重新导出并跑完整验收**，包内 `docs/同步状态.md` 记录了本次导出对应的
 本地库规模与生成时间 —— 用它可以对上「包有多新」。
 
@@ -364,6 +394,7 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
 | 任何个人作品库（成片、工程文件、第三方原片） | 这是**参考库**，不是作品库；个人内容属于你 |
 | 本机绝对路径与用户名 | 全部脱敏为 `<私有工程>/…`；`npm run verify` 与泄露扫描逐条断言 |
 | 54 张版权保留的 atlas 主图 | 构建时自动剔除；条目、提示词与署名完整保留 |
+| 703 张 Opus 提示词库海报图 | 第三方作者的作品画面，上游 MIT 未覆盖；只留本地库，包内标注「海报未随包分发」 |
 | 第三方素材 | 按路径 + SHA-256 + 引用三道防线剔除，清单见 `data/third-party-exclusion.json` |
 
 ---
@@ -391,6 +422,7 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
 4. **规格卡而不是假预览** —— 本地工程条目没有独立渲染预览，就老老实实给规格卡（源码位置、参数、依赖、状态），不编造画面。
 5. **同一套脚本两种布局** —— `tools/paths.mjs` 识别目录特征，本地开发态与发布包态共用同一份采集/构建代码。
 6. **零依赖不是极简，是一种洁癖** —— 运行服务不装任何第三方包，`npm ci` 只为渲染工具准备 `playwright-core`。
+7. **收别人的原话，就得把出处一起收** —— 提示词库收的是 616 位作者的公开原文，于是每条都带作者、原帖与 MIT 声明；作者的作品画面一张不入包。**能带走的是指令，不是别人的成片。**
 
 ---
 
@@ -399,6 +431,7 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
 - **[Atlas of Visual Effects](https://atlas.letz.ai)** —— 504 条视觉效果条目与主参考图，逐条授权见 [`docs/图源署名.md`](docs/图源署名.md)
 - **[showheyohtaki/motion-prompt](https://github.com/showheyohtaki/motion-prompt)** —— 240 条动效提示词 + 24 张画风卡（MIT）
 - **[HeyChengC/vibe-knowledge-film](https://github.com/HeyChengC/vibe-knowledge-film)** —— 知识短片方法与浏览器渲染引擎（MIT / 字体 SIL OFL）
+- **[yihui-dev/awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos)** —— 703 条 Opus 5.5 视频提示词原文与 616 位作者的公开链接（MIT 汇编）
 - **[XO3D Labs](https://labs.xo3d.co.uk/lighting-rig-library/)**、**[Filmfarm](https://filmfarm.de/zh/key-light-2)**、**[Labnol](https://www.labnol.com/photography/portrait-lighting)** —— 布光方案、光影术语与人物光位
 - **《画面设计沉淀》** —— 本项目自己的逆向拆解产物，布光示意图与规格卡均自产
 

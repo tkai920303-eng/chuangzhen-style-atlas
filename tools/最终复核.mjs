@@ -194,22 +194,51 @@ if (P.layout === 'package') {
   check('包内无第三方 / 越界文件字节（按剔除记录逐个哈希比对）', leaked === 0, `比对 ${bannedHashes.size} 个哈希，命中 ${leaked}`);
 }
 
-console.log('\n=== 7. file:// 离线打开的相对路径 ===');
+console.log('\n=== 7. Opus 提示词库 ===');
+const promptPath = path.join(P.data, '提示词库.json');
+const promptExists = fs.existsSync(promptPath);
+check('data/提示词库.json', promptExists, promptExists ? `${(fs.statSync(promptPath).size / 1024).toFixed(1)} KB` : '缺失');
+if (promptExists) {
+  const pdoc = JSON.parse(fs.readFileSync(promptPath, 'utf8').replace(/^\uFEFF/, ''));
+  const PR = pdoc.items || [];
+  check('Opus 提示词库 703 条', PR.length === 703, `${PR.length} 条`);
+  check('id 唯一', new Set(PR.map((x) => x.id)).size === PR.length);
+  check('每条都有提示词原文', PR.every((x) => x.prompt && x.prompt.length > 0));
+  check('每条都有作者与原帖链接', PR.every((x) => x.author && x.authorUrl && x.postUrl));
+  check('每条都有授权与署名标记', PR.every((x) => x.license && x.credit));
+  check('每条都有分类', PR.every((x) => x.category && x.category !== '未分类'));
+  check('提示词库不做本地路径脱敏（无绝对路径字段）', PR.every((x) => !x.sourcePath && !x.sourcePath2));
+  const pRefs = PR.flatMap((x) => x.refs || []);
+  const pStrip = PR.filter((x) => x.refsStripped === true).length;
+  if (P.layout === 'package') {
+    // 包内海报图已按第三方清单剔除，refs 必须被「引用防线」清空
+    check('包内提示词库已剥除海报引用', pRefs.length === 0, `${pRefs.length} 处`);
+    check('包内提示词库条目已标记 refsStripped', pStrip === 703, `${pStrip} 条`);
+    check('包内无提示词参考图目录', (dirs['提示词参考图'] || 0) === 0, `${dirs['提示词参考图'] || 0} 张`);
+  } else {
+    check('提示词库引用的海报全部存在', pRefs.every((f) => imgSet.has(f)), pRefs.filter((f) => !imgSet.has(f)).slice(0, 3).join(' '));
+    check('提示词参考图 703 张', (dirs['提示词参考图'] || 0) === 703, `${dirs['提示词参考图'] || 0} 张`);
+    check('提示词库条目全部有海报', pRefs.length === 703, `${pRefs.length} 处引用`);
+  }
+}
+
+console.log('\n=== 8. file:// 离线打开的相对路径 ===');
 const htmlDir = path.dirname(htmlP);
 const rel = path.resolve(htmlDir, path.relative(path.dirname(htmlP), P.assets));
 check('图鉴相对图片根目录解析正确', rel === P.assets, rel);
 
-console.log('\n=== 8. 图鉴内联数据 ===');
+console.log('\n=== 9. 图鉴内联数据 ===');
 const html = fs.readFileSync(htmlP, 'utf8');
 check('内联了三库', html.includes('"styles"') && html.includes('"motions"') && html.includes('"lighting"'));
 check('内联了 Vibe 画法库', html.includes('"vibe"') && html.includes('Vibe 画法库'));
+check('内联了 Opus 提示词库', html.includes('"prompts"') && html.includes('Opus 提示词库'));
 check('无外部脚本引用', !/<script[^>]+src=/.test(html));
 const extTags = [...html.matchAll(/<(script|link)\b[^>]*\b(?:src|href)=["']([^"']+)["']/gi)]
   .map((x) => x[2]).filter((t) => /^https?:/i.test(t));
 check('无外部 script/link 依赖', extTags.length === 0, extTags.slice(0, 3).join(' '));
-check('复制按钮存在', html.includes('一键复制风格配置') && html.includes('复制白模版') && html.includes('复制光影提示词') && html.includes('复制这条方法'));
+check('复制按钮存在', html.includes('一键复制风格配置') && html.includes('复制白模版') && html.includes('复制光影提示词') && html.includes('复制这条方法') && html.includes('复制提示词原文'));
 
-console.log('\n=== 9. 公开包脱敏检查 ===');
+console.log('\n=== 10. 公开包脱敏检查 ===');
 if (P.layout === 'package') {
   // 发布前必须保证：包里不能出现本机绝对路径、不能出现 Windows 用户名
   // 盘符必须前面不是字母数字，否则英文单词结尾（"...Spec:\n- Scene"）会被误判成路径

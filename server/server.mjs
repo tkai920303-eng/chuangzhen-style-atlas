@@ -26,6 +26,7 @@ const LIBS = {
   motions: path.join(DATA, '动效库.json'),
   lighting: path.join(DATA, '光影库.json'),
   vibe: path.join(DATA, 'Vibe画法库.json'),
+  prompts: path.join(DATA, '提示词库.json'),
 };
 
 const MIME = {

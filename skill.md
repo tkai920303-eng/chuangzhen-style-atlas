@@ -12,6 +12,8 @@ description: "查找视觉风格、动效语言与布光方案，产出可直接
 | 风格库 | `styles` | 567 | 这个画面长什么样：画面 / 配色 / 动法 / 光影四位一体 |
 | 动效库 | `motions` | 384 | 这个动效怎么动：时序 / 缓动 / 幅度三段参数 |
 | 光影库 | `lighting` | 141 | 光打在哪、软不软、比多少、多冷 |
+| Vibe 画法库 | `vibe` | 26 | 一条知识短片怎么做：方法条目（无图） |
+| Opus 提示词库 | `prompts` | 703 | 「用代码拍视频」该怎么下指令：616 位作者的公开提示词原文（无图） |
 
 全部条目与参考图都在仓库里，**不需要联网、不需要 API key、不需要起服务**。
 
@@ -26,6 +28,7 @@ data/风格库.json            567 条
 data/动效库.json            384 条
 data/光影库.json            141 条
 data/Vibe画法库.json        26 条   知识短片方法条目（六种画法 / 画面语法 / 外观规格 / 分镜表 / 引擎件）
+data/提示词库.json          703 条   Opus 5.5 视频提示词原文 + 作者 + 原帖 + 技术标签（MIT）
 data/vibe件清单.json        VKit 25 件 + VK 核心 API 21 项（从上游代码实际解析）
 data/配色板.json            961 条参考图的实解码配色（键 = 文件名）
 data/atlas-image-credits.json  504 张 atlas 主图的逐条授权判读
@@ -51,6 +54,7 @@ tools/库源/                  条目数据源：本地风格 / 画面设计沉�
 node tools/检索.mjs styles bloom --limit=3        # 风格库按关键词
 node tools/检索.mjs motions pop-in --cat=镜头运动   # 动效库 + 分类
 node tools/检索.mjs lighting 逆光                  # 光影库
+node tools/检索.mjs prompts three.js              # Opus 提示词库（提示词正文 / 作者 / 技术标签都能搜）
 node tools/检索.mjs all --source=atlas --limit=5    # 跨库 + 按来源
 node tools/检索.mjs motions --list-cats            # 先看有哪些分类
 node tools/检索.mjs styles bloom --json            # JSON 输出，供脚本消费
@@ -58,7 +62,7 @@ node tools/检索.mjs styles bloom --ids             # 只出 id，便于批量�
 node tools/检索.mjs styles bloom --full            # 完整 prompt（默认截断到 160 字）
 ```
 
-关键词匹配：名称 / 英文名 / id / 分类 / 标签 / 提示词正文，不区分大小写。
+关键词匹配：名称 / 英文名 / id / 分类 / 标签 / 提示词正文 / 作者，不区分大小写。
 
 ### 备选：起服务走 HTTP
 
@@ -69,10 +73,11 @@ npm start        # → http://127.0.0.1:5178（PORT / HOST 环境变量可改）
 ```
 
 ```sh
-curl http://127.0.0.1:5178/api/atlas                     # 四库概要与分类列表
+curl http://127.0.0.1:5178/api/atlas                     # 五库概要与分类列表
 curl "http://127.0.0.1:5178/api/atlas/styles?q=bloom"    # 搜索
 curl "http://127.0.0.1:5178/api/atlas/motions?cat=镜头运动"  # 分类（精确匹配）
 curl "http://127.0.0.1:5178/api/atlas/vibe?q=转场"          # Vibe 画法库
+curl "http://127.0.0.1:5178/api/atlas/prompts?q=shader"    # Opus 提示词库
 ```
 
 `?cat=` 是**精确匹配**，分类名先从 `/api/atlas` 的 `libs.<库>.categories` 里取。
@@ -181,6 +186,41 @@ node tools/检索Vibe画法.mjs --kit         # 只出件清单
 node tools/检索Vibe画法.mjs --list        # 全部条目
 ```
 
+### Opus 提示词库
+
+提示词条目：**`prompt` 就是作者公开的提示词原文**，一字未改。**没有参考图**（海报未随包分发）。
+
+```jsonc
+{
+  "id": "opus5-ror-fly-880547",
+  "name": "We're going to try a little test.", "nameEn": "ror-fly-880547",
+  "category": "科普讲解", "categoryEn": "explainer",
+  "techTags": ["canvas"],
+  "author": "Ror_Fly",
+  "authorUrl": "https://x.com/Ror_Fly",
+  "postUrl": "https://x.com/Ror_Fly/status/2102853258582880547",
+  "added": "2026-09-26", "hasRemake": true, "promptPartial": false,
+  "prompt": "（作者公开的提示词原文）",
+  "summary": "前 200 字摘要",
+  "sourceUrl": "https://skillry.dev/ai-videos/opus-5-5/ror-fly-880547",
+  "refs": [], "refsStripped": true,
+  "license": "MIT（汇编许可；提示词原文版权归各原作者）",
+  "credit": "awesome-opus5-5-videos · yihui-dev",
+  "imageLicense": "版权保留（第三方作品画面）",
+  "imageRedistributable": false
+}
+```
+
+- 取用方法：直接复制 `prompt`；需要出处时连 `author` / `postUrl` 一起带走
+- `refs` 恒为空且 `refsStripped` 为 true —— 海报是第三方作者的作品画面，**未随包分发**
+- 分类是中文（动态图形 / 三维渲染 / 科普讲解 / 交互作品），`categoryEn` 是上游原值
+- 技术标签在 `techTags`（canvas / svg / threejs / shader / gsap / css / audio / playable / particles / pixel / webgl / physics / ai-image）
+- 上游出处：[yihui-dev/awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos)（MIT）
+
+```sh
+node tools/检索.mjs prompts three.js --limit=5   # 提示词正文 / 作者 / 技术标签都能搜
+```
+
 ---
 
 ## 取参考图
@@ -244,6 +284,12 @@ curl -O "http://127.0.0.1:5178/atlas-img/动效预览图/动效预览_motion_pop
    上游仓库里「按他人成片填好的 brief」与两段复刻片**字幕与画面设计属原作者，未收录、未随包分发**。
    上游的**样片拼图与样例分镜表也未随包分发**——上游 MIT 只授权「引擎、脚本和文档里的方法说明」，
    未列举 `examples/` 下的图。包内因此没有 Vibe 的参考图，条目以文字规则 + 配色 token 呈现。
+8. **Opus 提示词库为 MIT 上游汇编**：703 条提示词原文可自由引用与再分发，但请带上出处
+   `yihui-dev/awesome-opus5-5-videos`（见条目 `credit` / `postUrl` / `authorUrl`），
+   并注意**提示词原文版权归各原作者**。
+   **703 张海报图未随包分发** —— 它们托管在 `media.skillry.dev`、不在上游仓库内，
+   是 616 位作者的作品画面，上游 MIT 未覆盖。包内因此没有提示词库的参考图，
+   条目 `refs` 为空且带 `refsStripped: true`。**能带走的是指令，不是别人的成片。**
 
 > 受限主图已在构建时自动剔除；仓库维护者若要再清一次：`npm run strip:restricted`（幂等，先用 `npm run strip:restricted:dry` 看清单）。
 
@@ -293,5 +339,6 @@ Windows 上 `PORT=5178 node …` 要写成 `$env:PORT=5178; node …`。
 - **不要**把规格卡当渲染预览描述给用户——它是规格，不是画面
 - **不要**删掉 motion-prompt 元素代码的首行授权注释
 - **不要**把 `imageRedistributable: false` 的主图再分发（这 54 张已从本仓库剔除）
+- **不要**把 Opus 提示词库的海报图找回来塞进仓库——包内 `refs` 为空是**有意为之**，不是缺漏
 - **不要**把用户自己的作品索引（`我的作品/`）提交进仓库——它是个人内容，`npm run verify` 会拦
 - 条目文本、参考图、作者信息都**保持原样**引用；改写版要另行标注，不要混进原文

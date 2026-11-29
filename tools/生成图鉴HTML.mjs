@@ -27,6 +27,13 @@ try {
 } catch {
   console.warn('  ! 未找到 Vibe画法库.json，图鉴将不生成「Vibe 画法库」页签');
 }
+// Opus 提示词库：awesome-opus5-5-videos 的公开提示词合集（MIT 上游），可缺省
+let prompts = null;
+try {
+  prompts = readJson(path.join(IDX, '提示词库.json'));
+} catch {
+  console.warn('  ! 未找到 提示词库.json，图鉴将不生成「Opus 提示词库」页签');
+}
 
 const DATA = {
   generatedAt: styles.generatedAt,
@@ -36,6 +43,9 @@ const DATA = {
 };
 if (vibe) {
   DATA.vibe = { name: vibe.name, counts: vibe.counts, items: vibe.items };
+}
+if (prompts) {
+  DATA.prompts = { name: prompts.name, counts: prompts.counts, items: prompts.items };
 }
 
 // 内联 JSON 的安全转义：避免 </script> 与 HTML 注释序列
@@ -184,6 +194,7 @@ main{max-width:1680px;margin:0 auto;padding:0 22px 60px}
       <button data-tab="motions">动效库<span class="n" id="n-motions"></span></button>
       <button data-tab="lighting">光影库<span class="n" id="n-lighting"></span></button>
       ${vibe ? '<button data-tab="vibe">Vibe 画法库<span class="n" id="n-vibe"></span></button>' : ''}
+      ${prompts ? '<button data-tab="prompts">Opus 提示词库<span class="n" id="n-prompts"></span></button>' : ''}
     </div>
     <div class="search">
       <span class="icon">⌕</span>
@@ -235,14 +246,15 @@ let tab = 'styles';
 let cat = '';
 let q = '';
 let shown = PAGE;
-const SRC_ZH = { local:'本地', atlas:'atlas', 'motion-prompt':'motion-prompt', web:'网络' };
-const CAT_KEY = { styles:'category', motions:'packName', lighting:'category', vibe:'category' };
+const SRC_ZH = { local:'本地', atlas:'atlas', 'motion-prompt':'motion-prompt', web:'网络', 'awesome-opus5-5-videos':'awesome-opus5-5' };
+const CAT_KEY = { styles:'category', motions:'packName', lighting:'category', vibe:'category', prompts:'category' };
 
 document.getElementById('stamp').textContent = '生成于 ' + new Date(DATA.generatedAt).toLocaleString('zh-CN', { hour12:false });
 document.getElementById('n-styles').textContent = DATA.styles.items.length;
 document.getElementById('n-motions').textContent = DATA.motions.items.length;
 document.getElementById('n-lighting').textContent = DATA.lighting.items.length;
 if (DATA.vibe) document.getElementById('n-vibe').textContent = DATA.vibe.items.length;
+if (DATA.prompts) document.getElementById('n-prompts').textContent = DATA.prompts.items.length;
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list = () => DATA[tab].items;
@@ -261,7 +273,8 @@ function match(it){
   }
   if(!q) return true;
   const s = (it.name+' '+(it.nameEn||'')+' '+(it.tags||[]).join(' ')+' '+(it.category||'')+' '+(it.packName||'')+' '+(it.prompt||'')
-    +' '+(it.theme||'')+' '+(it.kind||'')+' '+(it.detail?JSON.stringify(it.detail):'')).toLowerCase();
+    +' '+(it.theme||'')+' '+(it.kind||'')+' '+(it.author||'')+' '+(it.techTags||[]).join(' ')+' '+(it.summary||'')
+    +' '+(it.detail?JSON.stringify(it.detail):'')).toLowerCase();
   return s.includes(q);
 }
 function swatches(it){
@@ -279,17 +292,23 @@ function onImgErr(el){ el.parentNode.innerHTML = '<div class="ph">图片不可�
 function thumb(it){
   const r = (it.refs||[])[0];
   const tag = srcLabel(it);
+  // 提示词库：角标显示作者（比来源仓库名更有辨识度），右下显示分类。
+  // 注意要在「有图 / 无图」两个分支之前算好——包内海报已剔除，走的是无图分支。
+  const tagText = tab === 'prompts' ? (it.author || tag) : tag;
   if(!r) {
     if (tab === 'vibe') {
       return '<div class="thumb"><div class="ph"><b style="font-size:13px;color:var(--fg2)">'+esc(it.category||'')+'</b><br>'+esc(it.kind||'')+'</div>'
-        + (tag?'<span class="tag">'+esc(tag)+'</span>':'') + '</div>';
+        + (tagText?'<span class="tag">'+esc(tagText)+'</span>':'') + '</div>';
     }
-    const why = it.refsStripped ? '主图版权保留<br>未随包分发' : '无参考图';
-    return '<div class="thumb"><div class="ph">' + why + '</div>' + (tag?'<span class="tag">'+esc(tag)+'</span>':'') + '</div>';
+    const why = tab === 'prompts'
+      ? (it.refsStripped ? '海报未随包分发' : '无海报')
+      : (it.refsStripped ? '主图版权保留<br>未随包分发' : '无参考图');
+    return '<div class="thumb"><div class="ph">' + why + '</div>' + (tagText?'<span class="tag">'+esc(tagText)+'</span>':'') + '</div>';
   }
   const isRemote = /^https?:/.test(r);
   const src = isRemote ? r : imgUrl(r);
-  return '<div class="thumb"><img loading="lazy" src="'+esc(src)+'" alt="'+esc(it.name)+'" onerror="onImgErr(this)"><span class="tag">'+esc(tag)+'</span><span class="src">'+esc(it.category||it.packName||'')+'</span></div>';
+  const srcText = tab === 'prompts' ? (it.category || '') : (it.category||it.packName||'');
+  return '<div class="thumb"><img loading="lazy" src="'+esc(src)+'" alt="'+esc(it.name)+'" onerror="onImgErr(this)"><span class="tag">'+esc(tagText)+'</span><span class="src">'+esc(srcText)+'</span></div>';
 }
 
 function render(){
@@ -298,7 +317,13 @@ function render(){
   const srcs = {};
   for(const it of list()){ const k = srcLabel(it) || '未标注'; srcs[k] = (srcs[k]||0)+1; }
   document.getElementById('srcInfo').textContent = '来源：' + Object.entries(srcs).map(([k,v])=>k+' '+v).join(' · ');
-  document.getElementById('cntInfo').textContent = tab==='motions' ? '（含白模版条目 '+list().filter(x=>x.whitened).length+' 条）' : '';
+  if(tab==='prompts'){
+    const au = new Set(list().map(x=>x.author).filter(Boolean));
+    document.getElementById('srcInfo').textContent = '作者 ' + au.size + ' 位 · 收录 ' + list().length + ' 条公开提示词';
+    document.getElementById('cntInfo').textContent = '（上游 MIT 汇编；海报图仅本地保留）';
+  } else {
+    document.getElementById('cntInfo').textContent = tab==='motions' ? '（含白模版条目 '+list().filter(x=>x.whitened).length+' 条）' : '';
+  }
 
   const slice = items.slice(0, shown);
   document.getElementById('grid').innerHTML = slice.map((it,i)=>
@@ -341,7 +366,7 @@ function openDrawer(it){
 
   const r0 = (it.refs||[])[0];
   if(r0 && !/^https?:/.test(r0)) html += '<img class="full" src="'+esc(imgUrl(r0))+'" alt="'+esc(it.name)+'" loading="lazy">';
-  if(it.refsStripped) html += '<div class="credit"><b>主图未随包分发</b>：主参考图为「' + esc(it.imageLicense || '版权保留') + '」，不随本仓库再分发；条目文本、提示词与署名信息完整保留。</div>';
+  if(it.refsStripped) html += '<div class="credit"><b>' + (tab==='prompts' ? '海报未随包分发' : '主图未随包分发') + '</b>：' + (tab==='prompts' ? '海报为' : '主参考图为') + '「' + esc(it.imageLicense || '版权保留') + '」，不随本仓库再分发；条目文本、提示词与署名信息完整保留。</div>';
   // 主参考图的出处与授权（atlas 条目的 credit 是唯一的权利声明来源）
   if(it.credit){
     // 有图（或图被剔掉）时才叫「主图出处」，并附再分发提示；
@@ -377,6 +402,7 @@ function openDrawer(it){
     styles: '风格配置提示词 · 画面 / 配色 / 动法 / 光影',
     motions: '动效提示词 · 时序 / 缓动 / 幅度',
     lighting: '光影提示词 · 光位 / 光质 / 光比 / 色温',
+    prompts: '提示词原文 · 作者公开发布',
   };
   html += pre(PROMPT_HEAD[tab] || '提示词', it.prompt);
 
@@ -421,6 +447,24 @@ function openDrawer(it){
         + esc(it.credit||'')+'｜方法论与代码按 ' + esc(it.license||'') + ' 分发。</p></div>';
     }
   }
+  if(tab==='prompts'){
+    html += kv([
+      ['作者', it.author],
+      ['分类', it.category],
+      ['技术标签', (it.techTags||[]).join(' · ')],
+      ['收录日期', it.added],
+      ['上游有复刻版', it.hasRemake ? '有' : '无'],
+      ['提示词是否完整', it.promptPartial ? '部分' : '完整'],
+    ]);
+    if(it.authorUrl){
+      html += '<div class="sec"><h3>作者主页</h3><div class="links"><a href="'+esc(it.authorUrl)+'" target="_blank" rel="noopener">'+esc(it.authorUrl)+'</a></div></div>';
+    }
+    if(it.postUrl){
+      html += '<div class="sec"><h3>原帖</h3><div class="links"><a href="'+esc(it.postUrl)+'" target="_blank" rel="noopener">'+esc(it.postUrl)+'</a></div></div>';
+    }
+    html += '<div class="credit"><b>出处与授权</b>：'+esc(it.credit||'')+'（' + esc(it.license||'') + '）。'
+      + '提示词原文版权归各原作者；海报图为第三方作品画面，仅本地保留、不随包分发。</div>';
+  }
 
   if(it.whitened){
     html += '<div class="sec"><h3>白模版 · 去风格化</h3><div class="pre"><span class="lb">'+
@@ -458,6 +502,17 @@ function openDrawer(it){
       + Object.entries(it.detail||{}).map(([k,v])=>'### '+k+'\\n'+(Array.isArray(v)?v.map(x=>'- '+x).join('\\n'):v)).join('\\n\\n')
       + '\\n\\n---\\n出处：' + ((it.source&&it.source.repo)||'') + '（' + (it.license||'') + '）';
     acts.push(['copy','复制这条方法', md]);
+  }
+  if(tab==='prompts'){
+    acts.push(['copy','复制提示词原文', it.prompt]);
+    const meta = '# ' + (it.name||'') + '\\n\\n'
+      + '作者：' + (it.author||'') + '\\n'
+      + '分类：' + (it.category||'') + '\\n'
+      + (it.techTags&&it.techTags.length ? '技术：' + it.techTags.join(' / ') + '\\n' : '')
+      + (it.postUrl ? '原帖：' + it.postUrl + '\\n' : '')
+      + '\\n\`\`\`text\\n' + (it.prompt||'') + '\\n\`\`\`\\n\\n'
+      + '出处：' + (it.credit||'') + '（' + (it.license||'') + '）';
+    acts.push(['copy','复制提示词 + 出处', meta]);
   }
   html += '<div class="dacts">' + acts.map((a,i)=>'<button class="btn '+(i===0?'pri':'')+'" data-act="'+i+'">'+esc(a[1])+'</button>').join('') + '</div>';
 
@@ -546,7 +601,8 @@ fs.writeFileSync(OUT, html, 'utf8');
 const size = (Buffer.byteLength(html) / 1048576).toFixed(2);
 console.log(`已生成 ${OUT}`);
 console.log(`体积 ${size} MB；风格 ${DATA.styles.items.length} / 动效 ${DATA.motions.items.length} / 光影 ${DATA.lighting.items.length}`
-  + (DATA.vibe ? ` / Vibe 画法 ${DATA.vibe.items.length}` : ''));
+  + (DATA.vibe ? ` / Vibe 画法 ${DATA.vibe.items.length}` : '')
+  + (DATA.prompts ? ` / Opus 提示词 ${DATA.prompts.items.length}` : ''));
 
 // 自检：抽出内联 <script> 做语法检查，防止模板字符串吃掉转义导致运行时报错
 const m = html.match(/<script>([\s\S]*?)<\/script>/);
