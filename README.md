@@ -107,6 +107,10 @@
 
 选用的是打击感、成套素材、HUD、镜头、着色、游戏音频，以及以后可能用到的 three.js / PixiJS 共 10 项，给万物拆解局以后往「游戏解说 / 游戏实况」观感靠时当参考。主流程仍是 MotionHarness + GSAP 的孔版动画。没有装路由和 genres / workflows，也不改三库条数。
 
+### 界面叙事拆解（伪产品演示）
+
+从西瓜视频短片《Fable 100》的逆向拆解里蒸馏出的方法结论，见 [`docs/界面叙事拆解_伪产品演示.md`](docs/界面叙事拆解_伪产品演示.md)。原片画面、字幕、配乐与界面标识未授权再分发，本仓库只收结构、节奏、手法和改写成孔版语言的提示词，并说明如何用在万物拆解局的游戏解说风外壳上（假时间码 / HUD、确认闸门、数字面板、闪断）。不改三库条数，完整拆解包只留本机对照。
+
 ---
 
 ## 快速开始
@@ -252,7 +256,8 @@ GET /atlas-img/<目录>/<文件>       取参考图
 │   ├── GFDL许可全文.txt     GNU Free Documentation License v1.3 全文（GFDL 主图再分发必须附全文）
 │   ├── 第三方素材剔除记录.md    本地库保留、发布包剔除的第三方素材清单与执行结果
 │   ├── 数据来源与授权.md      逐来源授权说明
-│   └── awesome-gamedev-agent-skills.md  游戏开发 Agent 技能精选指针（Apache-2.0 上游，不搬运原文）
+│   ├── awesome-gamedev-agent-skills.md  游戏开发 Agent 技能精选指针（Apache-2.0 上游，不搬运原文）
+│   └── 界面叙事拆解_伪产品演示.md  伪产品演示短片的自产分析结论（不收原片画面与字幕）
 ├── skill.md                给 AI Agent 用的说明书（数据在哪、怎么检索、授权红线）
 └── .cache/                 采集中间产物（不入库）
 ```
@@ -328,6 +333,7 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
   不含上游仓库里「按他人成片填好的 brief」与复刻片（那部分字幕与画面设计属原作者，未随包分发）。
 - **游戏开发 Agent 技能指针**：上游 [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) 为 **Apache-2.0**。
   本仓库只收录中文说明（见 [`docs/awesome-gamedev-agent-skills.md`](docs/awesome-gamedev-agent-skills.md)），不搬运 79 个技能原文。
+- **界面叙事拆解**：西瓜视频短片《Fable 100》的原片内容未授权再分发。本仓库只收录自产分析结论（见 [`docs/界面叙事拆解_伪产品演示.md`](docs/界面叙事拆解_伪产品演示.md)），不收关键帧、字幕原文、配乐或界面标识。
 - **逐条署名**：504 张 atlas 主参考图的作者与权利声明，逐条列在 [`docs/图源署名.md`](docs/图源署名.md)
   （机器可读：`data/atlas-image-credits.json`）
 - **自产内容**：布光示意图、规格卡、本机渲染的预览图归本项目所有
