@@ -34,6 +34,13 @@ try {
 } catch {
   console.warn('  ! 未找到 提示词库.json，图鉴将不生成「Opus 提示词库」页签');
 }
+// MG 风格卡库：十五画境的 16 张 MG 制作卡（版式/时间表/配色/技术路线/样片源码），可缺省
+let mgcards = null;
+try {
+  mgcards = readJson(path.join(IDX, 'MG风格卡库.json'));
+} catch {
+  console.warn('  ! 未找到 MG风格卡库.json，图鉴将不生成「MG 风格卡库」页签');
+}
 
 const DATA = {
   generatedAt: styles.generatedAt,
@@ -46,6 +53,9 @@ if (vibe) {
 }
 if (prompts) {
   DATA.prompts = { name: prompts.name, counts: prompts.counts, items: prompts.items };
+}
+if (mgcards) {
+  DATA.mgcards = { name: mgcards.name, counts: mgcards.counts, categories: mgcards.categories, items: mgcards.items };
 }
 
 // 内联 JSON 的安全转义：避免 </script> 与 HTML 注释序列
@@ -195,6 +205,7 @@ main{max-width:1680px;margin:0 auto;padding:0 22px 60px}
       <button data-tab="lighting">光影库<span class="n" id="n-lighting"></span></button>
       ${vibe ? '<button data-tab="vibe">Vibe 画法库<span class="n" id="n-vibe"></span></button>' : ''}
       ${prompts ? '<button data-tab="prompts">Opus 提示词库<span class="n" id="n-prompts"></span></button>' : ''}
+      ${mgcards ? '<button data-tab="mgcards">MG 风格卡库<span class="n" id="n-mgcards"></span></button>' : ''}
     </div>
     <div class="search">
       <span class="icon">⌕</span>
@@ -246,8 +257,8 @@ let tab = 'styles';
 let cat = '';
 let q = '';
 let shown = PAGE;
-const SRC_ZH = { local:'本地', atlas:'atlas', 'motion-prompt':'motion-prompt', web:'网络', 'awesome-opus5-5-videos':'awesome-opus5-5' };
-const CAT_KEY = { styles:'category', motions:'packName', lighting:'category', vibe:'category', prompts:'category' };
+const SRC_ZH = { local:'本地', atlas:'atlas', 'motion-prompt':'motion-prompt', web:'网络', 'awesome-opus5-5-videos':'awesome-opus5-5', 'shiwu-huajing':'十五画境' };
+const CAT_KEY = { styles:'category', motions:'packName', lighting:'category', vibe:'category', prompts:'category', mgcards:'category' };
 
 document.getElementById('stamp').textContent = '生成于 ' + new Date(DATA.generatedAt).toLocaleString('zh-CN', { hour12:false });
 document.getElementById('n-styles').textContent = DATA.styles.items.length;
@@ -255,6 +266,7 @@ document.getElementById('n-motions').textContent = DATA.motions.items.length;
 document.getElementById('n-lighting').textContent = DATA.lighting.items.length;
 if (DATA.vibe) document.getElementById('n-vibe').textContent = DATA.vibe.items.length;
 if (DATA.prompts) document.getElementById('n-prompts').textContent = DATA.prompts.items.length;
+if (DATA.mgcards) document.getElementById('n-mgcards').textContent = DATA.mgcards.items.length;
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list = () => DATA[tab].items;
@@ -272,9 +284,20 @@ function match(it){
     if(c !== cat) return false;
   }
   if(!q) return true;
-  const s = (it.name+' '+(it.nameEn||'')+' '+(it.tags||[]).join(' ')+' '+(it.category||'')+' '+(it.packName||'')+' '+(it.prompt||'')
+  let s = (it.name+' '+(it.nameEn||'')+' '+(it.tags||[]).join(' ')+' '+(it.category||'')+' '+(it.packName||'')+' '+(it.prompt||'')
     +' '+(it.theme||'')+' '+(it.kind||'')+' '+(it.author||'')+' '+(it.techTags||[]).join(' ')+' '+(it.summary||'')
-    +' '+(it.detail?JSON.stringify(it.detail):'')).toLowerCase();
+    +' '+(it.detail?JSON.stringify(it.detail):''));
+  // MG 风格卡库：卡里的结构化字段也要能搜到（版式、时间表、配色、技术路线、踩坑、样片主题）
+  // 字段清单与 tools/检索.mjs、server/server.mjs 的检索口径保持一致
+  if(tab==='mgcards'){
+    s += ' '+(it.oneLiner||'')+' '+(it.fit||'')+' '+(it.unfit||'')+' '+(it.layout||'')+' '+(it.timeline||'')
+      +' '+(it.elements||'')+' '+(it.techRoute||'')+' '+(it.pitfalls||'')+' '+(it.paletteText||'')
+      +' '+(it.energy||'')+' '+(it.personality||'')+' '+(it.difficulty||'')+' '+(it.frame||'')
+      +' '+(it.topic||'')+' '+(it.film||'')+' '+(it.visual||'')+' '+(it.mvp||'')+' '+(it.music||'')
+      +' '+(it.backgroundText||'')+' '+(it.materialText||'')+' '+(it.referenceText||'')
+      +' '+(it.card||'');
+  }
+  s = s.toLowerCase();
   return s.includes(q);
 }
 function swatches(it){
@@ -321,6 +344,9 @@ function render(){
     const au = new Set(list().map(x=>x.author).filter(Boolean));
     document.getElementById('srcInfo').textContent = '作者 ' + au.size + ' 位 · 收录 ' + list().length + ' 条公开提示词';
     document.getElementById('cntInfo').textContent = '（上游 MIT 汇编；海报图仅本地保留）';
+  } else if(tab==='mgcards'){
+    document.getElementById('srcInfo').textContent = '上游 ' + (DATA.mgcards.items.length) + ' 张 MG 制作卡 · 样片源码与通用手艺随包分发';
+    document.getElementById('cntInfo').textContent = '（每张卡含版式坐标表、10 秒时间表、配色、技术路线与踩坑清单）';
   } else {
     document.getElementById('cntInfo').textContent = tab==='motions' ? '（含白模版条目 '+list().filter(x=>x.whitened).length+' 条）' : '';
   }
@@ -381,7 +407,7 @@ function openDrawer(it){
       + (cls ? '（'+esc(cls)+'）' : '') + warn + '</div>';
   }
   // 动效条目：附循环动图，点开抽屉即可看真实运动
-  if(it.preview) html += '<div class="mov-preview"><div class="mv-t">循环动效预览</div><img src="'+esc(imgUrl(it.preview))+'" alt="'+esc(it.name)+' 动效"></div>';
+  if(it.preview) html += '<div class="mov-preview"><div class="mv-t">'+(tab==='mgcards'?'样片动图预览':'循环动效预览')+'</div><img src="'+esc(imgUrl(it.preview))+'" alt="'+esc(it.name)+' 动效"></div>';
 
   html += kv([
     ['分类', it.category || it.packName],
@@ -403,6 +429,7 @@ function openDrawer(it){
     motions: '动效提示词 · 时序 / 缓动 / 幅度',
     lighting: '光影提示词 · 光位 / 光质 / 光比 / 色温',
     prompts: '提示词原文 · 作者公开发布',
+    mgcards: 'MG 制作卡提示词 · 画面 / 配色 / 动法 / 光影',
   };
   html += pre(PROMPT_HEAD[tab] || '提示词', it.prompt);
 
@@ -465,6 +492,42 @@ function openDrawer(it){
     html += '<div class="credit"><b>出处与授权</b>：'+esc(it.credit||'')+'（' + esc(it.license||'') + '）。'
       + '提示词原文版权归各原作者；海报图为第三方作品画面，仅本地保留、不随包分发。</div>';
   }
+  if(tab==='mgcards'){
+    html += kv([
+      ['卡号', it.cardNo ? 'No.' + it.cardNo : null],
+      ['分类', it.category],
+      ['一句话', it.oneLiner],
+      ['适合', it.fit],
+      ['不适合', it.unfit],
+      ['场景标签', (it.tags||[]).join(' · ')],
+      ['动效性格', it.personality],
+      ['能量', it.energy],
+      ['难度', it.difficulty],
+      ['画幅', it.frame],
+      ['样片主题', it.topic],
+      ['对应风格库条目', (it.relatedStyles||[]).join(' · ')],
+    ]);
+    html += pre('一眼认出它', it.visual);
+    html += pre('最容易做成「不像」的原因', it.unlike);
+    if(it.layout) html += pre('画面版式（坐标级）', it.layout);
+    if(it.elements) html += pre('必备元素', it.elements);
+    if(it.timeline) html += pre(it.timeline.indexOf('动画语法') >= 0 ? '动画语法' : '时间表（10 秒节奏）', it.timeline);
+    html += pre('配色原文', it.paletteText);
+    if(it.backgroundText) html += pre('背景', it.backgroundText);
+    if(it.materialText) html += pre('素材', it.materialText);
+    html += pre('字体', it.fontText);
+    html += pre('技术路线', it.techRoute);
+    html += pre('最小可行做法（一般模型）', it.mvp);
+    html += pre('进阶做法（强模型）', it.advanced);
+    html += pre('常见做砸', it.pitfalls);
+    html += pre('配乐', it.music);
+    if(it.referenceText) html += pre('参考作品', it.referenceText);
+    if(it.cardUrl){
+      html += '<div class="sec"><h3>上游风格卡原文</h3><div class="links"><a href="'+esc(it.cardUrl)+'" target="_blank" rel="noopener">'+esc(it.cardUrl)+'</a></div></div>';
+    }
+    html += '<div class="credit"><b>出处与授权</b>：'+esc(it.credit||'')+'（'+esc(it.license||'')+'）。'
+      + '样片画面为上游作者原创，随包分发；通用手艺与样片源码的完整目录随包放在 <code>tools/库源/MG风格卡/</code>。</div>';
+  }
 
   if(it.whitened){
     html += '<div class="sec"><h3>白模版 · 去风格化</h3><div class="pre"><span class="lb">'+
@@ -513,6 +576,14 @@ function openDrawer(it){
       + '\\n\`\`\`text\\n' + (it.prompt||'') + '\\n\`\`\`\\n\\n'
       + '出处：' + (it.credit||'') + '（' + (it.license||'') + '）';
     acts.push(['copy','复制提示词 + 出处', meta]);
+  }
+  if(tab==='mgcards'){
+    acts.push(['copy','复制 MG 制作卡提示词', it.prompt]);
+    const full = (it.card||'') + '\\n\\n---\\n出处：' + (it.credit||'') + '（' + (it.license||'') + '）'
+      + '\\n风格卡原文：' + (it.cardUrl||'');
+    acts.push(['copy','复制完整风格卡', full]);
+    if(it.code && it.code.js) acts.push(['copy','复制样片源码', it.code.js]);
+    else if(it.code && it.code.html) acts.push(['copy','复制样片入口', it.code.html]);
   }
   html += '<div class="dacts">' + acts.map((a,i)=>'<button class="btn '+(i===0?'pri':'')+'" data-act="'+i+'">'+esc(a[1])+'</button>').join('') + '</div>';
 
@@ -602,7 +673,8 @@ const size = (Buffer.byteLength(html) / 1048576).toFixed(2);
 console.log(`已生成 ${OUT}`);
 console.log(`体积 ${size} MB；风格 ${DATA.styles.items.length} / 动效 ${DATA.motions.items.length} / 光影 ${DATA.lighting.items.length}`
   + (DATA.vibe ? ` / Vibe 画法 ${DATA.vibe.items.length}` : '')
-  + (DATA.prompts ? ` / Opus 提示词 ${DATA.prompts.items.length}` : ''));
+  + (DATA.prompts ? ` / Opus 提示词 ${DATA.prompts.items.length}` : '')
+  + (DATA.mgcards ? ` / MG 风格卡 ${DATA.mgcards.items.length}` : ''));
 
 // 自检：抽出内联 <script> 做语法检查，防止模板字符串吃掉转义导致运行时报错
 const m = html.match(/<script>([\s\S]*?)<\/script>/);

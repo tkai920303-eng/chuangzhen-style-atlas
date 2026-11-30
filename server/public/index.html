@@ -31,14 +31,14 @@ a{color:var(--accent)}
 <body>
 <div class="wrap">
   <h1>素材风格图鉴</h1>
-  <p class="sub">视觉风格 · 动效语言 · 光影布光 —— 三个可直接复制使用的参考库，每条都带参考图与成品提示词。</p>
+  <p class="sub">视觉风格 · 动效语言 · 光影布光 · 画法 · 提示词原文 · MG 风格卡 —— 六个可直接复制使用的参考库，每条都带参考图与成品提示词。</p>
 
   <div class="stats" id="stats"><div class="card"><div class="n">…</div><div class="t">加载中</div></div></div>
 
   <p><a class="cta" href="/atlas">打开视觉参考图鉴 →</a></p>
 
   <h2>我的作品</h2>
-  <p>这个仓库<strong>只提供参考库</strong>（风格 / 动效 / 光影）。你自己的作品库是另一回事——
+  <p>这个仓库<strong>只提供参考库</strong>（风格 / 动效 / 光影 / Vibe 画法 / Opus 提示词 / MG 风格卡）。你自己的作品库是另一回事——
   用仓库自带的扫描器索引你自己的目录，两边互不干扰：</p>
   <pre><code>npm run scan -- "D:/你的作品目录"   # 扫描并索引你自己的作品
 npm start                            # 然后打开 http://127.0.0.1:5178/myworks</code></pre>
@@ -53,6 +53,7 @@ npm start                            # 然后打开 http://127.0.0.1:5178/mywork
     <li><b>光影库</b>：光位、光质、光比、色温，配自产的布光示意图。</li>
     <li><b>Vibe 画法库</b>：一条无旁白知识短片的方法条目 —— 六种画法、画面语法、外观规格、分镜表与引擎件清单。</li>
     <li><b>Opus 提示词库</b>：703 条「用代码拍视频」的公开提示词原文，附作者与原帖链接。</li>
+    <li><b>MG 风格卡库</b>：16 张 MG 制作卡 —— 1920×1080 版式坐标表、10 秒时间表、设计色板、技术路线、踩坑清单与样片源码。</li>
     <li>每个条目都能一键复制提示词；动效条目在详情里可以直接播放循环预览动图。</li>
   </ul>
 
@@ -68,6 +69,7 @@ GET /api/atlas/motions           动效库全量
 GET /api/atlas/lighting          光影库全量
 GET /api/atlas/vibe              Vibe 画法库全量（?q= 搜索，?cat= 分类）
 GET /api/atlas/prompts           Opus 提示词库全量（?q= 搜索，?cat= 分类）
+GET /api/atlas/mgcards           MG 风格卡库全量（?q= 搜索，?cat= 分类）
 GET /atlas-img/&lt;目录&gt;/&lt;文件&gt;   参考图</code></pre>
 
   <footer id="foot">素材风格图鉴 · 零第三方依赖的本地素材库</footer>
@@ -81,6 +83,7 @@ fetch('/api/atlas').then(r=>r.json()).then(d=>{
     ['lighting','光影库','光位 / 光质 / 光比 / 色温'],
     ['vibe','Vibe 画法库','知识短片的方法条目（文字规则 + 配色 token）'],
     ['prompts','Opus 提示词库','公开提示词原文，附作者与原帖'],
+    ['mgcards','MG 风格卡库','MG 制作卡：版式坐标表 + 10 秒时间表 + 样片源码'],
   ];
   document.getElementById('stats').innerHTML=rows.map(([k,t,desc])=>{
     const lib=L[k]||{};const c=lib.counts||{};const n=c.total!==undefined?c.total:(c.items||0);

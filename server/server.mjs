@@ -1,6 +1,6 @@
 // 素材风格图鉴 · 零依赖服务
 //
-// 只做一件事：把三个参考库与它们的参考图，以网页形式提供出来。
+// 只做一件事：把六个参考库与它们的参考图，以网页形式提供出来。
 // 不引入任何第三方依赖，Node ≥ 18 即可运行。
 //
 //   node server/server.mjs            默认 127.0.0.1:5178
@@ -27,6 +27,7 @@ const LIBS = {
   lighting: path.join(DATA, '光影库.json'),
   vibe: path.join(DATA, 'Vibe画法库.json'),
   prompts: path.join(DATA, '提示词库.json'),
+  mgcards: path.join(DATA, 'MG风格卡库.json'),
 };
 
 const MIME = {
@@ -159,14 +160,25 @@ function serveAsset(res, urlPath) {
 }
 
 // 库列表查询：?q= 全文过滤，?cat= 分类过滤
+// 检索字段与离线检索脚本 tools/检索.mjs、图鉴前端 match() 保持一致，
+// 否则同一个词在网页上搜得到、在接口上搜不到。
+// EXTRA 是 MG 风格卡库独有的结构化字段（其余库没有这些字段，不影响检索）。
+const EXTRA_SEARCH_FIELDS = [
+  'oneLiner', 'fit', 'unfit', 'layout', 'timeline', 'techRoute', 'pitfalls', 'elements',
+  'backgroundText', 'materialText', 'referenceText', 'paletteText', 'topic', 'film',
+  'energy', 'personality', 'frame', 'card',
+];
 function filterLib(doc, q, cat) {
   let items = doc.items || [];
   if (cat) items = items.filter((x) => x.category === cat || x.pack === cat || x.packName === cat);
   if (q) {
     const needle = q.toLowerCase();
     items = items.filter((x) =>
-      [x.name, x.nameEn, x.id, x.category, x.description, x.meaning, x.prompt, x.theme, x.kind,
-        (x.tags || []).join(' '), x.detail ? JSON.stringify(x.detail) : '']
+      [x.name, x.nameEn, x.id, x.category, x.packName, x.meaning, x.description, x.effect,
+        x.prompt, x.summary, x.author, x.theme, x.kind,
+        (x.techTags || []).join(' '), (x.tags || []).join(' '),
+        x.detail ? JSON.stringify(x.detail) : '']
+        .concat(EXTRA_SEARCH_FIELDS.map((k) => x[k]))
         .filter(Boolean)
         .join(' ')
         .toLowerCase()

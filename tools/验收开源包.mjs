@@ -88,11 +88,13 @@ const health = await req('/api/health');
 check('健康检查 ok', health.status === 200 && JSON.parse(health.body).ok === true);
 const api = await req('/api/atlas');
 const apiJson = JSON.parse(api.body);
-check('库概要三库齐全', api.status === 200 && ['styles', 'motions', 'lighting'].every((k) => apiJson.libs[k]));
+check('库概要六库齐全', api.status === 200 && ['styles', 'motions', 'lighting', 'vibe', 'prompts', 'mgcards'].every((k) => apiJson.libs[k]));
 check('库概要含 Vibe 画法库', api.status === 200 && !!apiJson.libs.vibe);
+check('库概要含 Opus 提示词库', api.status === 200 && !!apiJson.libs.prompts);
+check('库概要含 MG 风格卡库', api.status === 200 && !!apiJson.libs.mgcards);
 console.log(
   '  条目数：' +
-    ['styles', 'motions', 'lighting', 'vibe'].map((k) => `${k}=${apiJson.libs[k]?.counts?.total ?? apiJson.libs[k]?.counts?.items ?? '?'}`).join('  ')
+    ['styles', 'motions', 'lighting', 'vibe', 'prompts', 'mgcards'].map((k) => `${k}=${apiJson.libs[k]?.counts?.total ?? apiJson.libs[k]?.counts?.items ?? '?'}`).join('  ')
 );
 const all = await req('/api/atlas/styles');
 const allJson = JSON.parse(all.body);
@@ -114,10 +116,18 @@ const vibeJson = JSON.parse(vibeAll.body);
 check('Vibe 画法库可取', vibeAll.status === 200 && vibeJson.total > 0, `total=${vibeJson.total}`);
 const vibeQ = await req('/api/atlas/vibe?q=' + encodeURIComponent('转场'));
 check('Vibe 画法库可搜索', vibeQ.status === 200 && JSON.parse(vibeQ.body).total > 0, `total=${JSON.parse(vibeQ.body).total}`);
+const promptsAll = await req('/api/atlas/prompts');
+const promptsJson = JSON.parse(promptsAll.body);
+check('Opus 提示词库可取', promptsAll.status === 200 && promptsJson.total > 0, `total=${promptsJson.total}`);
+const mgAll = await req('/api/atlas/mgcards');
+const mgJson = JSON.parse(mgAll.body);
+check('MG 风格卡库可取', mgAll.status === 200 && mgJson.total > 0, `total=${mgJson.total}`);
+const mgQ = await req('/api/atlas/mgcards?q=' + encodeURIComponent('时间表'));
+check('MG 风格卡库可搜索', mgQ.status === 200 && JSON.parse(mgQ.body).total > 0, `total=${JSON.parse(mgQ.body).total}`);
 
 console.log('\n=== 3. 参考图 ===');
 // 注意：上游 vibe 的样片图未获再分发授权，不随包分发，因此这里没有「知识短片参考图」
-const imgDirs = ['风格参考图', '动效预览图', '动效参考图', '光影参考图'];
+const imgDirs = ['风格参考图', '动效预览图', '动效参考图', '光影参考图', 'MG参考图'];
 for (const d of imgDirs) {
   const dir = path.join(PKG, 'assets', d);
   const f = fs.readdirSync(dir).find((x) => /\.(webp|png|jpg)$/i.test(x));

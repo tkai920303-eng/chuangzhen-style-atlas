@@ -1,7 +1,7 @@
 {
   "name": "chuangzhen-style-atlas",
   "version": "1.0.0",
-  "description": "素材风格图鉴：风格库 / 动效库 / 光影库三个可复制的参考库，每条都带参考图与成品提示词",
+  "description": "素材风格图鉴：风格 / 动效 / 光影 / Vibe 画法 / Opus 提示词 / MG 风格卡六个可复制的参考库，每条都带参考图与成品提示词",
   "type": "module",
   "license": "MIT",
   "author": "tkai920303-eng",
@@ -13,7 +13,7 @@
   "bugs": {
     "url": "https://github.com/tkai920303-eng/chuangzhen-style-atlas/issues"
   },
-  "keywords": ["design-system", "style-guide", "motion", "lighting", "prompt", "atlas", "素材库", "风格库", "动效库", "光影库"],
+  "keywords": ["design-system", "style-guide", "motion", "lighting", "prompt", "atlas", "素材库", "风格库", "动效库", "光影库", "画法库", "提示词库", "风格卡"],
   "engines": {
     "node": ">=18"
   },

@@ -1,14 +1,14 @@
 // 统一路径解析：同一套脚本同时服务于「本地素材库」与「开源发布包」两种布局
 //
 // 本地素材库布局（开发态）
-//   <根>/03_索引/            三个库 JSON + components.json
-//   <根>/02_素材/图片库/      参考图（风格参考图 / 动效预览图 / 动效参考图 / 光影参考图）
+//   <根>/03_索引/            六个库 JSON + components.json
+//   <根>/02_素材/图片库/      参考图（风格参考图 / 动效预览图 / 动效参考图 / 光影参考图 / MG参考图）
 //   <根>/04_工具/_抓取缓存/   采集与构建中间产物
 //   <根>/05_工作台/public/    工作台前端
 //
 // 开源发布包布局（交付态）
-//   <根>/data/                三个库 JSON + components.json
-//   <根>/assets/              参考图（同样的四个子目录）
+//   <根>/data/                六个库 JSON + components.json
+//   <根>/assets/              参考图（同样的五个子目录）
 //   <根>/.cache/              采集与构建中间产物（不入库）
 //   <根>/server/public/       工作台前端
 //
@@ -69,6 +69,8 @@ export const IMG_STYLE = '风格参考图';
 export const IMG_MOTION = '动效预览图';
 export const IMG_MOTION_CARD = '动效参考图';
 export const IMG_LIGHT = '光影参考图';
+// MG 风格卡参考图：样片静帧（抽帧）+ 样片动图（上游自带），来自十五画境
+export const IMG_MGCARD = 'MG参考图';
 // 界面截图：图鉴页面的实拍图，用于 README 配图与仓库封面图（自产内容）
 export const IMG_SCREENSHOT = '界面截图';
 // 注：vibe 的样片图在本地库是 02_素材\图片库\知识短片参考图\，但**不随开源包分发**

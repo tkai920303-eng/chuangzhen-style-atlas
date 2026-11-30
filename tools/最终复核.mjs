@@ -20,6 +20,7 @@ const files = [
   ['风格库.json', 567],
   ['动效库.json', 385],
   ['光影库.json', 141],
+  ['MG风格卡库.json', 16],
 ];
 const docs = {};
 for (const [rel, expect] of files) {
@@ -222,23 +223,58 @@ if (promptExists) {
   }
 }
 
-console.log('\n=== 8. file:// 离线打开的相对路径 ===');
+console.log('\n=== 8. MG 风格卡库 ===');
+const mgPath = path.join(P.data, 'MG风格卡库.json');
+const mgExists = fs.existsSync(mgPath);
+check('data/MG风格卡库.json', mgExists, mgExists ? `${(fs.statSync(mgPath).size / 1024).toFixed(1)} KB` : '缺失');
+if (mgExists) {
+  const mgdoc = JSON.parse(fs.readFileSync(mgPath, 'utf8').replace(/^\uFEFF/, ''));
+  const MG = mgdoc.items || [];
+  check('MG 风格卡库 16 条', MG.length === 16, `${MG.length} 条`);
+  check('id 唯一', new Set(MG.map((x) => x.id)).size === MG.length);
+  check('每条都有完整风格卡正文', MG.every((x) => x.card && x.card.length > 1000));
+  check(
+    '每条都有四段式制作卡提示词',
+    MG.every((x) => x.prompt && x.prompt.includes('【画面】') && x.prompt.includes('【配色】') && x.prompt.includes('【动法】') && x.prompt.includes('【光影】'))
+  );
+  check('每条都有版式或必备元素（上游两套版式）', MG.every((x) => (x.layout && x.layout.length > 100) || (x.elements && x.elements.length > 100)));
+  check(
+    '时间表 / 动画语法独立章节（上游 16 张卡里 8 张有，其余 8 张节奏写在「必备元素」里）',
+    MG.filter((x) => x.timeline && x.timeline.length > 50).length >= 8,
+    `${MG.filter((x) => x.timeline && x.timeline.length > 50).length} 条`
+  );
+  check('每条都有技术路线与踩坑清单', MG.every((x) => x.techRoute && x.pitfalls));
+  check('每条都有授权与署名', MG.every((x) => x.license && x.credit && x.sourceUrl && x.cardUrl));
+  check('每条都有分类', MG.every((x) => x.category && x.category !== '未分类'));
+  check('每条都有样片参考图与动图预览', MG.every((x) => (x.refs || []).length > 0 && !!x.preview));
+  check('样片源码随包分发', fs.existsSync(path.join(P.tools, '库源', 'MG风格卡', 'examples', 'films')));
+  check('OFL 字体与许可全文随包分发', fs.existsSync(path.join(P.tools, '库源', 'MG风格卡', 'examples', 'assets', 'fonts', 'FONTS.md'))
+    && fs.existsSync(path.join(P.tools, '库源', 'MG风格卡', 'licenses', 'OFL-1.1.txt')));
+  const mgRefs = MG.flatMap((x) => x.refs || []);
+  check('MG 参考图全部存在', mgRefs.every((f) => imgSet.has(f)), mgRefs.filter((f) => !imgSet.has(f)).slice(0, 3).join(' '));
+  const mgPrev = MG.map((x) => x.preview).filter(Boolean);
+  check('MG 样片动图全部存在', mgPrev.every((f) => imgSet.has(f)), mgPrev.filter((f) => !imgSet.has(f)).slice(0, 3).join(' '));
+  check('MG 参考图 32 张（静帧 16 + 动图 16）', (dirs['MG参考图'] || 0) === 32, `${dirs['MG参考图'] || 0} 张`);
+}
+
+console.log('\n=== 9. file:// 离线打开的相对路径 ===');
 const htmlDir = path.dirname(htmlP);
 const rel = path.resolve(htmlDir, path.relative(path.dirname(htmlP), P.assets));
 check('图鉴相对图片根目录解析正确', rel === P.assets, rel);
 
-console.log('\n=== 9. 图鉴内联数据 ===');
+console.log('\n=== 10. 图鉴内联数据 ===');
 const html = fs.readFileSync(htmlP, 'utf8');
 check('内联了三库', html.includes('"styles"') && html.includes('"motions"') && html.includes('"lighting"'));
 check('内联了 Vibe 画法库', html.includes('"vibe"') && html.includes('Vibe 画法库'));
 check('内联了 Opus 提示词库', html.includes('"prompts"') && html.includes('Opus 提示词库'));
+check('内联了 MG 风格卡库', html.includes('"mgcards"') && html.includes('MG 风格卡库'));
 check('无外部脚本引用', !/<script[^>]+src=/.test(html));
 const extTags = [...html.matchAll(/<(script|link)\b[^>]*\b(?:src|href)=["']([^"']+)["']/gi)]
   .map((x) => x[2]).filter((t) => /^https?:/i.test(t));
 check('无外部 script/link 依赖', extTags.length === 0, extTags.slice(0, 3).join(' '));
-check('复制按钮存在', html.includes('一键复制风格配置') && html.includes('复制白模版') && html.includes('复制光影提示词') && html.includes('复制这条方法') && html.includes('复制提示词原文'));
+check('复制按钮存在', html.includes('一键复制风格配置') && html.includes('复制白模版') && html.includes('复制光影提示词') && html.includes('复制这条方法') && html.includes('复制提示词原文') && html.includes('复制 MG 制作卡提示词') && html.includes('复制完整风格卡'));
 
-console.log('\n=== 10. 公开包脱敏检查 ===');
+console.log('\n=== 11. 公开包脱敏检查 ===');
 if (P.layout === 'package') {
   // 发布前必须保证：包里不能出现本机绝对路径、不能出现 Windows 用户名
   // 盘符必须前面不是字母数字，否则英文单词结尾（"...Spec:\n- Scene"）会被误判成路径

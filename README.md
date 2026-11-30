@@ -7,10 +7,10 @@
 
 <div align="center">
 
-**567** 风格 &nbsp;·&nbsp; **385** 动效 &nbsp;·&nbsp; **141** 光影 &nbsp;·&nbsp; **26** 画法 &nbsp;·&nbsp; **703** 提示词 &nbsp;·&nbsp; **1176** 参考图 &nbsp;·&nbsp; **964** 配色板
+**567** 风格 &nbsp;·&nbsp; **385** 动效 &nbsp;·&nbsp; **141** 光影 &nbsp;·&nbsp; **26** 画法 &nbsp;·&nbsp; **703** 提示词 &nbsp;·&nbsp; **16** 风格卡 &nbsp;·&nbsp; **1208** 参考图 &nbsp;·&nbsp; **981** 配色板
 </div>
 
-> 五个可以直接抄作业的参考库 —— 视觉风格、动效语言、光影布光、提示词原文、知识短片方法；
+> 六个可以直接抄作业的参考库 —— 视觉风格、动效语言、光影布光、提示词原文、知识短片方法、MG 制作卡；
 > 每一条都带参考图或原文出处，每一条都能一键复制。
 
 > [!WARNING]
@@ -18,12 +18,13 @@
 > 引用任何一张图之前，先看 [`NOTICE.md`](NOTICE.md) 与 [`docs/图源署名.md`](docs/图源署名.md)。
 > 「Vibe 画法库」的上游方法是 **MIT**、字体是 **SIL OFL**，可自由引用（见 NOTICE）。
 > 「Opus 提示词库」的提示词原文来自 **MIT** 汇编仓库，**海报图不是** —— 画面只留本地，不随包分发。
+> 「MG 风格卡库」的上游是 **MIT**，样片画面、样片源码与 6 款 **SIL OFL** 字体都可随包再分发（见 NOTICE）。
 
 零第三方依赖的本地素材库：克隆下来 `npm start` 就能用 —— 不要数据库，不要构建，不要联网，也不要账号。
 
 ![图鉴界面 · 风格库 567 条](assets/界面截图/图鉴总览_风格库网格_界面.jpg)
 
-*`npm start` 之后的真实界面：五个页签、分类筛选、条目卡片与实拍配色。*
+*`npm start` 之后的真实界面：六个页签、分类筛选、条目卡片与实拍配色。*
 
 ---
 
@@ -36,7 +37,7 @@
 
 ---
 
-## 五个库
+## 六个库
 
 | 库 | 条&nbsp;目 | 解决什么问题 | 参考图 |
 |---|:--:|---|---|
@@ -45,6 +46,7 @@
 | **光影库** `lighting` | 141 | 光**打在哪**、软不软、比多少、多冷 | 134 条有图，含自产布光示意图 |
 | **Vibe 画法库** `vibe` | 26 | 一条知识短片**怎么做**：六种画法、画面语法、外观规格、分镜表、引擎件 | 无 —— 方法库，条目是文字规则 + 配色 token |
 | **Opus 提示词库** `prompts` | 703 | 「用代码拍视频」**该怎么下指令**：616 位作者的公开提示词原文 | 703 张海报**未随包分发**（第三方作品画面） |
+| **MG 风格卡库** `mgcards` | 16 | 一支 10 秒 MG **怎么排**：版式坐标表、10 秒时间表、设计色板、技术路线、踩坑清单、样片源码 | 16 张样片静帧 + 16 张样片动图 |
 
 ### 风格库 567 条怎么来的
 
@@ -116,17 +118,38 @@
 
 > 克隆之后打开图鉴的「Opus 提示词库」页签，每张卡片的图片位会写「海报未随包分发」——**那是刻意的，不是缺图**。这个库的价值在提示词原文，不在别人的成片画面。
 
-这也是这个库与前三个库最大的差别：**前三个库卖的是方法，第五个库卖的是别人的原话**。所以它不给参考图，只给原文、出处与作者。
+这也是这个库与前三个库最大的差别：**前三个库卖的是方法，Opus 这个库卖的是别人的原话**。所以它不给参考图，只给原文、出处与作者。
+
+### MG 风格卡库 16 条怎么来的
+
+来自开源项目 [liuhaisi2026212-maker/motion-palette-15](https://github.com/liuhaisi2026212-maker/motion-palette-15)（MIT，26 star）——「十五画境·AI 动画手艺书」。本仓库把它 **16 张 MG 风格卡**整份收进来，并连同通用手艺、样片源码与字体一起随包分发：
+
+- **16 张风格卡** —— 赛博 HUD、综艺花字、包豪斯几何、扁平矢量、线条一笔画、等轴 2.5D、3D 质感、逐帧手绘、拼贴剪贴、液态流动、形变、复古霓虹 VHS、弥散玻璃、贴纸人科普、像素风、剪纸皮影
+- **每张卡的结构** —— 一眼认出它 / 适合与不适合 / 最容易做成「不像」的原因 / 画面版式坐标表或「必备元素」/ 10 秒时间表或「动画语法」/ 设计色板 / 字体 / Canvas·Three.js 技术路线 / 最小可行做法 / 进阶做法 / 常见做砸 / 配乐
+- **11 篇通用手艺** —— 工作流程、通用手艺、渲染与导出、踩坑清单、自查与评审、一般模型怎么做、版权与素材、动画手艺进阶、单风格与合集、从需求到方案、工具怎么选
+- **16 支样片源码** —— 每支风格一支完整短片的 `film.js` + `film.html`（像素风那支是「镜头表 + `kits/pixel` 零件库」的实现）
+- **运行时** —— `starter/` 里的 `lib/`（core / draw / motion / looks / reel）、`tools/`（渲染 / 自查 / 拼接）、`index.html` 工作台，原样随包分发
+- **6 款字体** —— 全部 SIL OFL 1.1，可随项目再分发（附 OFL 全文与逐款出处表）
+
+每条能一键复制**MG 制作卡提示词**（画面 / 配色 / 动法 / 光影四段式）、**完整风格卡**（含上游出处）与**样片源码**。
+
+**为什么单独开一个库，不并进风格库？** 风格库收的是**静态视觉风格**（一眼认出它 + 配色 + 参考图）；这 16 张卡是**完整的 MG 制作卡** —— 版式坐标表、10 秒时间表、Canvas 技术路线、最小可行做法、踩坑清单。塞进风格库的四段式提示词会把这些结构压扁。所以它是**第六个库**，并且每条都标注了风格库里的对应条目（`local-15-01` … `local-15-15`），两边能互相找得到。
+
+**参考图怎么来的？** 上游的 16 张 `docs/readme/films/*.webp` 是样片动图（480×270 动画 WebP），本仓库原样保留；静态参考图则从上游 `docs/videos/*.mp4`（720p 样片）**抽帧**得到 1280×720 静帧 —— 两套都在 `assets/MG参考图/`。
+
+**上游 `legacy/` 目录没有收。** 那是 v0.3 模板版，直接基于 [Vincentwei1021/mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15)（MIT）改的，体量大（36 MB 位图 + 31 MB 字体）、素材来源更杂，而且与 `skills/shiwu-huajing/examples/films/` 下那 16 支**作者原创**样片内容重叠。本仓库只收 `skills/shiwu-huajing/` 这一支（作者自写、方法与样片都是原创），上游 `LICENSE` 与 `NOTICE.md` 原文随包保留。
+
+> 一处要说明白：3D 质感那支样片运行时**从 CDN 加载 three.js**（上游的设计），离线环境跑不了那支；其余 15 支与 `starter/` 运行时都是零依赖的。
 
 ### 游戏开发 Agent 技能指针（精选 10 项）
 
 来自开源合集 [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills)（Apache-2.0，79 项）。本仓库**不搬运技能原文**，只留一份精选说明：[`docs/awesome-gamedev-agent-skills.md`](docs/awesome-gamedev-agent-skills.md)。
 
-选用的是打击感、成套素材、HUD、镜头、着色、游戏音频，以及以后可能用到的 three.js / PixiJS 共 10 项，给私有产线以后往「游戏解说 / 游戏实况」观感靠时当参考。主流程仍是 MotionHarness + GSAP 的孔版动画。没有装路由和 genres / workflows，也不改三库条数。
+选用的是打击感、成套素材、HUD、镜头、着色、游戏音频，以及以后可能用到的 three.js / PixiJS 共 10 项，给私有产线以后往「游戏解说 / 游戏实况」观感靠时当参考。主流程仍是 MotionHarness + GSAP 的孔版动画。没有装路由和 genres / workflows，也不改各库条数。
 
 ### 界面叙事拆解（伪产品演示）
 
-从西瓜视频短片《Fable 100》的逆向拆解里蒸馏出的方法结论，见 [`docs/界面叙事拆解_伪产品演示.md`](docs/界面叙事拆解_伪产品演示.md)。原片画面、字幕、配乐与界面标识未授权再分发，本仓库只收结构、节奏、手法和改写成孔版语言的提示词，并说明如何用在私有产线的游戏解说风外壳上（假时间码 / HUD、确认闸门、数字面板、闪断）。不改三库条数，完整拆解包只留本机对照。
+从西瓜视频短片《Fable 100》的逆向拆解里蒸馏出的方法结论，见 [`docs/界面叙事拆解_伪产品演示.md`](docs/界面叙事拆解_伪产品演示.md)。原片画面、字幕、配乐与界面标识未授权再分发，本仓库只收结构、节奏、手法和改写成孔版语言的提示词，并说明如何用在私有产线的游戏解说风外壳上（假时间码 / HUD、确认闸门、数字面板、闪断）。不改各库条数，完整拆解包只留本机对照。
 
 ---
 
@@ -139,7 +162,7 @@ npm ci           # 运行时零依赖；playwright-core 仅供预览渲染工具
 npm start        # → http://127.0.0.1:5178
 ```
 
-打开 <http://127.0.0.1:5178/atlas> 就是**视觉参考图鉴**：五个页签、分类筛选、全文搜索，点条目开抽屉看详情。
+打开 <http://127.0.0.1:5178/atlas> 就是**视觉参考图鉴**：六个页签、分类筛选、全文搜索，点条目开抽屉看详情。
 
 **图鉴也可以直接双击打开**：`server/public/atlas.html` 是单文件自包含 HTML（零外部脚本与链接，数据全部内联），用 `file://` 打开时会自动改走相对路径读本地图片。
 
@@ -169,6 +192,9 @@ npm start                            # 然后打开 http://127.0.0.1:5178/mywork
 | 光影库条目 | 复制光影提示词 | 光位 / 光质 / 光比 / 色温 |
 | Opus 提示词库条目 | 复制提示词原文 | 作者公开的提示词原文 |
 | Opus 提示词库条目 | 复制提示词 + 出处 | 提示词 + 作者 + 原帖 + MIT 声明 |
+| MG 风格卡库条目 | 复制 MG 制作卡提示词 | 画面 / 配色 / 动法 / 光影 四段式 |
+| MG 风格卡库条目 | 复制完整风格卡 | 风格卡全文 + 上游出处 |
+| MG 风格卡库条目 | 复制样片源码 | 该风格那支样片的 `film.js`（像素风支给 `index.html`） |
 | 顶栏 | 复制筛选清单 / 复制全部提示词 | 当前筛选结果 / 全库 |
 
 ![图鉴界面 · 条目详情与一键复制](assets/界面截图/图鉴总览_条目抽屉_界面.jpg)
@@ -190,6 +216,8 @@ npm run search -- styles bloom --limit=3      # 风格库按关键词
 npm run search -- motions pop-in --cat=镜头运动 # 动效库 + 分类
 npm run search -- lighting 逆光                # 光影库
 npm run search -- prompts three.js            # Opus 提示词库（可搜提示词正文 / 作者 / 技术标签）
+npm run search -- mgcards 锁定                 # MG 风格卡库（可搜版式 / 时间表 / 配色 / 踩坑）
+npm run search -- mgcards --list-cats          # 先看有哪些分类
 npm run search -- prompts --list-cats          # 先看有哪些分类
 npm run search -- motions --list-cats          # 先看有哪些分类
 npm run search -- styles bloom --json          # JSON 输出，供脚本消费
@@ -210,12 +238,13 @@ cp skill.md <agent-skills-dir>/style-atlas/SKILL.md
 ### HTTP 接口
 
 ```
-GET /api/atlas                    五个库概要
+GET /api/atlas                    六个库概要
 GET /api/atlas/styles             风格库（?q= 搜索 &cat= 分类过滤）
 GET /api/atlas/motions            动效库
 GET /api/atlas/lighting           光影库
 GET /api/atlas/vibe               Vibe 画法库（?q= 搜索 &cat= 分类）
 GET /api/atlas/prompts            Opus 提示词库（?q= 搜索 &cat= 分类）
+GET /api/atlas/mgcards            MG 风格卡库（?q= 搜索 &cat= 分类）
 GET /atlas-img/<目录>/<文件>       取参考图
 ```
 
@@ -227,14 +256,15 @@ GET /atlas-img/<目录>/<文件>       取参考图
 
 ```
 .
-├── data/                  五个库 JSON + 组件清单 + 配色板 + 图源署名表
+├── data/                  六个库 JSON + 组件清单 + 配色板 + 图源署名表
 │   ├── 风格库.json          567 条
 │   ├── 动效库.json          385 条
 │   ├── 光影库.json          141 条
 │   ├── Vibe画法库.json      26 条   知识短片的方法条目（六种画法 / 画面语法 / 外观规格 / 分镜表 / 引擎件）
 │   ├── 提示词库.json        703 条   Opus 5.5 视频提示词原文 + 作者 + 原帖 + 技术标签
+│   ├── MG风格卡库.json      16 条    MG 制作卡：版式坐标表 + 10 秒时间表 + 设计色板 + 技术路线 + 踩坑 + 样片源码
 │   ├── components.json      组件清单（已脱敏：只留元数据，剥掉本机路径）
-│   ├── 配色板.json          964 条参考图的实解码配色（随包分发，CI 无 ffmpeg 无法重算）
+│   ├── 配色板.json          981 条参考图的实解码配色（随包分发，CI 无 ffmpeg 无法重算）
 │   ├── vibe件清单.json      VKit 25 件 + VK 核心 API 21 项（从上游代码实际解析）
 │   ├── atlas-image-credits.json  504 张 atlas 主图的逐条授权判读
 │   └── third-party-exclusion.json  被剔除的第三方素材清单（SHA-256）+ 剔除统计
@@ -243,6 +273,7 @@ GET /atlas-img/<目录>/<文件>       取参考图
 │   ├── 动效预览图/          436 个   218 张海报帧 + 218 个循环动图（216 条渲染产出 + 2 条工程实拍）
 │   ├── 动效参考图/          147 张   本地动效与组件的规格卡 + 自产规格卡 + 孔版打击逐帧表
 │   ├── 光影参考图/          64 张    自产布光示意图
+│   ├── MG参考图/            32 个    16 张风格各一张样片静帧（1280×720 抽帧）+ 16 张样片动图（上游 480×270 动画 WebP）
 │   └── 界面截图/            6 个     图鉴页面实拍（5 张）+ 仓库封面图（1280×640，可直接用作社交预览）
 ├── server/
 │   ├── server.mjs          零依赖 HTTP 服务
@@ -257,17 +288,18 @@ GET /atlas-img/<目录>/<文件>       取参考图
 │   ├── 抓取外部数据源.mjs     atlas + motion-prompt 全量抓取
 │   ├── 下载画风参考图.mjs     24 张画风卡
 │   ├── 补齐图鉴参考图.mjs     缺图补齐
-│   ├── 构建三库.mjs          组装三个库
+│   ├── 构建三库.mjs          组装风格 / 动效 / 光影三库 JSON
 │   ├── 提取配色.mjs          从参考图实际提取配色
 │   ├── 生成图鉴HTML.mjs       生成单文件图鉴
 │   ├── 生成抽检拼版.mjs        抽检拼版图
-│   ├── 检索.mjs             五库离线检索
+│   ├── 检索.mjs             六库离线检索
 │   ├── 检索Vibe画法.mjs        Vibe 画法库离线检索（两层命中 + --kit 件清单）
 │   ├── 最终复核.mjs          交付前校验
 │   ├── 验收开源包.mjs          启动服务并跑接口 / 图片 / 目录穿越断言
 │   ├── 剔除受限主图.mjs        按署名表剔除「版权保留」的主图
 │   ├── 扫描我的作品.mjs        扫描你自己的目录 → 生成作品索引（结果在 .gitignore 里）
 │   ├── 库源/                  条目数据源：本地风格 / 画面设计沉淀 / 光影库条目 / 光影示意图 + 第三方剔除清单
+│   │   └── MG风格卡/        十五画境整支：16 张风格卡 + 11 篇通用手艺 + 16 支样片源码 + starter 运行时 + OFL 字体 + 上游许可原文
 │   ├── vibe引擎/             上游 MIT 件库源码（vk.js / vk-kit.js）+ 许可 + 说明
 │   ├── sakuga-vfx/           Sakuga VFX 孔版改编核心（core.js / kbfx.mjs）+ 上游 MIT 许可
 │   └── 预览渲染/             Canvas 渲染器（动效预览 / 布光示意图 / 规格卡）
@@ -280,6 +312,7 @@ GET /atlas-img/<目录>/<文件>       取参考图
 │   ├── 第三方素材剔除记录.md    本地库保留、发布包剔除的第三方素材清单与执行结果
 │   ├── 数据来源与授权.md      逐来源授权说明
 │   ├── awesome-gamedev-agent-skills.md  游戏开发 Agent 技能精选指针（Apache-2.0 上游，不搬运原文）
+│   ├── 改动说明_引入MG风格卡库.md  MG 风格卡库的入库过程、授权判定与剔除项
 │   └── 界面叙事拆解_伪产品演示.md  伪产品演示短片的自产分析结论（不收原片画面与字幕）
 ├── skill.md                给 AI Agent 用的说明书（数据在哪、怎么检索、授权红线）
 └── .cache/                 采集中间产物（不入库）
@@ -305,12 +338,13 @@ GET /                             简版首页
 GET /atlas                        视觉参考图鉴
 GET /myworks                      我自己的作品（需先 npm run scan）
 GET /atlas-img/<目录>/<文件>       参考图（只允许 assets/ 下最多一级子目录）
-GET /api/atlas                    五个库的概要与分类
+GET /api/atlas                    六个库的概要与分类
 GET /api/atlas/styles             风格库全量（?q= 搜索 &cat= 分类）
 GET /api/atlas/motions            动效库全量
 GET /api/atlas/lighting           光影库全量
 GET /api/atlas/vibe               Vibe 画法库全量（?q= 搜索 &cat= 分类）
 GET /api/atlas/prompts            Opus 提示词库全量（?q= 搜索 &cat= 分类）
+GET /api/atlas/mgcards            MG 风格卡库全量（?q= 搜索 &cat= 分类）
 GET /api/health                   健康检查
 
 GET /api/myworks                  我的作品概要（作品清单 + 统计）
@@ -327,11 +361,13 @@ GET /media/<素材id>                我的素材文件（按 id 取，不接受
 npm run fetch          # 抓 atlas 504 条 + motion-prompt 240 条 + 渲染包
 npm run fetch:artstyle # 抓 24 张画风卡
 npm run palette        # 从全部参考图提取配色（需本机 ffmpeg）
-npm run build          # 组装三个库 JSON
+npm run build          # 组装风格 / 动效 / 光影三库 JSON
 npm run build:atlas    # 生成单文件图鉴
 npm run verify         # 校验结构、引用与产物
 npm run smoke          # 启动服务，跑页面 / 接口 / 参考图 / 目录穿越断言
 ```
+
+> `npm run build` 只重建**风格 / 动效 / 光影**三库。另外三库 —— **Vibe 画法库 / Opus 提示词库 / MG 风格卡库** —— 的 `data/*.json` 是**随包分发的成品数据**：它们的采集与组装脚本留在作者的私有产线里，不随包分发。包内给的是这三库的**原始数据源**（`tools/vibe引擎/`、`tools/库源/MG风格卡/`）与逐条授权说明（`docs/数据来源与授权.md`）。所以这份仓库 clone 下来就能直接用；要改这三库的数据，在上游或私有产线里改完重新导出。
 
 预览图与示意图需要本机 Chrome（渲染器走 CDP 管道，不占调试端口）与 ffmpeg：
 
@@ -362,6 +398,10 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
 - **游戏开发 Agent 技能指针**：上游 [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) 为 **Apache-2.0**。
   本仓库只收录中文说明（见 [`docs/awesome-gamedev-agent-skills.md`](docs/awesome-gamedev-agent-skills.md)），不搬运 79 个技能原文。
 - **界面叙事拆解**：西瓜视频短片《Fable 100》的原片内容未授权再分发。本仓库只收录自产分析结论（见 [`docs/界面叙事拆解_伪产品演示.md`](docs/界面叙事拆解_伪产品演示.md)），不收关键帧、字幕原文、配乐或界面标识。
+- **MG 风格卡库**：上游 [liuhaisi2026212-maker/motion-palette-15](https://github.com/liuhaisi2026212-maker/motion-palette-15) 为 **MIT**。
+  16 张风格卡、11 篇通用手艺、16 支样片源码、`starter/` 运行时与样片画面全部随包分发；上游 `LICENSE` 与 `NOTICE.md` 原文随包保留在
+  `tools/库源/MG风格卡/`。其中 6 款字体为 **SIL OFL 1.1**（可再分发，附 OFL 全文），拼贴样片用的 9 张图片为 **CC0 / 公有领域**
+  （原项目说明可自由使用、免署名）。上游 `legacy/` 目录（mg-styles-15 衍生模板版）**未收录**。
 - **逐条署名**：504 张 atlas 主参考图的作者与权利声明，逐条列在 [`docs/图源署名.md`](docs/图源署名.md)
   （机器可读：`data/atlas-image-credits.json`）；703 条提示词的作者与原帖逐条列在 `data/提示词库.json` 的
   `author` / `authorUrl` / `postUrl` 字段
@@ -391,11 +431,11 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
 | | 本地库（不公开） | 本仓库（公开） |
 |---|---|---|
 | 规模 | 全量素材（14 万+，300+ 作品） | 公开子集 —— **本次导出的文件数、体积、各库条数、参考图数见 [`docs/同步状态.md`](docs/同步状态.md)** |
-| 内容 | 全量索引 + 私有工程路径 + 第三方原片 | 五个参考库 + 全部参考图 + 采集/构建脚本 + CI |
+| 内容 | 全量索引 + 私有工程路径 + 第三方原片 | 六个参考库 + 全部参考图 + 采集/构建脚本 + CI |
 | 隐私 | 保留本机路径 | 全部脱敏为 `<私有工程>/…` |
 | 你的作品 | 属于你，不在这里 | 用 `npm run scan` 在你本地索引，**永远不入库** |
 
-各库（风格 567 / 动效 385 / 光影 141 / Vibe 画法 26 / Opus 提示词 703）与参考图会随本地库一起增长，每次发布都会**重新导出并跑完整验收**，包内 `docs/同步状态.md` 记录了本次导出对应的
+各库（风格 567 / 动效 385 / 光影 141 / Vibe 画法 26 / Opus 提示词 703 / MG 风格卡 16）与参考图会随本地库一起增长，每次发布都会**重新导出并跑完整验收**，包内 `docs/同步状态.md` 记录了本次导出对应的
 本地库规模与生成时间 —— 用它可以对上「包有多新」。
 
 同步入口是**维护者私有素材库**里的 `04_工具\同步开源包.mjs`（不在本仓库内）：一条命令完成
@@ -410,6 +450,7 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
 | 本机绝对路径与用户名 | 全部脱敏为 `<私有工程>/…`；`npm run verify` 与泄露扫描逐条断言 |
 | 54 张版权保留的 atlas 主图 | 构建时自动剔除；条目、提示词与署名完整保留 |
 | 703 张 Opus 提示词库海报图 | 第三方作者的作品画面，上游 MIT 未覆盖；只留本地库，包内标注「海报未随包分发」 |
+| 十五画境的 `legacy/` 模板版目录 | 那是基于 mg-styles-15 的历史模板版，体量大、素材来源更杂，且与本仓库收录的 16 支原创样片内容重叠 |
 | 第三方素材 | 按路径 + SHA-256 + 引用三道防线剔除，清单见 `data/third-party-exclusion.json` |
 
 ---
@@ -438,6 +479,7 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
 5. **同一套脚本两种布局** —— `tools/paths.mjs` 识别目录特征，本地开发态与发布包态共用同一份采集/构建代码。
 6. **零依赖不是极简，是一种洁癖** —— 运行服务不装任何第三方包，`npm ci` 只为渲染工具准备 `playwright-core`。
 7. **收别人的原话，就得把出处一起收** —— 提示词库收的是 616 位作者的公开原文，于是每条都带作者、原帖与 MIT 声明；作者的作品画面一张不入包。**能带走的是指令，不是别人的成片。**
+8. **结构复杂的卡，不能压成提示词** —— 十五画境的 MG 风格卡有版式坐标表、10 秒时间表、踩坑清单，压成四段式提示词等于毁掉它，所以单开一个库并保留结构化字段。
 
 ---
 
@@ -447,6 +489,7 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
 - **[showheyohtaki/motion-prompt](https://github.com/showheyohtaki/motion-prompt)** —— 240 条动效提示词 + 24 张画风卡（MIT）
 - **[HeyChengC/vibe-knowledge-film](https://github.com/HeyChengC/vibe-knowledge-film)** —— 知识短片方法与浏览器渲染引擎（MIT / 字体 SIL OFL）
 - **[yihui-dev/awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos)** —— 703 条 Opus 5.5 视频提示词原文与 616 位作者的公开链接（MIT 汇编）
+- **[liuhaisi2026212-maker/motion-palette-15](https://github.com/liuhaisi2026212-maker/motion-palette-15)** —— 十六画境 16 张 MG 制作卡、11 篇通用手艺、16 支样片源码与运行时（MIT；字体 SIL OFL）
 - **[XO3D Labs](https://labs.xo3d.co.uk/lighting-rig-library/)**、**[Filmfarm](https://filmfarm.de/zh/key-light-2)**、**[Labnol](https://www.labnol.com/photography/portrait-lighting)** —— 布光方案、光影术语与人物光位
 - **《画面设计沉淀》** —— 本项目自己的逆向拆解产物，布光示意图与规格卡均自产
 

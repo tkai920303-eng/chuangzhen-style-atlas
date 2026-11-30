@@ -1,9 +1,9 @@
-// 素材库离线检索：不开服务也能查三库
+// 素材库离线检索：不开服务也能查六库
 //
 // 用法：
 //   node tools/检索.mjs <库> [关键词] [选项]
 //
-//   库：styles（风格库） | motions（动效库） | lighting（光影库） | prompts（Opus 提示词库） | all（全部四库）
+//   库：styles（风格库） | motions（动效库） | lighting（光影库） | prompts（Opus 提示词库） | mgcards（MG 风格卡库） | all（全部六库）
 //   关键词：匹配名称 / 英文名 / 分类 / 标签 / 提示词正文（不区分大小写）
 //
 //   选项：
@@ -25,12 +25,24 @@ const flag = (name) => {
 };
 const has = (name) => argv.includes(`--${name}`);
 
-const LIB_NAME = { styles: '风格库.json', motions: '动效库.json', lighting: '光影库.json', prompts: '提示词库.json' };
-const LIB_LABEL = { styles: '风格库', motions: '动效库', lighting: '光影库', prompts: 'Opus 提示词库' };
+const LIB_NAME = {
+  styles: '风格库.json',
+  motions: '动效库.json',
+  lighting: '光影库.json',
+  prompts: '提示词库.json',
+  mgcards: 'MG风格卡库.json',
+};
+const LIB_LABEL = {
+  styles: '风格库',
+  motions: '动效库',
+  lighting: '光影库',
+  prompts: 'Opus 提示词库',
+  mgcards: 'MG 风格卡库',
+};
 
 const libArg = (argv.find((a) => !a.startsWith('--')) || 'all').toLowerCase();
-if (!['styles', 'motions', 'lighting', 'prompts', 'all'].includes(libArg)) {
-  console.error(`未知库名：${libArg}（可用：styles / motions / lighting / prompts / all）`);
+if (!['styles', 'motions', 'lighting', 'prompts', 'mgcards', 'all'].includes(libArg)) {
+  console.error(`未知库名：${libArg}（可用：styles / motions / lighting / prompts / mgcards / all）`);
   process.exit(1);
 }
 const libs = libArg === 'all' ? Object.keys(LIB_NAME) : [libArg];
@@ -74,7 +86,11 @@ for (const lib of libs) {
     const q = keyword.toLowerCase();
     items = items.filter((x) =>
       [x.name, x.nameEn, x.id, x.category, x.packName, x.meaning, x.description, x.effect,
-        x.prompt, x.summary, x.author, (x.techTags || []).join(' '), (x.tags || []).join(' ')]
+        x.prompt, x.summary, x.author, (x.techTags || []).join(' '), (x.tags || []).join(' '),
+        // MG 风格卡库的结构化字段（其余库没有这些字段，不影响）
+        x.oneLiner, x.fit, x.unfit, x.layout, x.timeline, x.techRoute, x.pitfalls,
+        x.elements, x.backgroundText, x.materialText, x.referenceText,
+        x.paletteText, x.topic, x.film, x.energy, x.personality, x.frame, x.card]
         .filter(Boolean)
         .join(' ')
         .toLowerCase()

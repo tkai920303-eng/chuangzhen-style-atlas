@@ -35,6 +35,10 @@
 | [yihui-dev/awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos) | **Opus 提示词库**的提示词原文与元数据（`data/提示词库.json`，703 条 / 616 位作者） | **MIT**（覆盖上游仓库内的提示词汇编） | 原文与元数据整份随包分发，每条保留作者、原帖链接与 MIT 声明 |
 | 同上 | 703 条提示词的**海报图**（托管于 `media.skillry.dev`，**不在上游仓库内**） | 第三方作者的作品画面，**无明示再分发授权** | **未随包分发**；只留在本地库供检索与复刻参考，条目标注「海报未随包分发」 |
 | [finktheartist/sakuga-vfx](https://github.com/finktheartist/sakuga-vfx) | **孔版打击特效**的改编核心（`tools/sakuga-vfx/core.js`、`kbfx.mjs`）与动效库条目 `sk-fx-sakuga-kongban` | **MIT**（许可原文随 `tools/sakuga-vfx/LICENSE`） | 只收录改编后的核心与 seek 封装，不搬上游整仓、不含开关位图；色板、中文拟声字与确定性 seek 为本项目改编。逐帧参考图为自产截图（MIT） |
+| [liuhaisi2026212-maker/motion-palette-15](https://github.com/liuhaisi2026212-maker/motion-palette-15) | **MG 风格卡库**（`data/MG风格卡库.json`，16 张卡）、11 篇通用手艺、16 支样片源码、`starter/` 运行时（`tools/库源/MG风格卡/`） | **MIT**（上游 `LICENSE` 与 `NOTICE.md` 原文随包保留于 `tools/库源/MG风格卡/`） | 风格卡原文、样片源码与运行时原样随包分发；条目补了中文字段（分类、摘要、交叉引用）并附上游卡片链接 |
+| 同上 | 16 张样片画面（`assets/MG参考图/`：静帧由上游样片视频抽帧，动图为上游自带） | **MIT**（上游自有样片） | **随包分发**；静帧为本项目从上游 720p 样片视频抽帧所得，著作权仍属上游作者 |
+| 同上 | 6 款字体（`tools/库源/MG风格卡/examples/assets/fonts/`） | **SIL OFL 1.1**（许可全文见 `tools/库源/MG风格卡/licenses/OFL-1.1.txt`，逐款出处见同目录 `FONTS.md`） | **随包分发**，字体文件未改动 |
+| 同上 | 拼贴样片用的 9 张图片（`tools/库源/MG风格卡/examples/films/collage-漫游周刊/assets/`） | **CC0 / 公有领域**（源自 mg-styles-15，原项目说明可自由使用、免署名；出处表见同目录 `CREDITS.md`） | **随包分发**，未改动 |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | **游戏开发 Agent 技能**的精选指针（`docs/awesome-gamedev-agent-skills.md`） | **Apache-2.0**（Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors） | 只收录中文说明与 10 项精选清单，**不搬运**上游 79 个技能原文；引用技能请到上游取，并保留其 LICENSE 与 NOTICE |
 | 西瓜视频短片《Fable 100》（第三方作品） | **界面叙事拆解**的方法结论（`docs/界面叙事拆解_伪产品演示.md`） | 原片未授权再分发；本包只收录自产分析结论（随仓库 MIT） | **不收录**原片画面、论文版面、配乐、界面标识、字幕原文、关键帧与拼版；完整拆解包仅留本机对照 |
 
@@ -158,6 +162,36 @@ docs/GFDL许可全文.txt
 > 提示词是作者主动公开的文字；画面是作品本身。按本库一贯口径，无明示授权的图片不外发。
 
 `npm run verify` 有对应断言：「包内无提示词参考图目录」「包内提示词库已剥除海报引用」。
+
+## ⚠️ MG 风格卡库：MIT 上游 + OFL 字体 + CC0 素材
+
+「MG 风格卡库」（`data/MG风格卡库.json`，16 张）来自开源项目
+[liuhaisi2026212-maker/motion-palette-15](https://github.com/liuhaisi2026212-maker/motion-palette-15)
+（「十五画境·AI 动画手艺书」）。
+
+上游仓库的 `LICENSE` 是 **MIT**，且明写「本许可覆盖本项目自己写的部分；来自其他项目的文件保留各自许可，
+见 NOTICE.md 与 licenses/」。上游的 `NOTICE.md` 与 `licenses/` 下的许可原文，本仓库**原样随包保留**在
+`tools/库源/MG风格卡/` 下。
+
+上游 `NOTICE.md` 自己列清了内部的授权分层，本仓库照它执行：
+
+| 上游内容 | 授权 | 处置 |
+|---|---|---|
+| 16 张风格卡、11 篇通用手艺、`SKILL.md` | MIT | **随包分发**，原文未改 |
+| 16 支样片源码（`film.js` / `film.html`）、`kits/` 零件库、`starter/` 运行时与工具 | MIT | **随包分发**，原文未改 |
+| 样片画面（`docs/videos/*.mp4`、`docs/readme/films/*.webp`） | MIT（上游自有样片） | **随包分发**；本仓库的静帧参考图由上游 720p 样片视频**抽帧**得到，著作权仍属上游作者 |
+| 6 款字体（Fredoka、霞鹜漫黑、马善政毛笔楷书、Press Start 2P、站酷快乐体、缝合像素字体） | **SIL OFL 1.1** | **随包分发**（OFL 允许随项目再分发，需附许可）；文件未改动，OFL 全文与逐款出处表随包 |
+| 拼贴样片用的 9 张图片（报纸版面、纸张纹理、鸟、蝴蝶、玫瑰） | **CC0 / 公有领域**（源自 mg-styles-15，原项目说明可自由使用、修改、商用、免署名） | **随包分发**，未改动；出处表见 `assets/CREDITS.md` |
+| `legacy/`（v0.3 模板版，基于 mg-styles-15 改） | MIT（含 mg-styles-15 部分，见上游 `licenses/mg-styles-15.MIT.txt`） | **未收录** —— 体量大（36 MB 位图 + 31 MB 字体）、素材来源更杂，且与本仓库收录的 16 支**作者原创**样片内容重叠 |
+| `legacy/` 内的配乐（自原成片音轨提取） | 见上游 `legacy/v0.3-模板版/CREDITS.md` | **未收录**（随 `legacy/` 一并不收） |
+
+mg-styles-15 原项目说明里的照片、纸张纹理、HDRI、乐器采样（VCSL）与地图数据（Natural Earth）为
+**CC0 或公有领域**，字形轮廓来自 OFL 字体仍按 OFL —— 与上游 NOTICE 的表述一致。
+
+**一处运行前提**：3D 质感那支样片运行时**从 CDN 加载 three.js**（上游的设计），离线环境跑不了那支；
+其余 15 支与 `starter/` 运行时都是零依赖的。
+
+`npm run verify` 有对应断言：样片源码与 OFL 字体随包分发、MG 参考图 32 张齐全、每条都有卡正文与四段式提示词。
 
 ## 自产内容
 

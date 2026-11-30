@@ -24,7 +24,7 @@ jobs:
             npm install --no-audit --no-fund
           fi
 
-      - name: 校验三库结构、参考图引用与图鉴产物
+      - name: 校验六库结构、参考图引用与图鉴产物
         run: npm run verify
 
       - name: 校验图鉴可重新生成且产物一致

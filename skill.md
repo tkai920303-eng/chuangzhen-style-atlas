@@ -5,7 +5,7 @@ description: "查找视觉风格、动效语言与布光方案，产出可直接
 
 # 素材风格图鉴 · Style & Motion Atlas
 
-三个**可直接复制使用**的参考库。每一条都带参考图与成品提示词。
+六个**可直接复制使用**的参考库。每一条都带参考图与成品提示词。
 
 | 库 | id | 条目 | 解决什么问题 |
 |---|---|---|---|
@@ -14,6 +14,7 @@ description: "查找视觉风格、动效语言与布光方案，产出可直接
 | 光影库 | `lighting` | 141 | 光打在哪、软不软、比多少、多冷 |
 | Vibe 画法库 | `vibe` | 26 | 一条知识短片怎么做：方法条目（无图） |
 | Opus 提示词库 | `prompts` | 703 | 「用代码拍视频」该怎么下指令：616 位作者的公开提示词原文（无图） |
+| MG 风格卡库 | `mgcards` | 16 | 一支 10 秒 MG 怎么排：版式坐标表 / 10 秒时间表 / 设计色板 / 技术路线 / 踩坑清单 / 样片源码 |
 
 全部条目与参考图都在仓库里，**不需要联网、不需要 API key、不需要起服务**。
 
@@ -29,14 +30,16 @@ data/动效库.json            385 条
 data/光影库.json            141 条
 data/Vibe画法库.json        26 条   知识短片方法条目（六种画法 / 画面语法 / 外观规格 / 分镜表 / 引擎件）
 data/提示词库.json          703 条   Opus 5.5 视频提示词原文 + 作者 + 原帖 + 技术标签（MIT）
+data/MG风格卡库.json        16 条    MG 制作卡：版式坐标表 + 10 秒时间表 + 设计色板 + 技术路线 + 踩坑 + 样片源码（MIT）
 data/vibe件清单.json        VKit 25 件 + VK 核心 API 21 项（从上游代码实际解析）
-data/配色板.json            964 条参考图的实解码配色（键 = 文件名）
+data/配色板.json            981 条参考图的实解码配色（键 = 文件名）
 data/atlas-image-credits.json  504 张 atlas 主图的逐条授权判读
 data/third-party-exclusion.json  被剔除的第三方素材清单（SHA-256）+ 剔除结果
 assets/风格参考图/           529 张   atlas 主图（54 张版权保留已剔除）+ 本地风格截图 + 24 张画风卡 + 自产参考板
 assets/动效预览图/           436 个   216 条的静态海报帧 + 循环动图 + 2 条工程实拍
 assets/动效参考图/           147 张   本地动效与组件的规格卡 + 自产规格卡 + 孔版打击逐帧表
 assets/光影参考图/           64 张    自产布光示意图
+assets/MG参考图/             32 个    16 张样片静帧（抽帧 1280×720）+ 16 张样片动图（上游动画 WebP）
 tools/检索.mjs               离线检索（推荐入口）
 tools/检索Vibe画法.mjs       Vibe 画法库离线检索（两层命中 + --kit 件清单）
 tools/vibe引擎/              上游 MIT 件库源码（vk.js / vk-kit.js）+ 许可 + 说明
@@ -44,6 +47,7 @@ tools/sakuga-vfx/            Sakuga VFX 孔版改编核心（core.js / kbfx.mjs�
 docs/awesome-gamedev-agent-skills.md  游戏开发 Agent 技能精选指针（Apache-2.0 上游，不搬运原文）
 docs/界面叙事拆解_伪产品演示.md  伪产品演示短片的自产分析结论（不收原片画面与字幕）
 tools/库源/                  条目数据源：本地风格 / 画面设计沉淀 / 光影库条目 / 光影示意图 + 第三方剔除清单
+tools/库源/MG风格卡/         十五画境整支：16 张风格卡 + 11 篇通用手艺 + 16 支样片源码 + starter 运行时 + OFL 字体 + 上游许可原文
 我的作品/                    （可选）用户自己扫描的作品索引，在 .gitignore 里，不入库
 ```
 
@@ -58,6 +62,7 @@ node tools/检索.mjs styles bloom --limit=3        # 风格库按关键词
 node tools/检索.mjs motions pop-in --cat=镜头运动   # 动效库 + 分类
 node tools/检索.mjs lighting 逆光                  # 光影库
 node tools/检索.mjs prompts three.js              # Opus 提示词库（提示词正文 / 作者 / 技术标签都能搜）
+node tools/检索.mjs mgcards 锁定                   # MG 风格卡库（版式 / 时间表 / 配色 / 踩坑都能搜）
 node tools/检索.mjs all --source=atlas --limit=5    # 跨库 + 按来源
 node tools/检索.mjs motions --list-cats            # 先看有哪些分类
 node tools/检索.mjs styles bloom --json            # JSON 输出，供脚本消费
@@ -76,11 +81,12 @@ npm start        # → http://127.0.0.1:5178（PORT / HOST 环境变量可改）
 ```
 
 ```sh
-curl http://127.0.0.1:5178/api/atlas                     # 五库概要与分类列表
+curl http://127.0.0.1:5178/api/atlas                     # 六库概要与分类列表
 curl "http://127.0.0.1:5178/api/atlas/styles?q=bloom"    # 搜索
 curl "http://127.0.0.1:5178/api/atlas/motions?cat=镜头运动"  # 分类（精确匹配）
 curl "http://127.0.0.1:5178/api/atlas/vibe?q=转场"          # Vibe 画法库
 curl "http://127.0.0.1:5178/api/atlas/prompts?q=shader"    # Opus 提示词库
+curl "http://127.0.0.1:5178/api/atlas/mgcards?q=锁定"      # MG 风格卡库
 ```
 
 `?cat=` 是**精确匹配**，分类名先从 `/api/atlas` 的 `libs.<库>.categories` 里取。
@@ -224,6 +230,51 @@ node tools/检索Vibe画法.mjs --list        # 全部条目
 node tools/检索.mjs prompts three.js --limit=5   # 提示词正文 / 作者 / 技术标签都能搜
 ```
 
+### MG 风格卡库
+
+MG 制作卡条目：**`card` 是风格卡全文**（含版式坐标表、10 秒时间表、踩坑清单），**`prompt` 是四段式摘要**
+（画面 / 配色 / 动法 / 光影）。有参考图（样片静帧）与样片动图。
+
+```jsonc
+{
+  "id": "mgcard-hud",
+  "name": "赛博 HUD", "nameEn": "hud",
+  "cardNo": "01", "category": "科技与数据",
+  "source": "shiwu-huajing",
+  "sourceUrl": "https://github.com/liuhaisi2026212-maker/motion-palette-15",
+  "cardPath": "skills/shiwu-huajing/references/styles/hud.md",
+  "cardUrl": "https://github.com/.../references/styles/hud.md",
+  "summary": "指挥舱屏幕铺满数据，只有一个焦点，全部为「锁定」那一下蓄力",
+  "oneLiner": "…", "fit": "…", "unfit": "…",
+  "tags": ["科技AI", "数据", "悬念揭晓"],
+  "energy": "高", "personality": "燃", "difficulty": "★★ / ★★★（一般模型 / 强模型）",
+  "frame": "横屏", "topic": "寻猫雷达", "film": "hud-寻猫雷达",
+  "visual": "一眼认出它…", "unlike": "最容易做成「不像」的原因…",
+  "layout": "画面版式坐标表…", "timeline": "10 秒时间表…",
+  "paletteText": "配色原文…", "fontText": "字体…", "techRoute": "技术路线…",
+  "mvp": "最小可行做法…", "advanced": "进阶做法…", "pitfalls": "常见做砸…", "music": "配乐…",
+  "palette": [{ "hex": "#3fe6ff" }], "paletteDesc": "#3fe6ff、#ff9628…",
+  "prompt": "【画面】…【配色】…【动法】…【光影】…",
+  "card": "（风格卡全文）",
+  "code": { "html": "…", "js": "…", "note": "…" },
+  "refs": ["MG参考图/MG样片_01赛博 HUD_静帧.webp"],
+  "preview": "MG参考图/MG样片_01赛博 HUD_动图.webp",
+  "relatedStyles": ["local-15-08"],
+  "license": "MIT", "credit": "十五画境·AI 动画手艺书 · liuhaisi2026212-maker",
+  "imageLicense": "MIT（作者原创样片）", "imageRedistributable": true
+}
+```
+
+- 取用方法：要**结论**用 `prompt`；要**照着排**用 `layout` + `timeline`；要**整份带走**用 `card`
+- `relatedStyles` 指向风格库里的对应条目（`local-15-01` … `local-15-15`），两边能互相找得到
+- `code.js` 是该风格那支样片的完整源码；像素风那支是「镜头表 + `kits/pixel` 零件库」，`code.js` 为空、`code.html` 有入口
+- 完整目录（16 张卡 + 11 篇通用手艺 + 16 支样片源码 + `starter/` 运行时 + OFL 字体）在 `tools/库源/MG风格卡/`
+- 上游出处：[liuhaisi2026212-maker/motion-palette-15](https://github.com/liuhaisi2026212-maker/motion-palette-15)（MIT）
+
+```sh
+node tools/检索.mjs mgcards 锁定 --limit=5   # 版式 / 时间表 / 配色 / 踩坑都能搜
+```
+
 ---
 
 ## 取参考图
@@ -296,6 +347,11 @@ curl -O "http://127.0.0.1:5178/atlas-img/动效预览图/动效预览_motion_pop
 9. **游戏开发 Agent 技能指针为 Apache-2.0 上游**：说明见 `docs/awesome-gamedev-agent-skills.md`。
    本仓库只收录精选 10 项的中文指针，**不搬运**上游 79 个技能原文。引用技能请到
    `gamedev-skills/awesome-gamedev-agent-skills` 取，并保留其 LICENSE 与 NOTICE。
+10. **MG 风格卡库为 MIT 上游**：`liuhaisi2026212-maker/motion-palette-15` 的 16 张风格卡、11 篇通用手艺、
+   16 支样片源码、`starter/` 运行时与样片画面都可自由引用与再分发，请带上出处（条目 `credit` / `cardUrl`）。
+   其中 6 款字体是 **SIL OFL 1.1**（可随项目再分发，需附 OFL 全文，见 `tools/库源/MG风格卡/licenses/OFL-1.1.txt`），
+   拼贴样片用的 9 张图片是 **CC0 / 公有领域**（免署名，出处表见同目录 `assets/CREDITS.md`）。
+   上游 `legacy/` 目录（mg-styles-15 衍生模板版，含自原成片音轨提取的配乐）**未收录**。
 10. **界面叙事拆解只收自产分析结论**：说明见 `docs/界面叙事拆解_伪产品演示.md`。
    原片画面、论文版面、配乐、界面标识与字幕文案未授权再分发，不得把关键帧、拼版或字幕原文写入仓库。
    提示词须改写成自有孔版组件与当期数据，禁止用来复原原片界面。
