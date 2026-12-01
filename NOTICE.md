@@ -40,6 +40,10 @@
 | 同上 | 6 款字体（`tools/库源/MG风格卡/examples/assets/fonts/`） | **SIL OFL 1.1**（许可全文见 `tools/库源/MG风格卡/licenses/OFL-1.1.txt`，逐款出处见同目录 `FONTS.md`） | **随包分发**，字体文件未改动 |
 | 同上 | 拼贴样片用的 9 张图片（`tools/库源/MG风格卡/examples/films/collage-漫游周刊/assets/`） | **CC0 / 公有领域**（源自 mg-styles-15，原项目说明可自由使用、免署名；出处表见同目录 `CREDITS.md`） | **随包分发**，未改动 |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | **游戏开发 Agent 技能**的精选指针（`docs/awesome-gamedev-agent-skills.md`） | **Apache-2.0**（Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors） | 只收录中文说明与 10 项精选清单，**不搬运**上游 79 个技能原文；引用技能请到上游取，并保留其 LICENSE 与 NOTICE |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | **UI / 审美 / 动效技能**指针之一（`docs/ui-aesthetic-motion-skills.md`） | **MIT**（Copyright 2026 Leonxlnx） | 只收录中文说明，**不搬运**上游 `SKILL.md`；引用请到上游取并保留 LICENSE |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 同上 | **Apache-2.0** | 只收录中文说明，**不搬运**上游技能原文、检测器与资源；引用请到上游取，并保留其 LICENSE 与 NOTICE |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | 同上 | **MIT**（Copyright 2026 Emil Kowalski） | 只收录中文说明，**不搬运**上游技能原文；引用请到上游取并保留 LICENSE |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 同上 | **MIT**（Copyright 2024 Next Level Builder） | 只收录中文说明，**不搬运**上游技能原文与数据文件；引用请到上游取并保留 LICENSE |
 | 西瓜视频短片《Fable 100》（第三方作品） | **界面叙事拆解**的方法结论（`docs/界面叙事拆解_伪产品演示.md`） | 原片未授权再分发；本包只收录自产分析结论（随仓库 MIT） | **不收录**原片画面、论文版面、配乐、界面标识、字幕原文、关键帧与拼版；完整拆解包仅留本机对照 |
 
 ## ⚠️ atlas 主参考图：逐条授权不同

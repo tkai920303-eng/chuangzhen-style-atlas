@@ -147,6 +147,12 @@
 
 选用的是打击感、成套素材、HUD、镜头、着色、游戏音频，以及以后可能用到的 three.js / PixiJS 共 10 项，给私有产线以后往「游戏解说 / 游戏实况」观感靠时当参考。主流程仍是 MotionHarness + GSAP 的孔版动画。没有装路由和 genres / workflows，也不改各库条数。
 
+### UI / 审美 / 动效 Agent 技能指针（4 个上游仓库）
+
+来自 [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)（MIT）、[pbakaus/impeccable](https://github.com/pbakaus/impeccable)（Apache-2.0）、[emilkowalski/skills](https://github.com/emilkowalski/skills)（MIT）、[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)（MIT）。本仓库**不搬运技能原文**，只留一份说明：[`docs/ui-aesthetic-motion-skills.md`](docs/ui-aesthetic-motion-skills.md)。
+
+Taste Skill 与 UI UX Pro Max 给「测个究竟」和片子里的 UI 屏幕做排版与规范；Impeccable 做界面评审与精修；Emil 的动效技能给 MotionHarness + GSAP 选缓动曲线和时长。不改三库条数，也不用这些技能画视频封面。
+
 ### 界面叙事拆解（伪产品演示）
 
 从西瓜视频短片《Fable 100》的逆向拆解里蒸馏出的方法结论，见 [`docs/界面叙事拆解_伪产品演示.md`](docs/界面叙事拆解_伪产品演示.md)。原片画面、字幕、配乐与界面标识未授权再分发，本仓库只收结构、节奏、手法和改写成孔版语言的提示词，并说明如何用在私有产线的游戏解说风外壳上（假时间码 / HUD、确认闸门、数字面板、闪断）。不改各库条数，完整拆解包只留本机对照。
