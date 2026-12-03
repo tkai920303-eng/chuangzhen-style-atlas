@@ -5,7 +5,7 @@ description: "查找视觉风格、动效语言与布光方案，产出可直接
 
 # 素材风格图鉴 · Style & Motion Atlas
 
-六个**可直接复制使用**的参考库。每一条都带参考图与成品提示词。
+七个**可直接复制使用**的参考库。每一条都带参考图与成品提示词。
 
 | 库 | id | 条目 | 解决什么问题 |
 |---|---|---|---|
@@ -15,6 +15,7 @@ description: "查找视觉风格、动效语言与布光方案，产出可直接
 | Vibe 画法库 | `vibe` | 26 | 一条知识短片怎么做：方法条目（无图） |
 | Opus 提示词库 | `prompts` | 703 | 「用代码拍视频」该怎么下指令：616 位作者的公开提示词原文（无图） |
 | MG 风格卡库 | `mgcards` | 16 | 一支 10 秒 MG 怎么排：版式坐标表 / 10 秒时间表 / 设计色板 / 技术路线 / 踩坑清单 / 样片源码 |
+| 短片方法库 | `shorts` | 12 | 一条爆款旁白短片怎么做：脚本公式 / 画面质感 / 镜头动效 / 光影调色 / 声音工程（带分项实测数值） |
 
 全部条目与参考图都在仓库里，**不需要联网、不需要 API key、不需要起服务**。
 
@@ -31,6 +32,7 @@ data/光影库.json            141 条
 data/Vibe画法库.json        26 条   知识短片方法条目（六种画法 / 画面语法 / 外观规格 / 分镜表 / 引擎件）
 data/提示词库.json          703 条   Opus 5.5 视频提示词原文 + 作者 + 原帖 + 技术标签（MIT）
 data/MG风格卡库.json        16 条    MG 制作卡：版式坐标表 + 10 秒时间表 + 设计色板 + 技术路线 + 踩坑 + 样片源码（MIT）
+data/短片方法库.json         12 条    爆款旁白短片的做法：脚本公式 / 画面质感 / 镜头动效 / 光影调色 / 声音工程（每条带分项实测数值，MIT）
 data/vibe件清单.json        VKit 25 件 + VK 核心 API 21 项（从上游代码实际解析）
 data/配色板.json            981 条参考图的实解码配色（键 = 文件名）
 data/atlas-image-credits.json  504 张 atlas 主图的逐条授权判读
@@ -40,6 +42,7 @@ assets/动效预览图/           436 个   216 条的静态海报帧 + 循环�
 assets/动效参考图/           147 张   本地动效与组件的规格卡 + 自产规格卡 + 孔版打击逐帧表
 assets/光影参考图/           64 张    自产布光示意图
 assets/MG参考图/             32 个    16 张样片静帧（抽帧 1280×720）+ 16 张样片动图（上游动画 WebP）
+assets/短片参考图/           12 张    短片方法库自产规格卡（分项实测数值卡，无任何第三方画面）
 tools/检索.mjs               离线检索（推荐入口）
 tools/检索Vibe画法.mjs       Vibe 画法库离线检索（两层命中 + --kit 件清单）
 tools/vibe引擎/              上游 MIT 件库源码（vk.js / vk-kit.js）+ 许可 + 说明
@@ -50,6 +53,7 @@ docs/claude-animated-shorts.md  卡通三维故事短片技能指针（MIT 上�
 docs/界面叙事拆解_伪产品演示.md  伪产品演示短片的自产分析结论（不收原片画面与字幕）
 tools/库源/                  条目数据源：本地风格 / 画面设计沉淀 / 光影库条目 / 光影示意图 + 第三方剔除清单
 tools/库源/MG风格卡/         十五画境整支：16 张风格卡 + 11 篇通用手艺 + 16 支样片源码 + starter 运行时 + OFL 字体 + 上游许可原文
+tools/库源/Claude动画短片/        Claude 动画短片的 MIT 代码：SKILL.md + templates 工程模板 + 上游 MIT 许可
 我的作品/                    （可选）用户自己扫描的作品索引，在 .gitignore 里，不入库
 ```
 
@@ -65,6 +69,7 @@ node tools/检索.mjs motions pop-in --cat=镜头运动   # 动效库 + 分类
 node tools/检索.mjs lighting 逆光                  # 光影库
 node tools/检索.mjs prompts three.js              # Opus 提示词库（提示词正文 / 作者 / 技术标签都能搜）
 node tools/检索.mjs mgcards 锁定                   # MG 风格卡库（版式 / 时间表 / 配色 / 踩坑都能搜）
+node tools/检索.mjs shorts 墨线                   # 短片方法库（实测数值也能搜，如「3.09」「4.1 词/秒」）
 node tools/检索.mjs all --source=atlas --limit=5    # 跨库 + 按来源
 node tools/检索.mjs motions --list-cats            # 先看有哪些分类
 node tools/检索.mjs styles bloom --json            # JSON 输出，供脚本消费
@@ -83,12 +88,13 @@ npm start        # → http://127.0.0.1:5178（PORT / HOST 环境变量可改）
 ```
 
 ```sh
-curl http://127.0.0.1:5178/api/atlas                     # 六库概要与分类列表
+curl http://127.0.0.1:5178/api/atlas                     # 七库概要与分类列表
 curl "http://127.0.0.1:5178/api/atlas/styles?q=bloom"    # 搜索
 curl "http://127.0.0.1:5178/api/atlas/motions?cat=镜头运动"  # 分类（精确匹配）
 curl "http://127.0.0.1:5178/api/atlas/vibe?q=转场"          # Vibe 画法库
 curl "http://127.0.0.1:5178/api/atlas/prompts?q=shader"    # Opus 提示词库
 curl "http://127.0.0.1:5178/api/atlas/mgcards?q=锁定"      # MG 风格卡库
+curl "http://127.0.0.1:5178/api/atlas/shorts?q=墨线"        # 短片方法库（可搜实测数值）
 ```
 
 `?cat=` 是**精确匹配**，分类名先从 `/api/atlas` 的 `libs.<库>.categories` 里取。
@@ -277,6 +283,52 @@ MG 制作卡条目：**`card` 是风格卡全文**（含版式坐标表、10 秒
 node tools/检索.mjs mgcards 锁定 --limit=5   # 版式 / 时间表 / 配色 / 踩坑都能搜
 ```
 
+### 短片方法库
+
+短片方法条目：**`card` 是方法正文**，**`prompt` 是四段式制作提示词**（画面 / 配色 / 动法 / 光影），
+**`measured` 是分项实测数值表**（`[指标名, 实测值]` 的二元组数组，数值逐条取自上游 MIT 实测报告）。
+参考图是**本库自产的规格卡**，不是成片画面。
+
+```jsonc
+{
+  "id": "shorts-script",
+  "name": "脚本公式", "nameEn": "Script Formula",
+  "cardNo": "01", "category": "脚本与结构",
+  "source": "claude-animated-shorts",
+  "sourceUrl": "https://github.com/mromidev/claude-animated-shorts",
+  "sourceName": "Claude 动画短片",
+  "cardPath": "references/STYLE_BIBLE.md",
+  "cardUrl": "https://raw.githubusercontent.com/.../references/STYLE_BIBLE.md",
+  "summary": "…", "oneLiner": "…", "fit": "…", "unfit": "…",
+  "tags": ["脚本", "结构", "旁白"],
+  "energy": "高", "personality": "叙事", "difficulty": "★★",
+  "frame": "竖屏 9:16", "topic": "爆款旁白短片的写法",
+  "measured": [["画幅", "竖屏 1080×1920 / 30 fps / 31–78 秒（中位 ~60 秒）"], ["语速", "男声 3.5–4.1 词/秒（中位 3.7）…"]],
+  "palette": [{ "name": "天空蓝", "hex": "#238bf4", "ratio": 0.3 }],
+  "paletteDesc": "…",
+  "prompt": "【画面】…【配色】…【动法】…【光影】…",
+  "card": "（方法正文）",
+  "refs": ["短片参考图/短片规格卡_shorts-script_脚本公式.png"],
+  "preview": null,
+  "license": "MIT", "credit": "Claude Animated Shorts · mromidev/claude-animated-shorts（MIT，2026 Mr omi）",
+  "imageLicense": "规格卡为本库自产（数值取自上游 MIT 报告）",
+  "imageRedistributable": true,
+  "refsStripped": false,
+  "upstreamRefsStripped": true
+}
+```
+
+- 取用方法：要**结论**用 `prompt`；要**参数**用 `measured`（可直接贴进需求文档）；要**整份带走**用 `card`
+- 分类是中文五类：脚本与结构 / 画面与质感 / 镜头与动效 / 光影与调色 / 声音与工程
+- `card` 是**本项目自撰的中文转述**（只留通用规则与实测数值），不是上游原文；`cardPath` / `cardUrl` 只作溯源
+- `refs` 指向**自产规格卡**；`upstreamRefsStripped: true` 表示**上游 `references/` 私下研究材料未随包分发**
+- 上游可随包的 MIT 代码（`SKILL.md` + `templates/`）在 `tools/库源/Claude动画短片/`
+- 上游出处：[mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts)（MIT）
+
+```sh
+node tools/检索.mjs shorts 墨线 --limit=5   # 实测数值也能搜（"3.09"、"4.1 词/秒"）
+```
+
 ---
 
 ## 取参考图
@@ -354,13 +406,20 @@ curl -O "http://127.0.0.1:5178/atlas-img/动效预览图/动效预览_motion_pop
    其中 6 款字体是 **SIL OFL 1.1**（可随项目再分发，需附 OFL 全文，见 `tools/库源/MG风格卡/licenses/OFL-1.1.txt`），
    拼贴样片用的 9 张图片是 **CC0 / 公有领域**（免署名，出处表见同目录 `assets/CREDITS.md`）。
    上游 `legacy/` 目录（mg-styles-15 衍生模板版，含自原成片音轨提取的配乐）**未收录**。
-10. **界面叙事拆解只收自产分析结论**：说明见 `docs/界面叙事拆解_伪产品演示.md`。
+11. **短片方法库的 MIT 代码可随包**：`mromidev/claude-animated-shorts` 的 `SKILL.md` 与 `templates/` 工程模板可自由引用与再分发，
+   请带上出处（条目 `credit` / `cardUrl`）。上游 `LICENSE` 原文在 `tools/库源/Claude动画短片/LICENSE`。
+   **但上游 `references/` 全树不可随包** —— 上游 `SKILL.md` 第 13–14 行把 `references/`（STYLE_BIBLE.md、reports/*.md、frames/）
+   明确列为 privately studied 的「never upload, publish or send them」材料，`CONTEXT.md` 把 `STYLE_BIBLE.md` 列进同一份禁发清单，
+   7 篇实测报告各自带 Private study 抬头。库内 12 条正文是本项目**重新组织与转述**的方法结论（只留通用规则与实测数值），
+   不含上游原文；58 张参考帧（38 帧 + 20 拼版）属第三方成片像素，同样**未随包分发**。
+   **不要**把上游 `references/` 或参考帧找回来塞进仓库；条目的 `upstreamRefsStripped: true` 是有意为之，不是缺漏。
+12. **卡通三维故事短片技能指针为 MIT 上游**：说明见 `docs/claude-animated-shorts.md`。
+    上游 `mromidev/claude-animated-shorts` 为 MIT（Copyright 2026 Mr omi）。参考帧仅供风格学习，不得随包分发或再发布。
+13. **UI / 审美 / 动效 Agent 技能指针为 4 个上游仓库**：说明见 `docs/ui-aesthetic-motion-skills.md`。
+    Taste Skill、Emil Kowalski Skills、UI UX Pro Max 为 MIT；Impeccable 为 Apache-2.0。本仓库只收录中文指针，**不搬运**上游技能原文。
+14. **界面叙事拆解只收自产分析结论**：说明见 `docs/界面叙事拆解_伪产品演示.md`。
    原片画面、论文版面、配乐、界面标识与字幕文案未授权再分发，不得把关键帧、拼版或字幕原文写入仓库。
    提示词须改写成自有孔版组件与当期数据，禁止用来复原原片界面。
-11. **UI / 审美 / 动效 Agent 技能指针为 4 个上游仓库**：说明见 `docs/ui-aesthetic-motion-skills.md`。
-    Taste Skill、Emil Kowalski Skills、UI UX Pro Max 为 MIT；Impeccable 为 Apache-2.0。本仓库只收录中文指针，**不搬运**上游技能原文。引用请到各上游仓库取，并保留其 LICENSE（Impeccable 若有 NOTICE 也一并保留）。
-12. **卡通三维故事短片技能指针为 MIT 上游**：说明见 `docs/claude-animated-shorts.md`。
-    上游 `mromidev/claude-animated-shorts` 为 MIT（Copyright 2026 Mr omi）。本仓库只收录中文指针，**不搬运**技能原文、Remotion 模板与参考帧。参考帧仅供风格学习，不得随包分发或再发布。引用技能请到上游取，并保留其 LICENSE。正片主流程仍是 MotionHarness + GSAP。
 
 > 受限主图已在构建时自动剔除；仓库维护者若要再清一次：`npm run strip:restricted`（幂等，先用 `npm run strip:restricted:dry` 看清单）。
 
@@ -411,5 +470,7 @@ Windows 上 `PORT=5178 node …` 要写成 `$env:PORT=5178; node …`。
 - **不要**删掉 motion-prompt 元素代码的首行授权注释
 - **不要**把 `imageRedistributable: false` 的主图再分发（这 54 张已从本仓库剔除）
 - **不要**把 Opus 提示词库的海报图找回来塞进仓库——包内 `refs` 为空是**有意为之**，不是缺漏
+- **不要**把上游 Claude 动画短片的参考帧（frames / sheets）找回来塞进仓库——它们是第三方成片抽帧
+- **不要**自己填 `measured` 里没有的数值——缺哪项就说缺哪项，不要编
 - **不要**把用户自己的作品索引（`我的作品/`）提交进仓库——它是个人内容，`npm run verify` 会拦
 - 条目文本、参考图、作者信息都**保持原样**引用；改写版要另行标注，不要混进原文

@@ -257,24 +257,140 @@ if (mgExists) {
   check('MG 参考图 32 张（静帧 16 + 动图 16）', (dirs['MG参考图'] || 0) === 32, `${dirs['MG参考图'] || 0} 张`);
 }
 
-console.log('\n=== 9. file:// 离线打开的相对路径 ===');
+console.log('\n=== 9. 短片方法库 ===');
+const shortsPath = path.join(P.data, '短片方法库.json');
+const shortsExists = fs.existsSync(shortsPath);
+check('data/短片方法库.json', shortsExists, shortsExists ? `${(fs.statSync(shortsPath).size / 1024).toFixed(1)} KB` : '缺失');
+if (shortsExists) {
+  const sdoc = JSON.parse(fs.readFileSync(shortsPath, 'utf8').replace(/^\uFEFF/, ''));
+  const SH = sdoc.items || [];
+  check('短片方法库 12 条', SH.length === 12, `${SH.length} 条`);
+  check('id 唯一', new Set(SH.map((x) => x.id)).size === SH.length);
+  check(
+    '五个分类齐备（脚本与结构 / 画面与质感 / 镜头与动效 / 光影与调色 / 声音与工程）',
+    new Set(SH.map((x) => x.category)).size === 5,
+    [...new Set(SH.map((x) => x.category))].join(' / ')
+  );
+  check(
+    '每条都有出处、授权与上游原文链接',
+    SH.every((x) => x.source === 'claude-animated-shorts' && x.license && x.credit && x.sourceUrl && x.cardUrl && x.cardPath)
+  );
+  check(
+    '每条都有实测数值表（上游报告实测，不是臆造）',
+    SH.every(
+      (x) =>
+        Array.isArray(x.measured) &&
+        x.measured.length >= 3 &&
+        x.measured.every((m) => Array.isArray(m) && m.length === 2 && String(m[0]).trim() && String(m[1]).trim())
+    )
+  );
+  check('每条都有制作提示词', SH.every((x) => x.prompt && x.prompt.includes('【画面】') && x.prompt.includes('【配色】')));
+  check('每条都有方法正文', SH.every((x) => x.card && x.card.length > 200));
+  check('每条都有配色 token（hex 合法）', SH.every((x) => (x.palette || []).every((p) => /^#[0-9A-Fa-f]{6}$/.test(p.hex || ''))));
+  check('每条都标注「上游参考帧未随包分发」', SH.every((x) => x.upstreamRefsStripped === true));
+  const shRefs = SH.flatMap((x) => x.refs || []);
+  check('短片参考图 12 张（自产规格卡）', (dirs['短片参考图'] || 0) === 12, `${dirs['短片参考图'] || 0} 张`);
+  check('短片参考图引用全部存在', shRefs.every((f) => imgSet.has(f)), shRefs.filter((f) => !imgSet.has(f)).slice(0, 3).join(' '));
+  check('每条都挂着规格卡', SH.every((x) => (x.refs || []).length === 1));
+  // 上游唯二的图片是第三方原片抽帧：一张都不许随包走
+  check('包内无第三方参考帧目录', (dirs['第三方参考图'] || 0) === 0, `${dirs['第三方参考图'] || 0} 张`);
+  // 库源：MIT 的代码部分随包分发
+  const shSrc = path.join(P.tools, '库源', 'Claude动画短片');
+  check(
+    '库源随包分发（上游 MIT 代码：LICENSE / SKILL.md / templates 工程模板）',
+    fs.existsSync(path.join(shSrc, 'LICENSE')) &&
+      fs.existsSync(path.join(shSrc, 'SKILL.md')) &&
+      fs.existsSync(path.join(shSrc, 'templates')),
+    ''
+  );
+  // 上游 references/ 是它自己的「私下研究材料」，一张都不许随包走
+  check(
+    '库源内无上游 references/（风格圣经与 7 篇实测报告属私下研究材料）',
+    !fs.existsSync(path.join(shSrc, 'references')),
+    ''
+  );
+  check(
+    '库源内无上游参考帧与拼版',
+    !fs.existsSync(path.join(shSrc, 'references', 'frames')) &&
+      !fs.existsSync(path.join(shSrc, 'references', 'sheets')),
+    ''
+  );
+  // 条目正文是本项目自撰的转述，不得是上游原文的逐字拷贝
+  // 包内没有上游文件可比对，但上游的私有标记一定会随原文一起被带进来 —— 用它做断言
+  const UPSTREAM_MARKERS = ['Private study only', 'private study only', 'never upload, publish or send', 'All reference material stays private'];
+  const marked = SH.filter((it) => {
+    const c = String(it.card || '');
+    return UPSTREAM_MARKERS.some((m) => c.includes(m));
+    });
+  check(
+    '条目正文不含上游私有研究标记',
+    marked.length === 0,
+    marked.length ? `命中 ${marked.length} 条：${marked.map((v) => v.id).join(' ')}` : `查 ${UPSTREAM_MARKERS.length} 个标记`
+  );
+  const upstreamSrc = path.join(LIB, '04_工具', '_抓取缓存', 'claude-animated-shorts');
+  if (fs.existsSync(upstreamSrc)) {
+    const upstreamTexts = [];
+    (function walkUp(d) {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) walkUp(p);
+        else if (e.name.toLowerCase().endsWith('.md')) {
+          try {
+            upstreamTexts.push(fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n').trim());
+          } catch {}
+        }
+      }
+    })(upstreamSrc);
+    const verbatim = SH.filter((it) => {
+      const c = String(it.card || '').trim();
+      if (!c) return false;
+      return upstreamTexts.some((t) => t === c || (c.length > 200 && t.includes(c)));
+    });
+    check(
+      '条目正文非上游文件逐字拷贝（本项目自撰转述）',
+      verbatim.length === 0,
+      verbatim.length ? `逐字命中 ${verbatim.length} 条：${verbatim.map((v) => v.id).join(' ')}` : `比对 ${upstreamTexts.length} 个上游 md`
+    );
+  }
+  // 顶层 counts 的两个口径不能混：随包发的是自产规格卡，被剔除的是上游第三方帧
+  check(
+    'counts 区分「随包规格卡」与「被剔除的上游帧」',
+    sdoc.counts && sdoc.counts.refsShipped === 12 && sdoc.counts.refsStripped === 0 && sdoc.counts.upstreamRefsStripped === 12,
+    `refsShipped=${sdoc.counts?.refsShipped} refsStripped=${sdoc.counts?.refsStripped} upstream=${sdoc.counts?.upstreamRefsStripped}`
+  );
+}
+
+console.log('\n=== 10. file:// 离线打开的相对路径 ===');
 const htmlDir = path.dirname(htmlP);
 const rel = path.resolve(htmlDir, path.relative(path.dirname(htmlP), P.assets));
 check('图鉴相对图片根目录解析正确', rel === P.assets, rel);
 
-console.log('\n=== 10. 图鉴内联数据 ===');
+console.log('\n=== 11. 图鉴内联数据 ===');
 const html = fs.readFileSync(htmlP, 'utf8');
 check('内联了三库', html.includes('"styles"') && html.includes('"motions"') && html.includes('"lighting"'));
 check('内联了 Vibe 画法库', html.includes('"vibe"') && html.includes('Vibe 画法库'));
 check('内联了 Opus 提示词库', html.includes('"prompts"') && html.includes('Opus 提示词库'));
 check('内联了 MG 风格卡库', html.includes('"mgcards"') && html.includes('MG 风格卡库'));
+check('内联了短片方法库', html.includes('"shorts"') && html.includes('短片方法库'));
 check('无外部脚本引用', !/<script[^>]+src=/.test(html));
 const extTags = [...html.matchAll(/<(script|link)\b[^>]*\b(?:src|href)=["']([^"']+)["']/gi)]
   .map((x) => x[2]).filter((t) => /^https?:/i.test(t));
 check('无外部 script/link 依赖', extTags.length === 0, extTags.slice(0, 3).join(' '));
-check('复制按钮存在', html.includes('一键复制风格配置') && html.includes('复制白模版') && html.includes('复制光影提示词') && html.includes('复制这条方法') && html.includes('复制提示词原文') && html.includes('复制 MG 制作卡提示词') && html.includes('复制完整风格卡'));
+check(
+  '复制按钮存在',
+  html.includes('一键复制风格配置') &&
+    html.includes('复制白模版') &&
+    html.includes('复制光影提示词') &&
+    html.includes('复制这条方法') &&
+    html.includes('复制提示词原文') &&
+    html.includes('复制 MG 制作卡提示词') &&
+    html.includes('复制完整风格卡') &&
+    html.includes('复制短片制作提示词') &&
+    html.includes('复制完整方法卡') &&
+    html.includes('复制实测数值')
+);
 
-console.log('\n=== 11. 公开包脱敏检查 ===');
+console.log('\n=== 12. 公开包脱敏检查 ===');
 if (P.layout === 'package') {
   // 发布前必须保证：包里不能出现本机绝对路径、不能出现 Windows 用户名
   // 盘符必须前面不是字母数字，否则英文单词结尾（"...Spec:\n- Scene"）会被误判成路径

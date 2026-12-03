@@ -36,15 +36,17 @@
 | 同上 | 703 条提示词的**海报图**（托管于 `media.skillry.dev`，**不在上游仓库内**） | 第三方作者的作品画面，**无明示再分发授权** | **未随包分发**；只留在本地库供检索与复刻参考，条目标注「海报未随包分发」 |
 | [finktheartist/sakuga-vfx](https://github.com/finktheartist/sakuga-vfx) | **孔版打击特效**的改编核心（`tools/sakuga-vfx/core.js`、`kbfx.mjs`）与动效库条目 `sk-fx-sakuga-kongban` | **MIT**（许可原文随 `tools/sakuga-vfx/LICENSE`） | 只收录改编后的核心与 seek 封装，不搬上游整仓、不含开关位图；色板、中文拟声字与确定性 seek 为本项目改编。逐帧参考图为自产截图（MIT） |
 | [liuhaisi2026212-maker/motion-palette-15](https://github.com/liuhaisi2026212-maker/motion-palette-15) | **MG 风格卡库**（`data/MG风格卡库.json`，16 张卡）、11 篇通用手艺、16 支样片源码、`starter/` 运行时（`tools/库源/MG风格卡/`） | **MIT**（上游 `LICENSE` 与 `NOTICE.md` 原文随包保留于 `tools/库源/MG风格卡/`） | 风格卡原文、样片源码与运行时原样随包分发；条目补了中文字段（分类、摘要、交叉引用）并附上游卡片链接 |
-| 同上 | 16 张样片画面（`assets/MG参考图/`：静帧由上游样片视频抽帧，动图为上游自带） | **MIT**（上游自有样片） | **随包分发**；静帧为本项目从上游 720p 样片视频抽帧所得，著作权仍属上游作者 |
-| 同上 | 6 款字体（`tools/库源/MG风格卡/examples/assets/fonts/`） | **SIL OFL 1.1**（许可全文见 `tools/库源/MG风格卡/licenses/OFL-1.1.txt`，逐款出处见同目录 `FONTS.md`） | **随包分发**，字体文件未改动 |
-| 同上 | 拼贴样片用的 9 张图片（`tools/库源/MG风格卡/examples/films/collage-漫游周刊/assets/`） | **CC0 / 公有领域**（源自 mg-styles-15，原项目说明可自由使用、免署名；出处表见同目录 `CREDITS.md`） | **随包分发**，未改动 |
-| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | **游戏开发 Agent 技能**的精选指针（`docs/awesome-gamedev-agent-skills.md`） | **Apache-2.0**（Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors） | 只收录中文说明与 10 项精选清单，**不搬运**上游 79 个技能原文；引用技能请到上游取，并保留其 LICENSE 与 NOTICE |
+| [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) | **短片方法库**的 MIT 代码部分：`SKILL.md`、`templates/` 工程模板（15 个 TSX + 8 个 PY + 5 个脚本）、`LICENSE`（`tools/库源/Claude动画短片/`） | **MIT**（上游 `LICENSE` 原文随包保留） | 代码与工程模板原样随包分发；库内 12 条方法条目是本项目**重新组织与转述**的方法结论（只留通用规则与实测数值），附上游出处链接 |
+| 同上 | **上游 `references/` 全树**：风格圣经 `STYLE_BIBLE.md`、7 篇实测报告 `reports/*.md`、38 张参考帧 `frames/`、20 张分镜拼版 `sheets/` | **上游自述的「私下研究材料」** —— `SKILL.md` 第 13–14 行明确把 `references/` 列为 privately studied 的「never upload, publish or send them」；`CONTEXT.md` 把 `STYLE_BIBLE.md` 列进同一份禁发清单；7 篇报告各自带 Private study 抬头 | **未随包分发**；只留本机对照。库内条目为转述成果，不含上游原文；参考帧与拼版另登记进第三方素材清单 |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | **UI / 审美 / 动效技能**指针之一（`docs/ui-aesthetic-motion-skills.md`） | **MIT**（Copyright 2026 Leonxlnx） | 只收录中文说明，**不搬运**上游 `SKILL.md`；引用请到上游取并保留 LICENSE |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 同上 | **Apache-2.0** | 只收录中文说明，**不搬运**上游技能原文、检测器与资源；引用请到上游取，并保留其 LICENSE 与 NOTICE |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 同上 | **MIT**（Copyright 2026 Emil Kowalski） | 只收录中文说明，**不搬运**上游技能原文；引用请到上游取并保留 LICENSE |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 同上 | **MIT**（Copyright 2024 Next Level Builder） | 只收录中文说明，**不搬运**上游技能原文与数据文件；引用请到上游取并保留 LICENSE |
-| [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) | **卡通三维故事短片技能**的中文指针（`docs/claude-animated-shorts.md`） | **MIT**（Copyright 2026 Mr omi） | 只收录中文说明，**不搬运**上游 `SKILL.md`、Remotion 模板与测量报告原文；参考帧与拼版图仅供风格学习，**不随包分发**；引用请到上游取并保留 LICENSE |
+| [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) | **卡通三维故事短片技能**的中文指针（`docs/claude-animated-shorts.md`） | **MIT**（Copyright 2026 Mr omi） | 只收录中文说明；参考帧与拼版图仅供风格学习，**不随包分发**；引用请到上游取并保留 LICENSE |
+| 同上 | 16 张样片画面（`assets/MG参考图/`：静帧由上游样片视频抽帧，动图为上游自带） | **MIT**（上游自有样片） | **随包分发**；静帧为本项目从上游 720p 样片视频抽帧所得，著作权仍属上游作者 |
+| 同上 | 6 款字体（`tools/库源/MG风格卡/examples/assets/fonts/`） | **SIL OFL 1.1**（许可全文见 `tools/库源/MG风格卡/licenses/OFL-1.1.txt`，逐款出处见同目录 `FONTS.md`） | **随包分发**，字体文件未改动 |
+| 同上 | 拼贴样片用的 9 张图片（`tools/库源/MG风格卡/examples/films/collage-漫游周刊/assets/`） | **CC0 / 公有领域**（源自 mg-styles-15，原项目说明可自由使用、免署名；出处表见同目录 `CREDITS.md`） | **随包分发**，未改动 |
+| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | **游戏开发 Agent 技能**的精选指针（`docs/awesome-gamedev-agent-skills.md`） | **Apache-2.0**（Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors） | 只收录中文说明与 10 项精选清单，**不搬运**上游 79 个技能原文；引用技能请到上游取，并保留其 LICENSE 与 NOTICE |
 | 西瓜视频短片《Fable 100》（第三方作品） | **界面叙事拆解**的方法结论（`docs/界面叙事拆解_伪产品演示.md`） | 原片未授权再分发；本包只收录自产分析结论（随仓库 MIT） | **不收录**原片画面、论文版面、配乐、界面标识、字幕原文、关键帧与拼版；完整拆解包仅留本机对照 |
 
 ## ⚠️ atlas 主参考图：逐条授权不同
@@ -198,6 +200,50 @@ mg-styles-15 原项目说明里的照片、纸张纹理、HDRI、乐器采样（
 
 `npm run verify` 有对应断言：样片源码与 OFL 字体随包分发、MG 参考图 32 张齐全、每条都有卡正文与四段式提示词。
 
+## ⚠️ 短片方法库：MIT 代码随包 + 私有研究材料不随包
+
+「短片方法库」（`data/短片方法库.json`，12 条）来自开源项目
+[mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts)
+（Claude Animated Shorts，MIT，Copyright (c) 2026 Mr omi）。上游 `LICENSE` 原文随包保留在
+`tools/库源/Claude动画短片/LICENSE`。
+
+上游把「可以再分发的代码」与「只能私下研究的参考材料」分得很清楚，本仓库照它执行：
+
+| 上游内容 | 授权 | 处置 |
+|---|---|---|
+| `SKILL.md`、`templates/`（bridge 15 个 TSX + audio 8 个 PY + scripts 5 个） | **MIT**（上游 README：「The code and docs are MIT (see LICENSE)」） | **随包分发**，原文未改 |
+| `references/STYLE_BIBLE.md`（风格圣经） | **上游标为 private study material** | **未随包分发** |
+| `references/reports/*.md`（7 篇实测报告） | **上游标为 private study material** | **未随包分发** |
+| `references/frames/`（38 张）与 `references/sheets/`（20 张） | **第三方成片抽帧** + 私有研究材料 | **未随包分发**，只留本地 |
+
+判为「私有研究材料」不是本仓库的推断，是上游自己的四处声明：
+
+1. 上游 `SKILL.md` 第 13–14 行：「The style reference is a channel studied privately
+   (`references/`: STYLE_BIBLE.md, reports/*.md, frames/). Those videos are private study material.
+   **Never upload, publish or send them.**」
+2. 上游 `references/reports/CONTEXT.md` 第 12 行：「## Reference material
+   (**private study only: never upload, publish or send any of it anywhere**)」——该清单里**明确列出了**
+   `references/STYLE_BIBLE.md`。
+3. 上游 `references/STYLE_BIBLE.md` 第 2 行：「**Private study only.**」
+4. 7 篇实测报告**每一篇**的抬头都写着 Private study / Private study only；
+   `grade.md` 写明「All reference material stays private and local」，
+   `textures.md` 写明「Nothing here was uploaded」。
+
+注意第 1 条把 MIT 的适用范围也划清了：上游自己把 `references/` 排除在「the code and docs」之外，
+所以 `references/` 不随包分发与上游的 MIT 声明并不冲突。
+
+**库内 12 条正文是本项目重新组织与转述的**——只保留通用规则与实测数值，用自己的话重写，
+不复制上游任何段落，也不含上游 `references/` 下的任何原文。同一份 `CONTEXT.md` 还要求
+「derive general rules and numbers, never trace or copy his specific characters, props or shots」，
+本库据此只给通用规则与数值，不追摹任何具体角色、道具或镜头。
+
+**那这个库的参考图是什么？** —— `assets/短片参考图/` 下的 **12 张自产规格卡**：
+每张一张卡片，正面写清该条的分项实测数值、配色 token 与制作要点，**图上没有任何第三方画面**。
+这是本库一贯的「不编造画面」规矩：宁可给一张写满实测参数的说明书，也不给一张来路不明的成片截图。
+
+`npm run verify` 有对应断言：MIT 代码随包分发、**上游 `references/` 目录不在包内**、
+短片参考图 12 张齐全、每条都有实测数值表与方法正文。
+
 ## 自产内容
 
 以下内容由本项目自行生成，版权归本项目所有（MIT）：
@@ -208,6 +254,7 @@ mg-styles-15 原项目说明里的照片、纸张纹理、HDRI、乐器采样（
 - `assets/光影参考图/光影示意_*.png` 与 `assets/动效参考图/动效规格卡_vd-*.png` —— 《画面设计沉淀》条目的自绘示意图，**25 张（光影 11 + 动效 14）**
 - `assets/动效预览图/动效预览_<pack>_<slug>.{webp,png}` —— 由 motion-prompt 的 MIT 元素代码**在本机渲染**得到（Canvas 绘制函数原样执行，未改动作者内容），**216 条**
 - `assets/动效预览图/动效预览_FX-KIT-PARTICLES-001.*`、`动效预览_FX-ML-SHUTTER-001.*` —— 作者自有工程的渲染实拍，**2 条**
+- `assets/短片参考图/短片规格卡_*.png` —— 短片方法库的**自产规格卡**（分项实测数值 + 配色 token + 制作要点，无任何第三方画面），**12 张**
 - `data/*.json` 中由本项目组装的提示词与结构化字段
 
 ## 使用须知

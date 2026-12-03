@@ -41,6 +41,13 @@ try {
 } catch {
   console.warn('  ! 未找到 MG风格卡库.json，图鉴将不生成「MG 风格卡库」页签');
 }
+// 短片方法库：Claude 动画短片的脚本公式 + 七篇实测报告 + 工程实现，可缺省
+let shorts = null;
+try {
+  shorts = readJson(path.join(IDX, '短片方法库.json'));
+} catch {
+  console.warn('  ! 未找到 短片方法库.json，图鉴将不生成「短片方法库」页签');
+}
 
 const DATA = {
   generatedAt: styles.generatedAt,
@@ -56,6 +63,9 @@ if (prompts) {
 }
 if (mgcards) {
   DATA.mgcards = { name: mgcards.name, counts: mgcards.counts, categories: mgcards.categories, items: mgcards.items };
+}
+if (shorts) {
+  DATA.shorts = { name: shorts.name, counts: shorts.counts, categories: shorts.categories, items: shorts.items };
 }
 
 // 内联 JSON 的安全转义：避免 </script> 与 HTML 注释序列
@@ -164,6 +174,9 @@ main{max-width:1680px;margin:0 auto;padding:0 22px 60px}
 .pal .p i{width:12px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,.16);display:block}
 .pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 13px;font-family:var(--mono);font-size:11.5px;line-height:1.72;color:var(--fg2);white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto}
 .pre .lb{color:var(--accent)}
+.mt{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.6}
+.mt td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--fg2)}
+.mt td:first-child{width:104px;color:var(--fg3);font-family:var(--mono);font-size:11.5px;white-space:nowrap}
 .dacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:sticky;bottom:-30px;background:linear-gradient(transparent,var(--panel) 22%);padding:18px 0 8px}
 .dacts .btn{padding:8px 15px;font-size:13px}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
@@ -206,6 +219,7 @@ main{max-width:1680px;margin:0 auto;padding:0 22px 60px}
       ${vibe ? '<button data-tab="vibe">Vibe 画法库<span class="n" id="n-vibe"></span></button>' : ''}
       ${prompts ? '<button data-tab="prompts">Opus 提示词库<span class="n" id="n-prompts"></span></button>' : ''}
       ${mgcards ? '<button data-tab="mgcards">MG 风格卡库<span class="n" id="n-mgcards"></span></button>' : ''}
+      ${shorts ? '<button data-tab="shorts">短片方法库<span class="n" id="n-shorts"></span></button>' : ''}
     </div>
     <div class="search">
       <span class="icon">⌕</span>
@@ -257,8 +271,8 @@ let tab = 'styles';
 let cat = '';
 let q = '';
 let shown = PAGE;
-const SRC_ZH = { local:'本地', atlas:'atlas', 'motion-prompt':'motion-prompt', web:'网络', 'awesome-opus5-5-videos':'awesome-opus5-5', 'shiwu-huajing':'十五画境' };
-const CAT_KEY = { styles:'category', motions:'packName', lighting:'category', vibe:'category', prompts:'category', mgcards:'category' };
+const SRC_ZH = { local:'本地', atlas:'atlas', 'motion-prompt':'motion-prompt', web:'网络', 'awesome-opus5-5-videos':'awesome-opus5-5', 'shiwu-huajing':'十五画境', 'claude-animated-shorts':'Claude 动画短片' };
+const CAT_KEY = { styles:'category', motions:'packName', lighting:'category', vibe:'category', prompts:'category', mgcards:'category', shorts:'category' };
 
 document.getElementById('stamp').textContent = '生成于 ' + new Date(DATA.generatedAt).toLocaleString('zh-CN', { hour12:false });
 document.getElementById('n-styles').textContent = DATA.styles.items.length;
@@ -267,6 +281,7 @@ document.getElementById('n-lighting').textContent = DATA.lighting.items.length;
 if (DATA.vibe) document.getElementById('n-vibe').textContent = DATA.vibe.items.length;
 if (DATA.prompts) document.getElementById('n-prompts').textContent = DATA.prompts.items.length;
 if (DATA.mgcards) document.getElementById('n-mgcards').textContent = DATA.mgcards.items.length;
+if (DATA.shorts) document.getElementById('n-shorts').textContent = DATA.shorts.items.length;
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list = () => DATA[tab].items;
@@ -296,6 +311,14 @@ function match(it){
       +' '+(it.topic||'')+' '+(it.film||'')+' '+(it.visual||'')+' '+(it.mvp||'')+' '+(it.music||'')
       +' '+(it.backgroundText||'')+' '+(it.materialText||'')+' '+(it.referenceText||'')
       +' '+(it.card||'');
+  }
+  // 短片方法库：实测数值、一句话、适配与四段式提示词也要能搜到
+  if(tab==='shorts'){
+    s += ' '+(it.oneLiner||'')+' '+(it.fit||'')+' '+(it.unfit||'')+' '+(it.topic||'')
+      +' '+(it.frame||'')+' '+(it.energy||'')+' '+(it.personality||'')+' '+(it.difficulty||'')
+      +' '+(it.card||'')
+      +' '+((it.measured||[]).map(m=>(m[0]||'')+' '+(m[1]||'')).join(' '))
+      +' '+(it.paletteDesc||'');
   }
   s = s.toLowerCase();
   return s.includes(q);
@@ -347,6 +370,9 @@ function render(){
   } else if(tab==='mgcards'){
     document.getElementById('srcInfo').textContent = '上游 ' + (DATA.mgcards.items.length) + ' 张 MG 制作卡 · 样片源码与通用手艺随包分发';
     document.getElementById('cntInfo').textContent = '（每张卡含版式坐标表、10 秒时间表、配色、技术路线与踩坑清单）';
+  } else if(tab==='shorts'){
+    document.getElementById('srcInfo').textContent = '上游 ' + (DATA.shorts.items.length) + ' 条短片方法与实测报告 · 源码与报告原文随包分发';
+    document.getElementById('cntInfo').textContent = '（每条含实测数值表、色板与四段式提示词；参考图为自产规格卡）';
   } else {
     document.getElementById('cntInfo').textContent = tab==='motions' ? '（含白模版条目 '+list().filter(x=>x.whitened).length+' 条）' : '';
   }
@@ -430,6 +456,7 @@ function openDrawer(it){
     lighting: '光影提示词 · 光位 / 光质 / 光比 / 色温',
     prompts: '提示词原文 · 作者公开发布',
     mgcards: 'MG 制作卡提示词 · 画面 / 配色 / 动法 / 光影',
+    shorts: '短片制作提示词 · 画面 / 配色 / 动法 / 光影',
   };
   html += pre(PROMPT_HEAD[tab] || '提示词', it.prompt);
 
@@ -529,6 +556,36 @@ function openDrawer(it){
       + '样片画面为上游作者原创，随包分发；通用手艺与样片源码的完整目录随包放在 <code>tools/库源/MG风格卡/</code>。</div>';
   }
 
+  if(tab==='shorts'){
+    html += kv([
+      ['编号', it.cardNo ? 'No.' + it.cardNo : null],
+      ['分类', it.category],
+      ['一句话', it.oneLiner],
+      ['适合', it.fit],
+      ['不适合', it.unfit],
+      ['主题', it.topic],
+      ['画幅', it.frame],
+      ['能量', it.energy],
+      ['气质', it.personality],
+      ['难度', it.difficulty],
+      ['场景标签', (it.tags||[]).join(' · ')],
+    ]);
+    if(it.measured && it.measured.length){
+      html += '<div class="sec"><h3>实测数值</h3><table class="mt">'
+        + it.measured.map(m=>'<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1])+'</td></tr>').join('')
+        + '</table></div>';
+    }
+    if(it.paletteDesc) html += pre('色板说明', it.paletteDesc);
+    if(it.cardUrl){
+      html += '<div class="sec"><h3>上游原文</h3><div class="links"><a href="'+esc(it.cardUrl)+'" target="_blank" rel="noopener">'+esc(it.cardUrl)+'</a></div></div>';
+    }
+    html += '<div class="credit"><b>出处与授权</b>：'+esc(it.credit||'')+'（'+esc(it.license||'')+'）。'
+      + '参考图为<b>本库自产规格卡</b>（数值取自上游 MIT 报告），随包分发；'
+      + '上游 <code>references/frames</code> 与 <code>references/sheets</code> 是从第三方短片原片抽的帧，'
+      + '上游明写「仅供风格研究 / 不得上传发布」，<b>不随本仓库再分发</b>。'
+      + '源码与报告原文随包放在 <code>tools/库源/Claude动画短片/</code>。</div>';
+  }
+
   if(it.whitened){
     html += '<div class="sec"><h3>白模版 · 去风格化</h3><div class="pre"><span class="lb">'+
       esc(it.whitened.rules)+'</span>\\n\\n'+esc(it.whitened.prompt)+'</div></div>';
@@ -584,6 +641,15 @@ function openDrawer(it){
     acts.push(['copy','复制完整风格卡', full]);
     if(it.code && it.code.js) acts.push(['copy','复制样片源码', it.code.js]);
     else if(it.code && it.code.html) acts.push(['copy','复制样片入口', it.code.html]);
+  }
+  if(tab==='shorts'){
+    acts.push(['copy','复制短片制作提示词', it.prompt]);
+    const full = (it.card||'') + '\\n\\n---\\n出处：' + (it.credit||'') + '（' + (it.license||'') + '）'
+      + '\\n上游原文：' + (it.cardUrl||'');
+    acts.push(['copy','复制完整方法卡', full]);
+    if(it.measured && it.measured.length){
+      acts.push(['copy','复制实测数值', it.measured.map(m=>m[0]+'：'+m[1]).join('\\n')]);
+    }
   }
   html += '<div class="dacts">' + acts.map((a,i)=>'<button class="btn '+(i===0?'pri':'')+'" data-act="'+i+'">'+esc(a[1])+'</button>').join('') + '</div>';
 
@@ -674,7 +740,8 @@ console.log(`已生成 ${OUT}`);
 console.log(`体积 ${size} MB；风格 ${DATA.styles.items.length} / 动效 ${DATA.motions.items.length} / 光影 ${DATA.lighting.items.length}`
   + (DATA.vibe ? ` / Vibe 画法 ${DATA.vibe.items.length}` : '')
   + (DATA.prompts ? ` / Opus 提示词 ${DATA.prompts.items.length}` : '')
-  + (DATA.mgcards ? ` / MG 风格卡 ${DATA.mgcards.items.length}` : ''));
+  + (DATA.mgcards ? ` / MG 风格卡 ${DATA.mgcards.items.length}` : '')
+  + (DATA.shorts ? ` / 短片方法 ${DATA.shorts.items.length}` : ''));
 
 // 自检：抽出内联 <script> 做语法检查，防止模板字符串吃掉转义导致运行时报错
 const m = html.match(/<script>([\s\S]*?)<\/script>/);

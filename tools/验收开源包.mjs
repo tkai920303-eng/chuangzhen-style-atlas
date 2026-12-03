@@ -88,13 +88,14 @@ const health = await req('/api/health');
 check('健康检查 ok', health.status === 200 && JSON.parse(health.body).ok === true);
 const api = await req('/api/atlas');
 const apiJson = JSON.parse(api.body);
-check('库概要六库齐全', api.status === 200 && ['styles', 'motions', 'lighting', 'vibe', 'prompts', 'mgcards'].every((k) => apiJson.libs[k]));
+check('库概要七库齐全', api.status === 200 && ['styles', 'motions', 'lighting', 'vibe', 'prompts', 'mgcards', 'shorts'].every((k) => apiJson.libs[k]));
 check('库概要含 Vibe 画法库', api.status === 200 && !!apiJson.libs.vibe);
 check('库概要含 Opus 提示词库', api.status === 200 && !!apiJson.libs.prompts);
 check('库概要含 MG 风格卡库', api.status === 200 && !!apiJson.libs.mgcards);
+check('库概要含短片方法库', api.status === 200 && !!apiJson.libs.shorts);
 console.log(
   '  条目数：' +
-    ['styles', 'motions', 'lighting', 'vibe', 'prompts', 'mgcards'].map((k) => `${k}=${apiJson.libs[k]?.counts?.total ?? apiJson.libs[k]?.counts?.items ?? '?'}`).join('  ')
+    ['styles', 'motions', 'lighting', 'vibe', 'prompts', 'mgcards', 'shorts'].map((k) => `${k}=${apiJson.libs[k]?.counts?.total ?? apiJson.libs[k]?.counts?.items ?? '?'}`).join('  ')
 );
 const all = await req('/api/atlas/styles');
 const allJson = JSON.parse(all.body);
@@ -124,6 +125,11 @@ const mgJson = JSON.parse(mgAll.body);
 check('MG 风格卡库可取', mgAll.status === 200 && mgJson.total > 0, `total=${mgJson.total}`);
 const mgQ = await req('/api/atlas/mgcards?q=' + encodeURIComponent('时间表'));
 check('MG 风格卡库可搜索', mgQ.status === 200 && JSON.parse(mgQ.body).total > 0, `total=${JSON.parse(mgQ.body).total}`);
+const shortsAll = await req('/api/atlas/shorts');
+const shortsJson = JSON.parse(shortsAll.body);
+check('短片方法库可取', shortsAll.status === 200 && shortsJson.total === 12, `total=${shortsJson.total}`);
+const shortsQ = await req('/api/atlas/shorts?q=' + encodeURIComponent('墨线'));
+check('短片方法库可按实测数值搜索', shortsQ.status === 200 && JSON.parse(shortsQ.body).total > 0, `total=${JSON.parse(shortsQ.body).total}`);
 
 console.log('\n=== 3. 参考图 ===');
 // 注意：上游 vibe 的样片图未获再分发授权，不随包分发，因此这里没有「知识短片参考图」
