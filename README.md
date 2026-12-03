@@ -193,6 +193,12 @@ Taste Skill 与 UI UX Pro Max 给「测个究竟」和片子里的 UI 屏幕做�
 
 > 这个上游同时也是本仓库**短片方法库**（第 7 个库）的方法来源。上游的 MIT 代码（`SKILL.md` 与 `templates/` 工程模板）随包分发；上游 `references/` 下的研究材料与参考帧不随包分发，库内条目是本项目重新组织与转述的方法结论。详见 [`docs/数据来源与授权.md`](docs/数据来源与授权.md) 的「四之五」。
 
+### 手绘风格编号提示词技能指针（handraw-style）
+
+来自 [yang0/handraw-style](https://github.com/yang0/handraw-style)（MIT，附带署名要求）。本仓库**不搬运技能原文、风格图鉴和参考图**，只留一份说明：[`docs/handraw-style.md`](docs/handraw-style.md)。
+
+可借鉴的是用编号锁定风格帧画风、用信息图/分镜图型排知识画面、用单色库统一一期色调。主流程仍是 MotionHarness + GSAP，官方封面仍走既定对话，不改各库条数。引用或二次开发须保留作者 yang0 与原仓库地址。
+
 ### 界面叙事拆解（伪产品演示）
 
 从西瓜视频短片《Fable 100》的逆向拆解里蒸馏出的方法结论，见 [`docs/界面叙事拆解_伪产品演示.md`](docs/界面叙事拆解_伪产品演示.md)。原片画面、字幕、配乐与界面标识未授权再分发，本仓库只收结构、节奏、手法和改写成孔版语言的提示词，并说明如何用在私有产线的游戏解说风外壳上（假时间码 / HUD、确认闸门、数字面板、闪断）。不改各库条数，完整拆解包只留本机对照。
@@ -369,6 +375,7 @@ GET /atlas-img/<目录>/<文件>       取参考图
 │   ├── awesome-gamedev-agent-skills.md  游戏开发 Agent 技能精选指针（Apache-2.0 上游，不搬运原文）
 │   ├── ui-aesthetic-motion-skills.md  UI / 审美 / 动效技能指针（不搬运原文）
 │   ├── claude-animated-shorts.md  卡通三维故事短片技能指针（MIT 上游，不搬运原文与参考帧）
+│   ├── handraw-style.md  手绘风格编号提示词技能指针（MIT 附署名要求，不搬运原文与参考图）
 │   ├── 改动说明_引入MG风格卡库.md  MG 风格卡库的入库过程、授权判定与剔除项
 │   ├── 改动说明_引入短片方法库.md   短片方法库的入库过程、授权分层与剔除项
 │   ├── 改动说明_引入UI审美动效Skill.md  UI / 审美 / 动效技能指针的收录说明
@@ -458,6 +465,8 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
   不含上游仓库里「按他人成片填好的 brief」与复刻片（那部分字幕与画面设计属原作者，未随包分发）。
 - **游戏开发 Agent 技能指针**：上游 [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) 为 **Apache-2.0**。
   本仓库只收录中文说明（见 [`docs/awesome-gamedev-agent-skills.md`](docs/awesome-gamedev-agent-skills.md)），不搬运 79 个技能原文。
+- **手绘风格编号提示词技能指针**：上游 [yang0/handraw-style](https://github.com/yang0/handraw-style) 为 **MIT License (with Attribution Requirement)**（Copyright 2026 yang0）。
+  本仓库只收录中文说明（见 [`docs/handraw-style.md`](docs/handraw-style.md)），不搬运技能原文、图鉴与参考图。允许商业化，但引用或二次开发须保留作者 yang0 与原仓库地址。
 - **界面叙事拆解**：西瓜视频短片《Fable 100》的原片内容未授权再分发。本仓库只收录自产分析结论（见 [`docs/界面叙事拆解_伪产品演示.md`](docs/界面叙事拆解_伪产品演示.md)），不收关键帧、字幕原文、配乐或界面标识。
 - **MG 风格卡库**：上游 [liuhaisi2026212-maker/motion-palette-15](https://github.com/liuhaisi2026212-maker/motion-palette-15) 为 **MIT**。
   16 张风格卡、11 篇通用手艺、16 支样片源码、`starter/` 运行时与样片画面全部随包分发；上游 `LICENSE` 与 `NOTICE.md` 原文随包保留在
