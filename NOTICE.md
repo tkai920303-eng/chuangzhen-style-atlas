@@ -44,6 +44,7 @@
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 同上 | **Apache-2.0** | 只收录中文说明，**不搬运**上游技能原文、检测器与资源；引用请到上游取，并保留其 LICENSE 与 NOTICE |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 同上 | **MIT**（Copyright 2026 Emil Kowalski） | 只收录中文说明，**不搬运**上游技能原文；引用请到上游取并保留 LICENSE |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 同上 | **MIT**（Copyright 2024 Next Level Builder） | 只收录中文说明，**不搬运**上游技能原文与数据文件；引用请到上游取并保留 LICENSE |
+| [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) | **卡通三维故事短片技能**的中文指针（`docs/claude-animated-shorts.md`） | **MIT**（Copyright 2026 Mr omi） | 只收录中文说明，**不搬运**上游 `SKILL.md`、Remotion 模板与测量报告原文；参考帧与拼版图仅供风格学习，**不随包分发**；引用请到上游取并保留 LICENSE |
 | 西瓜视频短片《Fable 100》（第三方作品） | **界面叙事拆解**的方法结论（`docs/界面叙事拆解_伪产品演示.md`） | 原片未授权再分发；本包只收录自产分析结论（随仓库 MIT） | **不收录**原片画面、论文版面、配乐、界面标识、字幕原文、关键帧与拼版；完整拆解包仅留本机对照 |
 
 ## ⚠️ atlas 主参考图：逐条授权不同

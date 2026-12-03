@@ -46,6 +46,7 @@ tools/vibe引擎/              上游 MIT 件库源码（vk.js / vk-kit.js）+ �
 tools/sakuga-vfx/            Sakuga VFX 孔版改编核心（core.js / kbfx.mjs）+ 上游 MIT 许可
 docs/awesome-gamedev-agent-skills.md  游戏开发 Agent 技能精选指针（Apache-2.0 上游，不搬运原文）
 docs/ui-aesthetic-motion-skills.md  UI / 审美 / 动效技能指针（4 个上游仓库，不搬运原文）
+docs/claude-animated-shorts.md  卡通三维故事短片技能指针（MIT 上游，不搬运原文与参考帧）
 docs/界面叙事拆解_伪产品演示.md  伪产品演示短片的自产分析结论（不收原片画面与字幕）
 tools/库源/                  条目数据源：本地风格 / 画面设计沉淀 / 光影库条目 / 光影示意图 + 第三方剔除清单
 tools/库源/MG风格卡/         十五画境整支：16 张风格卡 + 11 篇通用手艺 + 16 支样片源码 + starter 运行时 + OFL 字体 + 上游许可原文
@@ -358,6 +359,8 @@ curl -O "http://127.0.0.1:5178/atlas-img/动效预览图/动效预览_motion_pop
    提示词须改写成自有孔版组件与当期数据，禁止用来复原原片界面。
 11. **UI / 审美 / 动效 Agent 技能指针为 4 个上游仓库**：说明见 `docs/ui-aesthetic-motion-skills.md`。
     Taste Skill、Emil Kowalski Skills、UI UX Pro Max 为 MIT；Impeccable 为 Apache-2.0。本仓库只收录中文指针，**不搬运**上游技能原文。引用请到各上游仓库取，并保留其 LICENSE（Impeccable 若有 NOTICE 也一并保留）。
+12. **卡通三维故事短片技能指针为 MIT 上游**：说明见 `docs/claude-animated-shorts.md`。
+    上游 `mromidev/claude-animated-shorts` 为 MIT（Copyright 2026 Mr omi）。本仓库只收录中文指针，**不搬运**技能原文、Remotion 模板与参考帧。参考帧仅供风格学习，不得随包分发或再发布。引用技能请到上游取，并保留其 LICENSE。正片主流程仍是 MotionHarness + GSAP。
 
 > 受限主图已在构建时自动剔除；仓库维护者若要再清一次：`npm run strip:restricted`（幂等，先用 `npm run strip:restricted:dry` 看清单）。
 

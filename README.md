@@ -153,6 +153,12 @@
 
 Taste Skill 与 UI UX Pro Max 给「测个究竟」和片子里的 UI 屏幕做排版与规范；Impeccable 做界面评审与精修；Emil 的动效技能给 MotionHarness + GSAP 选缓动曲线和时长。不改三库条数，也不用这些技能画视频封面。
 
+### 卡通三维故事短片技能指针（Claude Animated Shorts）
+
+来自 [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts)（MIT）。本仓库**不搬运技能原文、Remotion 模板和参考帧**，只留一份说明：[`docs/claude-animated-shorts.md`](docs/claude-animated-shorts.md)。
+
+可借鉴的是叙事节拍、缓入缓出的滑行运镜、画面卡在关键词上、用数字做对标闭环，以及成片质检思路。主流程仍是 MotionHarness + GSAP，不改各库条数。参考帧仅供风格学习，不随包分发。
+
 ### 界面叙事拆解（伪产品演示）
 
 从西瓜视频短片《Fable 100》的逆向拆解里蒸馏出的方法结论，见 [`docs/界面叙事拆解_伪产品演示.md`](docs/界面叙事拆解_伪产品演示.md)。原片画面、字幕、配乐与界面标识未授权再分发，本仓库只收结构、节奏、手法和改写成孔版语言的提示词，并说明如何用在私有产线的游戏解说风外壳上（假时间码 / HUD、确认闸门、数字面板、闪断）。不改各库条数，完整拆解包只留本机对照。
@@ -318,6 +324,8 @@ GET /atlas-img/<目录>/<文件>       取参考图
 │   ├── 第三方素材剔除记录.md    本地库保留、发布包剔除的第三方素材清单与执行结果
 │   ├── 数据来源与授权.md      逐来源授权说明
 │   ├── awesome-gamedev-agent-skills.md  游戏开发 Agent 技能精选指针（Apache-2.0 上游，不搬运原文）
+│   ├── ui-aesthetic-motion-skills.md  UI / 审美 / 动效技能指针（不搬运原文）
+│   ├── claude-animated-shorts.md  卡通三维故事短片技能指针（MIT 上游，不搬运原文与参考帧）
 │   ├── 改动说明_引入MG风格卡库.md  MG 风格卡库的入库过程、授权判定与剔除项
 │   └── 界面叙事拆解_伪产品演示.md  伪产品演示短片的自产分析结论（不收原片画面与字幕）
 ├── skill.md                给 AI Agent 用的说明书（数据在哪、怎么检索、授权红线）
@@ -403,6 +411,8 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
   不含上游仓库里「按他人成片填好的 brief」与复刻片（那部分字幕与画面设计属原作者，未随包分发）。
 - **游戏开发 Agent 技能指针**：上游 [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) 为 **Apache-2.0**。
   本仓库只收录中文说明（见 [`docs/awesome-gamedev-agent-skills.md`](docs/awesome-gamedev-agent-skills.md)），不搬运 79 个技能原文。
+- **卡通三维故事短片技能指针**：上游 [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) 为 **MIT**（Copyright 2026 Mr omi）。
+  本仓库只收录中文说明（见 [`docs/claude-animated-shorts.md`](docs/claude-animated-shorts.md)），不搬运技能原文、Remotion 模板与参考帧。参考帧仅供风格学习，不随包分发。
 - **界面叙事拆解**：西瓜视频短片《Fable 100》的原片内容未授权再分发。本仓库只收录自产分析结论（见 [`docs/界面叙事拆解_伪产品演示.md`](docs/界面叙事拆解_伪产品演示.md)），不收关键帧、字幕原文、配乐或界面标识。
 - **MG 风格卡库**：上游 [liuhaisi2026212-maker/motion-palette-15](https://github.com/liuhaisi2026212-maker/motion-palette-15) 为 **MIT**。
   16 张风格卡、11 篇通用手艺、16 支样片源码、`starter/` 运行时与样片画面全部随包分发；上游 `LICENSE` 与 `NOTICE.md` 原文随包保留在
