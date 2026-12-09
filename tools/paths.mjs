@@ -75,6 +75,9 @@ export const IMG_MGCARD = 'MG参考图';
 // 注：上游唯二的图片（frames / sheets）是第三方原片抽帧，未获再分发授权，
 // 只留本地 02_素材\图片库\第三方参考图\Claude动画短片\，不进本目录、不随包分发。
 export const IMG_SHORTS = '短片参考图';
+// JS 动效库参考图：自产 API 速查卡（核心 API + 关键参数 + 引入方式），来自 15 个 JS 动效上游
+// 注：上游 README 里的演示截图属第三方素材，不随包分发；本库参考图一律自产。
+export const IMG_JSFX = 'JS动效参考图';
 // 界面截图：图鉴页面的实拍图，用于 README 配图与仓库封面图（自产内容）
 export const IMG_SCREENSHOT = '界面截图';
 // 注：vibe 的样片图在本地库是 02_素材\图片库\知识短片参考图\，但**不随开源包分发**

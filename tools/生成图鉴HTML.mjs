@@ -48,6 +48,13 @@ try {
 } catch {
   console.warn('  ! 未找到 短片方法库.json，图鉴将不生成「短片方法库」页签');
 }
+// JS 动效库：15 个 JS/TS 动效与图形库，可缺省
+let jsfx = null;
+try {
+  jsfx = readJson(path.join(IDX, 'JS动效库.json'));
+} catch {
+  console.warn('  ! 未找到 JS动效库.json，图鉴将不生成「JS 动效库」页签');
+}
 
 const DATA = {
   generatedAt: styles.generatedAt,
@@ -66,6 +73,9 @@ if (mgcards) {
 }
 if (shorts) {
   DATA.shorts = { name: shorts.name, counts: shorts.counts, categories: shorts.categories, items: shorts.items };
+}
+if (jsfx) {
+  DATA.jsfx = { name: jsfx.name, counts: jsfx.counts, categories: jsfx.categories, items: jsfx.items };
 }
 
 // 内联 JSON 的安全转义：避免 </script> 与 HTML 注释序列
@@ -220,6 +230,7 @@ main{max-width:1680px;margin:0 auto;padding:0 22px 60px}
       ${prompts ? '<button data-tab="prompts">Opus 提示词库<span class="n" id="n-prompts"></span></button>' : ''}
       ${mgcards ? '<button data-tab="mgcards">MG 风格卡库<span class="n" id="n-mgcards"></span></button>' : ''}
       ${shorts ? '<button data-tab="shorts">短片方法库<span class="n" id="n-shorts"></span></button>' : ''}
+      ${jsfx ? '<button data-tab="jsfx">JS 动效库<span class="n" id="n-jsfx"></span></button>' : ''}
     </div>
     <div class="search">
       <span class="icon">⌕</span>
@@ -271,8 +282,8 @@ let tab = 'styles';
 let cat = '';
 let q = '';
 let shown = PAGE;
-const SRC_ZH = { local:'本地', atlas:'atlas', 'motion-prompt':'motion-prompt', web:'网络', 'awesome-opus5-5-videos':'awesome-opus5-5', 'shiwu-huajing':'十五画境', 'claude-animated-shorts':'Claude 动画短片' };
-const CAT_KEY = { styles:'category', motions:'packName', lighting:'category', vibe:'category', prompts:'category', mgcards:'category', shorts:'category' };
+const SRC_ZH = { local:'本地', atlas:'atlas', 'motion-prompt':'motion-prompt', web:'网络', 'awesome-opus5-5-videos':'awesome-opus5-5', 'shiwu-huajing':'十五画境', 'claude-animated-shorts':'Claude 动画短片', 'js-anim-libraries':'JS 动效库' };
+const CAT_KEY = { styles:'category', motions:'packName', lighting:'category', vibe:'category', prompts:'category', mgcards:'category', shorts:'category', jsfx:'category' };
 
 document.getElementById('stamp').textContent = '生成于 ' + new Date(DATA.generatedAt).toLocaleString('zh-CN', { hour12:false });
 document.getElementById('n-styles').textContent = DATA.styles.items.length;
@@ -282,6 +293,7 @@ if (DATA.vibe) document.getElementById('n-vibe').textContent = DATA.vibe.items.l
 if (DATA.prompts) document.getElementById('n-prompts').textContent = DATA.prompts.items.length;
 if (DATA.mgcards) document.getElementById('n-mgcards').textContent = DATA.mgcards.items.length;
 if (DATA.shorts) document.getElementById('n-shorts').textContent = DATA.shorts.items.length;
+if (DATA.jsfx) document.getElementById('n-jsfx').textContent = DATA.jsfx.items.length;
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list = () => DATA[tab].items;
@@ -319,6 +331,14 @@ function match(it){
       +' '+(it.card||'')
       +' '+((it.measured||[]).map(m=>(m[0]||'')+' '+(m[1]||'')).join(' '))
       +' '+(it.paletteDesc||'');
+  }
+  // JS 动效库：核心 API、关键参数、引入方式与正文都要能搜到
+  if(tab==='jsfx'){
+    s += ' '+(it.oneLiner||'')+' '+(it.fit||'')+' '+(it.unfit||'')+' '+(it.topic||'')
+      +' '+(it.frame||'')+' '+(it.energy||'')+' '+(it.personality||'')+' '+(it.difficulty||'')
+      +' '+(it.install||'')+' '+(it.libVersion||'')+' '+(it.card||'')
+      +' '+((it.api||[]).join(' '))
+      +' '+((it.measured||[]).map(m=>(m[0]||'')+' '+(m[1]||'')).join(' '));
   }
   s = s.toLowerCase();
   return s.includes(q);
@@ -373,6 +393,9 @@ function render(){
   } else if(tab==='shorts'){
     document.getElementById('srcInfo').textContent = '上游 ' + (DATA.shorts.items.length) + ' 条短片方法与实测报告 · 源码与报告原文随包分发';
     document.getElementById('cntInfo').textContent = '（每条含实测数值表、色板与四段式提示词；参考图为自产规格卡）';
+  } else if(tab==='jsfx'){
+    document.getElementById('srcInfo').textContent = '上游 ' + (DATA.jsfx.items.length) + ' 个 JS / TS 动效与图形库 · MIT 等开源许可逐条标注';
+    document.getElementById('cntInfo').textContent = '（每条含核心 API 速查、关键参数、引入方式与最小示例；参考图为自产速查卡）';
   } else {
     document.getElementById('cntInfo').textContent = tab==='motions' ? '（含白模版条目 '+list().filter(x=>x.whitened).length+' 条）' : '';
   }
@@ -457,6 +480,7 @@ function openDrawer(it){
     prompts: '提示词原文 · 作者公开发布',
     mgcards: 'MG 制作卡提示词 · 画面 / 配色 / 动法 / 光影',
     shorts: '短片制作提示词 · 画面 / 配色 / 动法 / 光影',
+    jsfx: '使用指令 · 怎么把这个库接进你的项目',
   };
   html += pre(PROMPT_HEAD[tab] || '提示词', it.prompt);
 
@@ -586,6 +610,49 @@ function openDrawer(it){
       + '源码与报告原文随包放在 <code>tools/库源/Claude动画短片/</code>。</div>';
   }
 
+  if(tab==='jsfx'){
+    html += kv([
+      ['编号', it.cardNo ? 'No.' + it.cardNo : null],
+      ['分类', it.category],
+      ['一句话', it.oneLiner],
+      ['版本', it.libVersion],
+      ['上游热度', it.stargazers != null ? it.stargazers.toLocaleString('en-US') + ' star' : null],
+      ['许可', it.license],
+      ['适合', it.fit],
+      ['不适合', it.unfit],
+      ['主题', it.topic],
+      ['画幅', it.frame],
+      ['能量', it.energy],
+      ['气质', it.personality],
+      ['难度', it.difficulty],
+      ['引入', it.install],
+      ['上游路径', it.cardPath],
+      ['场景标签', (it.tags||[]).join(' · ')],
+    ]);
+    if(it.api && it.api.length){
+      html += '<div class="sec"><h3>核心 API</h3><div class="pre"><span class="lb">上游源码里逐个核过的 API 名称</span>\\n\\n'
+        + it.api.map(a=>'· '+esc(a)).join('\\n') + '</div></div>';
+    }
+    if(it.measured && it.measured.length){
+      html += '<div class="sec"><h3>关键参数</h3><table class="mt">'
+        + it.measured.map(m=>'<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1])+'</td></tr>').join('')
+        + '</table></div>';
+    }
+    if(it.code && it.code.js){
+      html += '<div class="sec"><h3>最小示例</h3><div class="pre"><span class="lb">可直接复制</span>\\n\\n'+esc(it.code.js)+'</div></div>';
+    }
+    if(it.sourceUrl){
+      html += '<div class="sec"><h3>上游仓库</h3><div class="links"><a href="'+esc(it.sourceUrl)+'" target="_blank" rel="noopener">'+esc(it.sourceUrl)+'</a></div></div>';
+    }
+    html += '<div class="credit"><b>出处与授权</b>：'+esc(it.credit||'')+'（'+esc(it.license||'')+'）。'
+      + '参考图为<b>本库自产速查卡</b>（API 名称与数值均回上游源码核过），随包分发；'
+      + '上游 README 里的演示截图属第三方素材，<b>不随本仓库再分发</b>。'
+      + (it.sourceShipped
+        ? '上游源码随包放在 <code>tools/库源/JS动效库/</code>，许可原文一并保留。'
+        : '⚠ 本条上游为 <b>GPL-3.0</b>（copyleft），源码<b>不随包分发</b>，需要请到上游取并自行遵守该许可。')
+      + '</div>';
+  }
+
   if(it.whitened){
     html += '<div class="sec"><h3>白模版 · 去风格化</h3><div class="pre"><span class="lb">'+
       esc(it.whitened.rules)+'</span>\\n\\n'+esc(it.whitened.prompt)+'</div></div>';
@@ -650,6 +717,14 @@ function openDrawer(it){
     if(it.measured && it.measured.length){
       acts.push(['copy','复制实测数值', it.measured.map(m=>m[0]+'：'+m[1]).join('\\n')]);
     }
+  }
+  if(tab==='jsfx'){
+    acts.push(['copy','复制使用指令', it.prompt]);
+    const full = (it.card||'') + '\\n\\n---\\n出处：' + (it.credit||'') + '（' + (it.license||'') + '）'
+      + '\\n上游仓库：' + (it.sourceUrl||'');
+    acts.push(['copy','复制完整方法卡', full]);
+    if(it.code && it.code.js) acts.push(['copy','复制最小示例', it.code.js]);
+    if(it.api && it.api.length) acts.push(['copy','复制核心 API 清单', it.api.join('\\n')]);
   }
   html += '<div class="dacts">' + acts.map((a,i)=>'<button class="btn '+(i===0?'pri':'')+'" data-act="'+i+'">'+esc(a[1])+'</button>').join('') + '</div>';
 
@@ -741,7 +816,8 @@ console.log(`体积 ${size} MB；风格 ${DATA.styles.items.length} / 动效 ${D
   + (DATA.vibe ? ` / Vibe 画法 ${DATA.vibe.items.length}` : '')
   + (DATA.prompts ? ` / Opus 提示词 ${DATA.prompts.items.length}` : '')
   + (DATA.mgcards ? ` / MG 风格卡 ${DATA.mgcards.items.length}` : '')
-  + (DATA.shorts ? ` / 短片方法 ${DATA.shorts.items.length}` : ''));
+  + (DATA.shorts ? ` / 短片方法 ${DATA.shorts.items.length}` : '')
+  + (DATA.jsfx ? ` / JS 动效 ${DATA.jsfx.items.length}` : ''));
 
 // 自检：抽出内联 <script> 做语法检查，防止模板字符串吃掉转义导致运行时报错
 const m = html.match(/<script>([\s\S]*?)<\/script>/);

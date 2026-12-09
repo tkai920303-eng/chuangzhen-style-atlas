@@ -47,6 +47,7 @@
 | 同上 | 6 款字体（`tools/库源/MG风格卡/examples/assets/fonts/`） | **SIL OFL 1.1**（许可全文见 `tools/库源/MG风格卡/licenses/OFL-1.1.txt`，逐款出处见同目录 `FONTS.md`） | **随包分发**，字体文件未改动 |
 | 同上 | 拼贴样片用的 9 张图片（`tools/库源/MG风格卡/examples/films/collage-漫游周刊/assets/`） | **CC0 / 公有领域**（源自 mg-styles-15，原项目说明可自由使用、免署名；出处表见同目录 `CREDITS.md`） | **随包分发**，未改动 |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | **游戏开发 Agent 技能**的精选指针（`docs/awesome-gamedev-agent-skills.md`） | **Apache-2.0**（Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors） | 只收录中文说明与 10 项精选清单，**不搬运**上游 79 个技能原文；引用技能请到上游取，并保留其 LICENSE 与 NOTICE |
+| [yang0/handraw-style](https://github.com/yang0/handraw-style) | **手绘风格编号提示词技能**的中文指针（`docs/handraw-style.md`） | **MIT**（附带署名要求；Copyright 2026 yang0） | 只收录中文说明，**不搬运**上游 `SKILL.md`、图鉴与参考图；允许商业化，引用或二次开发须保留作者 yang0 与原仓库地址；引用请到上游取并保留 LICENSE |
 | 西瓜视频短片《Fable 100》（第三方作品） | **界面叙事拆解**的方法结论（`docs/界面叙事拆解_伪产品演示.md`） | 原片未授权再分发；本包只收录自产分析结论（随仓库 MIT） | **不收录**原片画面、论文版面、配乐、界面标识、字幕原文、关键帧与拼版；完整拆解包仅留本机对照 |
 
 ## ⚠️ atlas 主参考图：逐条授权不同
@@ -244,6 +245,50 @@ mg-styles-15 原项目说明里的照片、纸张纹理、HDRI、乐器采样（
 `npm run verify` 有对应断言：MIT 代码随包分发、**上游 `references/` 目录不在包内**、
 短片参考图 12 张齐全、每条都有实测数值表与方法正文。
 
+## ⚠️ JS 动效库：15 个上游，逐条授权不同
+
+「JS 动效库」（`data/JS动效库.json`，15 条）收的是 15 个 JS / TS 动效与图形库的方法条目：
+核心 API 速查、关键参数、引入方式与可直接运行的最小示例。
+
+**逐仓授权如下**（实测自各仓的 LICENSE / package.json，核对于 2026-12-09）：
+
+| 上游 | 许可 | 版权声明 | 源码随包 |
+|---|---|---|---|
+| [liabru/matter-js](https://github.com/liabru/matter-js) | MIT | Copyright (c) Liam Brummitt and contributors | ✅ |
+| [tsparticles/tsparticles](https://github.com/tsparticles/tsparticles) | MIT | Copyright (c) 2020 Matteo Bruni | ✅ |
+| [metafizzy/zdog](https://github.com/metafizzy/zdog) | MIT（声明在 README，**无独立 LICENSE 文件**） | Made by Metafizzy | ✅ 附《许可说明.md》 |
+| [oframe/ogl](https://github.com/oframe/ogl) | Unlicense（声明在 package.json，**无独立 LICENSE 文件**） | Nathan Gordon | ✅ 附《许可说明.md》 |
+| [pmndrs/postprocessing](https://github.com/pmndrs/postprocessing) | Zlib | Copyright © 2015 Raoul van Rüschen | ✅ |
+| [maxwellito/vivus](https://github.com/maxwellito/vivus) | MIT | Copyright (c) maxwellito | ✅ |
+| [michalsnik/aos](https://github.com/michalsnik/aos) | MIT | Copyright (c) 2015 Michał Sajnóg | ✅ |
+| [mattboldt/typed.js](https://github.com/mattboldt/typed.js) | **GPL-3.0** | Copyright (C) 2026 Matt Boldt | ❌ **不随包** |
+| [barbajs/barba](https://github.com/barbajs/barba) | MIT | Copyright (c) 2024 Luigi De Rosa, Thierry Michel, Xavier Foucrier | ✅ |
+| [alexfoxy/lax.js](https://github.com/alexfoxy/lax.js) | MIT | Copyright (c) 2020 Alex Fox | ✅ |
+| [julianshapiro/velocity](https://github.com/julianshapiro/velocity) | MIT | Copyright (c) 2014 Julian Shapiro | ✅ |
+| [aholachek/react-flip-toolkit](https://github.com/aholachek/react-flip-toolkit) | MIT | Copyright (c) 2018 Alex Holachek | ✅ |
+| [chenglou/react-motion](https://github.com/chenglou/react-motion) | MIT | Copyright (c) 2015 React Motion authors | ✅ |
+| [thednp/kute.js](https://github.com/thednp/kute.js) | MIT | Copyright (c) 2015 thednp | ✅ |
+| [catdad/canvas-confetti](https://github.com/catdad/canvas-confetti) | ISC | Copyright (c) 2020 Kiril Vatev | ✅ |
+
+**Typed.js 为什么不给源码**：它的 `package.json` 声明 `license: GPL-3.0`，`LICENSE.txt` 是 GPLv3 全文。
+GPL 是 copyleft —— 把它的源码并进 MIT 授权的公开仓库，会让整个仓库变成 GPL-3.0。
+所以本包**只收它的方法条目**（API、参数、用法、许可声明），需要源码请到上游取，并自行遵守 GPL-3.0。
+
+**源码随包分发 14 个**，放在 `tools/库源/JS动效库/`。收编政策：**只收源码与文档**（文本类、单文件 ≤ 512 KB）；演示资源（示例站、样例画面）、二进制素材、测试与 CI 配置一律不收 —— 全仓合计 790 MB，
+其中 demo / websites / palettes / example-assets 占了绝大部分，那些是第三方素材，不该进公开仓库。
+每个仓的许可原文随源码保留；两个没有独立 LICENSE 文件的仓另附《许可说明.md》，
+逐字引用上游的声明并附该许可的标准条文。
+
+**API 名称与数值逐条回上游源码核过**，核验表随包放在 `tools/库源/JS动效库/_API核验.json`。
+这一步不是形式：核出三处与网上流传说法不一致的事实 —— React Flip Toolkit v7 已改成命令式 API（没有 `useFlip` / `FlipElement`）、
+Zdog v1.1.3 源码里没有 `Zdog.Tween` 与 `Zdog.Projection`、Typed.js 的许可是 GPL-3.0。
+
+**参考图是本库自产的速查卡**：`assets/JS动效参考图/` 下是 JS 动效库的**自产速查卡**（API 名称与数值回上游源码核过），**15 张**；
+卡上只有 API 名称、参数与用法，**没有任何第三方画面**；上游 README 里的演示截图属第三方素材，**不随本仓库再分发**。
+
+`npm run verify` 有对应断言：15 条齐备、每条有 API 名单与关键参数、GPL 的那一个源码不在包内、
+每个随包仓都有许可原文或《许可说明.md》、库源内无二进制素材。
+
 ## 自产内容
 
 以下内容由本项目自行生成，版权归本项目所有（MIT）：
@@ -255,6 +300,7 @@ mg-styles-15 原项目说明里的照片、纸张纹理、HDRI、乐器采样（
 - `assets/动效预览图/动效预览_<pack>_<slug>.{webp,png}` —— 由 motion-prompt 的 MIT 元素代码**在本机渲染**得到（Canvas 绘制函数原样执行，未改动作者内容），**216 条**
 - `assets/动效预览图/动效预览_FX-KIT-PARTICLES-001.*`、`动效预览_FX-ML-SHUTTER-001.*` —— 作者自有工程的渲染实拍，**2 条**
 - `assets/短片参考图/短片规格卡_*.png` —— 短片方法库的**自产规格卡**（分项实测数值 + 配色 token + 制作要点，无任何第三方画面），**12 张**
+- `assets/JS动效参考图/速查卡_*.png` —— JS 动效库的**自产速查卡**（API 名称与数值回上游源码核过，无任何第三方画面），**15 张**
 - `data/*.json` 中由本项目组装的提示词与结构化字段
 
 ## 使用须知

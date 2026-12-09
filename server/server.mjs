@@ -1,6 +1,6 @@
 // 素材风格图鉴 · 零依赖服务
 //
-// 只做一件事：把七个参考库与它们的参考图，以网页形式提供出来。
+// 只做一件事：把八个参考库与它们的参考图，以网页形式提供出来。
 // 不引入任何第三方依赖，Node ≥ 18 即可运行。
 //
 //   node server/server.mjs            默认 127.0.0.1:5178
@@ -29,6 +29,7 @@ const LIBS = {
   prompts: path.join(DATA, '提示词库.json'),
   mgcards: path.join(DATA, 'MG风格卡库.json'),
   shorts: path.join(DATA, '短片方法库.json'),
+  jsfx: path.join(DATA, 'JS动效库.json'),
 };
 
 const MIME = {
@@ -168,10 +169,14 @@ const EXTRA_SEARCH_FIELDS = [
   'oneLiner', 'fit', 'unfit', 'layout', 'timeline', 'techRoute', 'pitfalls', 'elements',
   'backgroundText', 'materialText', 'referenceText', 'paletteText', 'topic', 'film',
   'energy', 'personality', 'frame', 'card', 'paletteDesc',
+  // JS 动效库独有：核心 API 名单、引入方式、版本号
+  'install', 'libVersion', 'cardPath',
 ];
 // 短片方法库的实测数值是 [指标名, 实测值] 的二元组数组，
 // 直接 join 进检索串，让「墨线 3.09」「3.5-4.1 词/秒」这类实测数字能被搜到。
 const flattenMeasured = (x) => (Array.isArray(x.measured) ? x.measured.flat().join(' ') : '');
+// JS 动效库的核心 API 名单也要能搜到（搜 'Engine.update' 直接命中条目）
+const flattenApi = (x) => (Array.isArray(x.api) ? x.api.join(' ') : '');
 function filterLib(doc, q, cat) {
   let items = doc.items || [];
   if (cat) items = items.filter((x) => x.category === cat || x.pack === cat || x.packName === cat);
@@ -184,6 +189,7 @@ function filterLib(doc, q, cat) {
         x.detail ? JSON.stringify(x.detail) : '']
         .concat(EXTRA_SEARCH_FIELDS.map((k) => x[k]))
         .concat(flattenMeasured(x))
+        .concat(flattenApi(x))
         .filter(Boolean)
         .join(' ')
         .toLowerCase()

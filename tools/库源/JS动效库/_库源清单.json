@@ -1,0 +1,126 @@
+{
+ "generatedAt": "2026-12-09T13:07:45.250Z",
+ "policy": "只收源码与文档（文本类、单文件 ≤ 512 KB）；演示资源、二进制素材、测试与 CI 不收",
+ "repos": [
+  {
+   "repo": "liabru/matter-js",
+   "branch": "master",
+   "version": "0.20.0",
+   "license": "MIT",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  },
+  {
+   "repo": "tsparticles/tsparticles",
+   "branch": "main",
+   "version": "4.6.0",
+   "license": "MIT",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  },
+  {
+   "repo": "catdad/canvas-confetti",
+   "branch": "master",
+   "version": "1.9.4",
+   "license": "ISC",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  },
+  {
+   "repo": "metafizzy/zdog",
+   "branch": "master",
+   "version": "1.1.3",
+   "license": "MIT",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  },
+  {
+   "repo": "oframe/ogl",
+   "branch": "master",
+   "version": "1.0.11",
+   "license": "Unlicense",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  },
+  {
+   "repo": "pmndrs/postprocessing",
+   "branch": "main",
+   "version": "6.39.6",
+   "license": "Zlib",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  },
+  {
+   "repo": "michalsnik/aos",
+   "branch": "next",
+   "version": "3.0.0-beta.6",
+   "license": "MIT",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  },
+  {
+   "repo": "barbajs/barba",
+   "branch": "main",
+   "version": "@barba/core（monorepo）",
+   "license": "MIT",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  },
+  {
+   "repo": "alexfoxy/lax.js",
+   "branch": "dev",
+   "version": "2.0.3",
+   "license": "MIT",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  },
+  {
+   "repo": "maxwellito/vivus",
+   "branch": "master",
+   "version": "0.4.6",
+   "license": "MIT",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  },
+  {
+   "repo": "mattboldt/typed.js",
+   "branch": "main",
+   "version": "3.0.0",
+   "license": "GPL-3.0",
+   "shipped": false,
+   "reason": "GPL-3.0 copyleft：源码不并入 MIT 授权的公开仓库"
+  },
+  {
+   "repo": "julianshapiro/velocity",
+   "branch": "master",
+   "version": "2.0.6",
+   "license": "MIT",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  },
+  {
+   "repo": "thednp/kute.js",
+   "branch": "master",
+   "version": "2.2.6",
+   "license": "MIT",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  },
+  {
+   "repo": "chenglou/react-motion",
+   "branch": "master",
+   "version": "0.5.2",
+   "license": "MIT",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  },
+  {
+   "repo": "aholachek/react-flip-toolkit",
+   "branch": "master",
+   "version": "7.2.4",
+   "license": "MIT",
+   "shipped": true,
+   "reason": "上游提供许可全文，随源码分发"
+  }
+ ]
+}

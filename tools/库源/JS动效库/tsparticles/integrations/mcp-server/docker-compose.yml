@@ -1,0 +1,38 @@
+services:
+  mcp-server:
+    build:
+      context: ../..
+      dockerfile: integrations/mcp-server/Dockerfile
+    ports:
+      - "${SERVER_PORT:-3000}:3000"
+    restart: unless-stopped
+    environment:
+      - PORT=3000
+      # Required because the container listens on all interfaces.
+      - "MCP_AUTH_TOKEN=${MCP_AUTH_TOKEN:?Set MCP_AUTH_TOKEN before starting the MCP server}"
+      - MCP_TRUSTED_PROXIES=${MCP_TRUSTED_PROXIES:-}
+    # Container hardening: no extra Linux capabilities, no privilege
+    # escalation, read-only root filesystem (the app doesn't need to
+    # write to disk — it only serves in-memory data).
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  # Cloudflare Tunnel — exposes the server via HTTPS without opening firewall ports.
+  #   docker compose --profile tunnel up
+  # Prints a temporary URL like https://random.trycloudflare.com.
+  # For a permanent tunnel: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --url http://mcp-server:3000
+    depends_on:
+      - mcp-server
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    profiles:
+      - tunnel

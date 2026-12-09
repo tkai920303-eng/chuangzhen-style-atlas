@@ -7,10 +7,10 @@
 
 <div align="center">
 
-**567** 风格 &nbsp;·&nbsp; **385** 动效 &nbsp;·&nbsp; **141** 光影 &nbsp;·&nbsp; **26** 画法 &nbsp;·&nbsp; **703** 提示词 &nbsp;·&nbsp; **16** 风格卡 &nbsp;·&nbsp; **12** 短片方法 &nbsp;·&nbsp; **1220** 参考图 &nbsp;·&nbsp; **981** 配色板
+**567** 风格 &nbsp;·&nbsp; **385** 动效 &nbsp;·&nbsp; **141** 光影 &nbsp;·&nbsp; **26** 画法 &nbsp;·&nbsp; **703** 提示词 &nbsp;·&nbsp; **16** 风格卡 &nbsp;·&nbsp; **12** 短片方法 &nbsp;·&nbsp; **15** JS 动效 &nbsp;·&nbsp; **1235** 参考图 &nbsp;·&nbsp; **981** 配色板
 </div>
 
-> 七个可以直接抄作业的参考库 —— 视觉风格、动效语言、光影布光、提示词原文、知识短片方法、MG 制作卡、短片方法；
+> 八个可以直接抄作业的参考库 —— 视觉风格、动效语言、光影布光、提示词原文、知识短片方法、MG 制作卡、短片方法、JS 动效；
 > 每一条都带参考图或原文出处，每一条都能一键复制。
 
 > [!WARNING]
@@ -20,12 +20,13 @@
 > 「Opus 提示词库」的提示词原文来自 **MIT** 汇编仓库，**海报图不是** —— 画面只留本地，不随包分发。
 > 「MG 风格卡库」的上游是 **MIT**，样片画面、样片源码与 6 款 **SIL OFL** 字体都可随包再分发（见 NOTICE）。
 > 「短片方法库」的上游是 **MIT**：`SKILL.md` 与 `templates/` 工程模板可随包再分发；上游 `references/`（风格圣经 + 7 篇实测报告 + 58 张参考帧）是它自己的**私下研究材料**，一张不随包走，参考图改为本库**自产规格卡**（见 NOTICE）。
+> 「JS 动效库」的 15 个上游**逐条**授权不同：MIT 13 个、ISC 1 个、Zlib 1 个、Unlicense 1 个（无独立 LICENSE 文件，另附《许可说明.md》）；**Typed.js 是 GPL-3.0，源码不随包分发**（见 NOTICE）。
 
 零第三方依赖的本地素材库：克隆下来 `npm start` 就能用 —— 不要数据库，不要构建，不要联网，也不要账号。
 
 ![图鉴界面 · 风格库 567 条](assets/界面截图/图鉴总览_风格库网格_界面.jpg)
 
-*`npm start` 之后的真实界面：七个页签、分类筛选、条目卡片与实拍配色。*
+*`npm start` 之后的真实界面：八个页签、分类筛选、条目卡片与实拍配色。*
 
 ---
 
@@ -38,7 +39,7 @@
 
 ---
 
-## 七个库
+## 八个库
 
 | 库 | 条&nbsp;目 | 解决什么问题 | 参考图 |
 |---|:--:|---|---|
@@ -49,6 +50,7 @@
 | **Opus 提示词库** `prompts` | 703 | 「用代码拍视频」**该怎么下指令**：616 位作者的公开提示词原文 | 703 张海报**未随包分发**（第三方作品画面） |
 | **MG 风格卡库** `mgcards` | 16 | 一支 10 秒 MG **怎么排**：版式坐标表、10 秒时间表、设计色板、技术路线、踩坑清单、样片源码 | 16 张样片静帧 + 16 张样片动图 |
 | **短片方法库** `shorts` | 12 | 一条爆款旁白短片**怎么做**：脚本公式、画面质感、镜头动效、光影调色、声音工程 | 12 张自产规格卡（上游参考帧未随包分发） |
+| **JS 动效库** `jsfx` | 15 | 一个 JS 动效库**能干什么**：核心 API 速查、关键参数、引入方式与最小示例 | 15 张自产 API 速查卡 |
 
 ### 风格库 567 条怎么来的
 
@@ -173,6 +175,30 @@
 
 > 这是本库一贯的「不编造画面」规矩：宁可给一张写满实测参数的说明书，也不给一张来路不明的成片截图。
 
+### JS 动效库 15 个上游怎么来的
+
+这一批是**代码库**——15 个 JS / TS 的动效与图形库。它们的价值是 API 与用法，不是画面，所以本库给的是**方法条目**：核心 API 速查、关键参数、引入方式、一段可直接运行的最小示例。
+
+| 分类 | 条数 | 上游 |
+|---|---:|---|
+| 物理与碰撞 | 1 | Matter.js |
+| 粒子与庆祝 | 2 | tsParticles · canvas-confetti |
+| 三维与矢量图形 | 2 | Zdog · OGL |
+| 渲染与后期 | 1 | postprocessing |
+| 滚动与进场 | 4 | AOS · Barba · Lax.js · Vivus |
+| 文本与排版 | 1 | Typed.js |
+| 动效引擎与布局 | 4 | Velocity.js · KUTE.js · React Motion · React Flip Toolkit |
+
+**每条 API 名称都回上游源码核过**（核验表随包放在 `tools/库源/JS动效库/_API核验.json`）——这类库最容易踩的坑就是「网上教程写的 API 早就不存在了」。核出三处真实差异：
+
+- **React Flip Toolkit v7 已不是 React 组件库**。网上流传的 `useFlip` / `FlipElement` / `<Flip>` 在 v7.2.4 的源码导出面里**一个都没有**；v7 改成了命令式 `new Flipper()` + `recordBeforeUpdate()` / `update()`。
+- **Zdog v1.1.3 的源码里没有 `Zdog.Tween`，也没有 `Zdog.Projection`**，向量类型叫 `Zdog.Vector` 与 `Zdog.Anchor`——文档站上的写法对不上这版源码。
+- **Typed.js 的 `package.json` 声明 `license: GPL-3.0`**（copyleft）。源码并进 MIT 授权的公开仓库会让整个仓库变成 GPL-3.0，所以**它的源码不随包分发**，只收条目。
+
+**源码随包分发 14 个**（`tools/库源/JS动效库/`，按「只收文本代码与文档、演示资源与二进制素材不收」的政策收，共 21.8 MB / 9,472 个文件）；两个上游没有独立 LICENSE 文件（Zdog 的声明在 README、OGL 的在 package.json），目录里另附《许可说明.md》逐字引用其声明并附标准条文。Typed.js 不在其中。
+
+**参考图是本库自产的 15 张 API 速查卡**：一张卡摊平「核心 API 名单 + 关键参数 + 引入方式 + 适合 / 不适合」。上游 README 里的演示截图属第三方素材，**不随包分发**。
+
 ### 游戏开发 Agent 技能指针（精选 10 项）
 
 来自开源合集 [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills)（Apache-2.0，79 项）。本仓库**不搬运技能原文**，只留一份精选说明：[`docs/awesome-gamedev-agent-skills.md`](docs/awesome-gamedev-agent-skills.md)。
@@ -193,6 +219,12 @@ Taste Skill 与 UI UX Pro Max 给「测个究竟」和片子里的 UI 屏幕做�
 
 > 这个上游同时也是本仓库**短片方法库**（第 7 个库）的方法来源。上游的 MIT 代码（`SKILL.md` 与 `templates/` 工程模板）随包分发；上游 `references/` 下的研究材料与参考帧不随包分发，库内条目是本项目重新组织与转述的方法结论。详见 [`docs/数据来源与授权.md`](docs/数据来源与授权.md) 的「四之五」。
 
+### 手绘风格编号提示词技能指针（handraw-style）
+
+来自 [yang0/handraw-style](https://github.com/yang0/handraw-style)（MIT，附带署名要求）。本仓库**不搬运技能原文、风格图鉴和参考图**，只留一份说明：[`docs/handraw-style.md`](docs/handraw-style.md)。
+
+可借鉴的是用编号锁定风格帧画风、用信息图/分镜图型排知识画面、用单色库统一一期色调。主流程仍是 MotionHarness + GSAP，官方封面仍走既定对话，不改各库条数。引用或二次开发须保留作者 yang0 与原仓库地址。
+
 ### 界面叙事拆解（伪产品演示）
 
 从西瓜视频短片《Fable 100》的逆向拆解里蒸馏出的方法结论，见 [`docs/界面叙事拆解_伪产品演示.md`](docs/界面叙事拆解_伪产品演示.md)。原片画面、字幕、配乐与界面标识未授权再分发，本仓库只收结构、节奏、手法和改写成孔版语言的提示词，并说明如何用在私有产线的游戏解说风外壳上（假时间码 / HUD、确认闸门、数字面板、闪断）。不改各库条数，完整拆解包只留本机对照。
@@ -208,7 +240,7 @@ npm ci           # 运行时零依赖；playwright-core 仅供预览渲染工具
 npm start        # → http://127.0.0.1:5178
 ```
 
-打开 <http://127.0.0.1:5178/atlas> 就是**视觉参考图鉴**：七个页签、分类筛选、全文搜索，点条目开抽屉看详情。
+打开 <http://127.0.0.1:5178/atlas> 就是**视觉参考图鉴**：八个页签、分类筛选、全文搜索，点条目开抽屉看详情。
 
 **图鉴也可以直接双击打开**：`server/public/atlas.html` 是单文件自包含 HTML（零外部脚本与链接，数据全部内联），用 `file://` 打开时会自动改走相对路径读本地图片。
 
@@ -244,6 +276,10 @@ npm start                            # 然后打开 http://127.0.0.1:5178/mywork
 | 短片方法库条目 | 复制短片制作提示词 | 画面 / 配色 / 动法 / 光影 四段式 |
 | 短片方法库条目 | 复制完整方法卡 | 方法正文 + 分项实测数值 + 上游出处 |
 | 短片方法库条目 | 复制实测数值 | 该条的分项实测数值表（可直接贴进需求文档） |
+| JS 动效库条目 | 复制使用指令 | 这个库怎么接进你的项目（四段式指令） |
+| JS 动效库条目 | 复制完整方法卡 | 方法正文 + 上游出处 |
+| JS 动效库条目 | 复制最小示例 | 可直接运行的最小示例代码 |
+| JS 动效库条目 | 复制核心 API 清单 | 该库的核心 API 名称（逐字核对过） |
 | 顶栏 | 复制筛选清单 / 复制全部提示词 | 当前筛选结果 / 全库 |
 
 ![图鉴界面 · 条目详情与一键复制](assets/界面截图/图鉴总览_条目抽屉_界面.jpg)
@@ -268,6 +304,7 @@ npm run search -- prompts three.js            # Opus 提示词库（可搜提示
 npm run search -- mgcards 锁定                 # MG 风格卡库（可搜版式 / 时间表 / 配色 / 踩坑）
 npm run search -- shorts 墨线                 # 短片方法库（可搜实测数值，如「墨线 3.09」「3.5-4.1 词/秒」）
 npm run search -- shorts --list-cats          # 先看有哪些分类
+npm run search -- jsfx 物理                     # JS 动效库（可搜核心 API，如「Engine.update」）
 npm run search -- mgcards --list-cats          # 先看有哪些分类
 npm run search -- prompts --list-cats          # 先看有哪些分类
 npm run search -- motions --list-cats          # 先看有哪些分类
@@ -297,6 +334,7 @@ GET /api/atlas/vibe               Vibe 画法库（?q= 搜索 &cat= 分类）
 GET /api/atlas/prompts            Opus 提示词库（?q= 搜索 &cat= 分类）
 GET /api/atlas/mgcards            MG 风格卡库（?q= 搜索 &cat= 分类）
 GET /api/atlas/shorts             短片方法库（?q= 搜索 &cat= 分类）
+GET /api/atlas/jsfx              JS 动效库（?q= 搜索 &cat= 分类）
 GET /atlas-img/<目录>/<文件>       取参考图
 ```
 
@@ -308,7 +346,7 @@ GET /atlas-img/<目录>/<文件>       取参考图
 
 ```
 .
-├── data/                  七个库 JSON + 组件清单 + 配色板 + 图源署名表
+├── data/                  八个库 JSON + 组件清单 + 配色板 + 图源署名表
 │   ├── 风格库.json          567 条
 │   ├── 动效库.json          385 条
 │   ├── 光影库.json          141 条
@@ -316,6 +354,7 @@ GET /atlas-img/<目录>/<文件>       取参考图
 │   ├── 提示词库.json        703 条   Opus 5.5 视频提示词原文 + 作者 + 原帖 + 技术标签
 │   ├── MG风格卡库.json      16 条    MG 制作卡：版式坐标表 + 10 秒时间表 + 设计色板 + 技术路线 + 踩坑 + 样片源码
 │   ├── 短片方法库.json      12 条    爆款旁白短片的做法：脚本公式 / 画面质感 / 镜头动效 / 光影调色 / 声音工程（带实测数值）
+│   ├── JS动效库.json         15 条    15 个 JS/TS 动效与图形库：核心 API 速查 / 关键参数 / 引入方式 / 最小示例
 │   ├── components.json      组件清单（已脱敏：只留元数据，剥掉本机路径）
 │   ├── 配色板.json          981 条参考图的实解码配色（随包分发，CI 无 ffmpeg 无法重算）
 │   ├── vibe件清单.json      VKit 25 件 + VK 核心 API 21 项（从上游代码实际解析）
@@ -328,6 +367,7 @@ GET /atlas-img/<目录>/<文件>       取参考图
 │   ├── 光影参考图/          64 张    自产布光示意图
 │   ├── MG参考图/            32 个    16 张风格各一张样片静帧（1280×720 抽帧）+ 16 张样片动图（上游 480×270 动画 WebP）
 │   ├── 短片参考图/          12 张    短片方法库自产规格卡（分项实测数值卡，无任何第三方画面）
+│   ├── JS动效参考图/         15 张    JS 动效库自产 API 速查卡（核心 API + 关键参数，无任何第三方画面）
 │   └── 界面截图/            6 个     图鉴页面实拍（5 张）+ 仓库封面图（1280×640，可直接用作社交预览）
 ├── server/
 │   ├── server.mjs          零依赖 HTTP 服务
@@ -354,7 +394,8 @@ GET /atlas-img/<目录>/<文件>       取参考图
 │   ├── 扫描我的作品.mjs        扫描你自己的目录 → 生成作品索引（结果在 .gitignore 里）
 │   ├── 库源/                  条目数据源：本地风格 / 画面设计沉淀 / 光影库条目 / 光影示意图 + 第三方剔除清单
 │   │   ├── MG风格卡/        十五画境整支：16 张风格卡 + 11 篇通用手艺 + 16 支样片源码 + starter 运行时 + OFL 字体 + 上游许可原文
-│   │   └── Claude动画短片/   Claude 动画短片的 MIT 代码：SKILL.md + templates 工程模板（15 个 TSX + 8 个 PY + 5 个脚本）+ 上游 MIT 许可
+│   │   ├── Claude动画短片/   Claude 动画短片的 MIT 代码：SKILL.md + templates 工程模板（15 个 TSX + 8 个 PY + 5 个脚本）+ 上游 MIT 许可
+│   │   └── JS动效库/         15 个 JS/TS 动效与图形库的源码（按「只收文本代码与文档」收）+ 许可原文 + API 核验表
 │   ├── vibe引擎/             上游 MIT 件库源码（vk.js / vk-kit.js）+ 许可 + 说明
 │   ├── sakuga-vfx/           Sakuga VFX 孔版改编核心（core.js / kbfx.mjs）+ 上游 MIT 许可
 │   └── 预览渲染/             Canvas 渲染器（动效预览 / 布光示意图 / 规格卡）
@@ -369,6 +410,7 @@ GET /atlas-img/<目录>/<文件>       取参考图
 │   ├── awesome-gamedev-agent-skills.md  游戏开发 Agent 技能精选指针（Apache-2.0 上游，不搬运原文）
 │   ├── ui-aesthetic-motion-skills.md  UI / 审美 / 动效技能指针（不搬运原文）
 │   ├── claude-animated-shorts.md  卡通三维故事短片技能指针（MIT 上游，不搬运原文与参考帧）
+│   ├── handraw-style.md  手绘风格编号提示词技能指针（MIT 附署名要求，不搬运原文与参考图）
 │   ├── 改动说明_引入MG风格卡库.md  MG 风格卡库的入库过程、授权判定与剔除项
 │   ├── 改动说明_引入短片方法库.md   短片方法库的入库过程、授权分层与剔除项
 │   ├── 改动说明_引入UI审美动效Skill.md  UI / 审美 / 动效技能指针的收录说明
@@ -406,6 +448,7 @@ GET /api/atlas/vibe               Vibe 画法库全量（?q= 搜索 &cat= 分类
 GET /api/atlas/prompts            Opus 提示词库全量（?q= 搜索 &cat= 分类）
 GET /api/atlas/mgcards            MG 风格卡库全量（?q= 搜索 &cat= 分类）
 GET /api/atlas/shorts             短片方法库全量（?q= 搜索 &cat= 分类）
+GET /api/atlas/jsfx              JS 动效库全量（?q= 搜索 &cat= 分类）
 GET /api/health                   健康检查
 
 GET /api/myworks                  我的作品概要（作品清单 + 统计）
@@ -458,6 +501,8 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
   不含上游仓库里「按他人成片填好的 brief」与复刻片（那部分字幕与画面设计属原作者，未随包分发）。
 - **游戏开发 Agent 技能指针**：上游 [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) 为 **Apache-2.0**。
   本仓库只收录中文说明（见 [`docs/awesome-gamedev-agent-skills.md`](docs/awesome-gamedev-agent-skills.md)），不搬运 79 个技能原文。
+- **手绘风格编号提示词技能指针**：上游 [yang0/handraw-style](https://github.com/yang0/handraw-style) 为 **MIT License (with Attribution Requirement)**（Copyright 2026 yang0）。
+  本仓库只收录中文说明（见 [`docs/handraw-style.md`](docs/handraw-style.md)），不搬运技能原文、图鉴与参考图。允许商业化，但引用或二次开发须保留作者 yang0 与原仓库地址。
 - **界面叙事拆解**：西瓜视频短片《Fable 100》的原片内容未授权再分发。本仓库只收录自产分析结论（见 [`docs/界面叙事拆解_伪产品演示.md`](docs/界面叙事拆解_伪产品演示.md)），不收关键帧、字幕原文、配乐或界面标识。
 - **MG 风格卡库**：上游 [liuhaisi2026212-maker/motion-palette-15](https://github.com/liuhaisi2026212-maker/motion-palette-15) 为 **MIT**。
   16 张风格卡、11 篇通用手艺、16 支样片源码、`starter/` 运行时与样片画面全部随包分发；上游 `LICENSE` 与 `NOTICE.md` 原文随包保留在
@@ -469,6 +514,10 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
   privately studied 的「never upload, publish or send them」材料，`CONTEXT.md` 把 `STYLE_BIBLE.md` 列进同一份禁发清单，
   7 篇实测报告各自带 Private study 抬头。库内 12 条正文是本项目**重新组织与转述**的方法结论（只留通用规则与实测数值），
   58 张参考帧（38 帧 + 20 拼版）属第三方成片像素，同样**未随包分发**。
+- **JS 动效库**：15 个上游**逐条**授权不同 —— MIT 13（matter-js、tsparticles、vivus、aos、barba、lax.js、velocity、kute.js、react-motion、react-flip-toolkit、zdog）、ISC 1（canvas-confetti）、
+  Zlib 1（postprocessing）、Unlicense 1（ogl，无独立 LICENSE 文件，另附《许可说明.md》）。
+  **Typed.js 是 GPL-3.0**（copyleft），源码**不随包分发**，只收方法条目；需要代码请到上游取并自行遵守该许可。
+  其余 14 个仓的源码随包放在 `tools/库源/JS动效库/`（只收文本代码与文档，演示资源与二进制素材不收）。
 - **卡通三维故事短片技能指针**：上游 [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) 为 **MIT**（Copyright 2026 Mr omi）。
   本仓库只收录中文说明（见 [`docs/claude-animated-shorts.md`](docs/claude-animated-shorts.md)），参考帧仅供风格学习，不随包分发。
 - **UI / 审美 / 动效 Agent 技能指针**：上游 [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)（MIT）、
@@ -508,7 +557,7 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
 | 隐私 | 保留本机路径 | 全部脱敏为 `<私有工程>/…` |
 | 你的作品 | 属于你，不在这里 | 用 `npm run scan` 在你本地索引，**永远不入库** |
 
-各库（风格 567 / 动效 385 / 光影 141 / Vibe 画法 26 / Opus 提示词 703 / MG 风格卡 16 / 短片方法 12）与参考图会随本地库一起增长，每次发布都会**重新导出并跑完整验收**，包内 `docs/同步状态.md` 记录了本次导出对应的
+各库（风格 567 / 动效 385 / 光影 141 / Vibe 画法 26 / Opus 提示词 703 / MG 风格卡 16 / 短片方法 12 / JS 动效 15）与参考图会随本地库一起增长，每次发布都会**重新导出并跑完整验收**，包内 `docs/同步状态.md` 记录了本次导出对应的
 本地库规模与生成时间 —— 用它可以对上「包有多新」。
 
 同步入口是**维护者私有素材库**里的 `04_工具\同步开源包.mjs`（不在本仓库内）：一条命令完成

@@ -360,18 +360,83 @@ if (shortsExists) {
   );
 }
 
-console.log('\n=== 10. file:// 离线打开的相对路径 ===');
+console.log('\n=== 10. JS 动效库 ===');
+const jsfxPath = path.join(P.data, 'JS动效库.json');
+const jsfxExists = fs.existsSync(jsfxPath);
+check('data/JS动效库.json', jsfxExists, jsfxExists ? `${(fs.statSync(jsfxPath).size / 1024).toFixed(1)} KB` : '缺失');
+if (jsfxExists) {
+  const jdoc = JSON.parse(fs.readFileSync(jsfxPath, 'utf8').replace(/^\uFEFF/, ''));
+  const JX = jdoc.items || [];
+  check('JS 动效库 15 条', JX.length === 15, `${JX.length} 条`);
+  check('id 唯一', new Set(JX.map((x) => x.id)).size === JX.length);
+  check(
+    '七个分类齐备（物理与碰撞 / 粒子与庆祝 / 三维与矢量图形 / 渲染与后期 / 滚动与进场 / 文本与排版 / 动效引擎与布局）',
+    new Set(JX.map((x) => x.category)).size === 7,
+    [...new Set(JX.map((x) => x.category))].join(' / ')
+  );
+  check('每条都有上游仓库、许可与署名', JX.every((x) => x.sourceUrl && x.license && x.credit && x.sourceUrl.startsWith('https://github.com/')));
+  check('每条都有核心 API 名单（≥ 8 个）', JX.every((x) => Array.isArray(x.api) && x.api.length >= 8), `最少 ${Math.min(...JX.map((x) => (x.api || []).length))} 个`);
+  check('每条都有关键参数表（≥ 3 项）', JX.every((x) => Array.isArray(x.measured) && x.measured.length >= 3));
+  check('每条都有版本 / star / 引入方式', JX.every((x) => x.libVersion && x.stargazers > 0 && x.install));
+  check('每条都有最小示例代码', JX.every((x) => x.code && x.code.js && x.code.js.length > 60));
+  check('每条都挂着速查卡', JX.every((x) => (x.refs || []).length === 1));
+  check('速查卡 15 张（自产 API 速查卡）', (dirs['JS动效参考图'] || 0) === 15, `${dirs['JS动效参考图'] || 0} 张`);
+  const jxRefs = JX.flatMap((x) => x.refs || []);
+  check('速查卡引用全部存在', jxRefs.every((f) => imgSet.has(f)), jxRefs.filter((f) => !imgSet.has(f)).slice(0, 3).join(' '));
+
+  // 授权：GPL-3.0 的那一个不随包，别的都随
+  const jsfxSrc = path.join(P.tools, '库源', 'JS动效库');
+  const shipped = JX.filter((x) => x.sourceShipped !== false);
+  const withheld = JX.filter((x) => x.sourceShipped === false);
+  check(
+    '有源码随包的条目都落了库源',
+    shipped.every((x) => fs.existsSync(path.join(jsfxSrc, x.sourceUrl.split('/').pop()))),
+    `${shipped.length} 个`
+  );
+  check(
+    'GPL-3.0 的条目不进包（copyleft 不污染 MIT 仓库）',
+    withheld.length === 1 && withheld[0].license === 'GPL-3.0' && !fs.existsSync(path.join(jsfxSrc, withheld[0].sourceUrl.split('/').pop())),
+    withheld.map((x) => `${x.name}(${x.license})`).join(' ')
+  );
+  // 库源里必须每仓都有许可原文（两个没有 LICENSE 文件的仓另附《许可说明.md》）
+  const needNote = JX.filter((x) => x.sourceShipped !== false);
+  const missingLicense = needNote.filter((x) => {
+    const dir = path.join(jsfxSrc, x.sourceUrl.split('/').pop());
+    const hasLicense = fs.existsSync(path.join(dir, 'LICENSE')) || fs.existsSync(path.join(dir, 'LICENSE.md')) || fs.existsSync(path.join(dir, 'LICENSE.txt'));
+    const hasNote = fs.existsSync(path.join(dir, '许可说明.md'));
+    return !hasLicense && !hasNote;
+  });
+  check('每个随包仓都有许可原文或《许可说明.md》', missingLicense.length === 0, missingLicense.map((x) => x.name).join(' '));
+  // 库源里不许有二进制素材（收编政策：只收文本代码与文档）
+  let binCount = 0;
+  const binSample = [];
+  (function walkBin(d) {
+    if (!fs.existsSync(d)) return;
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { walkBin(p); continue; }
+      if (!/\.(md|txt|ts|tsx|js|mjs|cjs|jsx|json|css|scss|less|html|vue|svelte|astro|mdx|hbs|ejs|pug|yml|yaml|svg|xml|tsv|csv|map)$/i.test(e.name) && !/^(licen[sc]e|copying|notice)$/i.test(e.name)) {
+        binCount++;
+        if (binSample.length < 3) binSample.push(path.relative(jsfxSrc, p));
+      }
+    }
+  })(jsfxSrc);
+  check('库源内无二进制素材（只收文本代码与文档）', binCount === 0, binCount ? `${binCount} 个：${binSample.join(' ')}` : '');
+}
+
+console.log('\n=== 11. file:// 离线打开的相对路径 ===');
 const htmlDir = path.dirname(htmlP);
 const rel = path.resolve(htmlDir, path.relative(path.dirname(htmlP), P.assets));
 check('图鉴相对图片根目录解析正确', rel === P.assets, rel);
 
-console.log('\n=== 11. 图鉴内联数据 ===');
+console.log('\n=== 12. 图鉴内联数据 ===');
 const html = fs.readFileSync(htmlP, 'utf8');
 check('内联了三库', html.includes('"styles"') && html.includes('"motions"') && html.includes('"lighting"'));
 check('内联了 Vibe 画法库', html.includes('"vibe"') && html.includes('Vibe 画法库'));
 check('内联了 Opus 提示词库', html.includes('"prompts"') && html.includes('Opus 提示词库'));
 check('内联了 MG 风格卡库', html.includes('"mgcards"') && html.includes('MG 风格卡库'));
 check('内联了短片方法库', html.includes('"shorts"') && html.includes('短片方法库'));
+check('内联了 JS 动效库', html.includes('"jsfx"') && html.includes('JS 动效库'));
 check('无外部脚本引用', !/<script[^>]+src=/.test(html));
 const extTags = [...html.matchAll(/<(script|link)\b[^>]*\b(?:src|href)=["']([^"']+)["']/gi)]
   .map((x) => x[2]).filter((t) => /^https?:/i.test(t));
@@ -387,10 +452,13 @@ check(
     html.includes('复制完整风格卡') &&
     html.includes('复制短片制作提示词') &&
     html.includes('复制完整方法卡') &&
-    html.includes('复制实测数值')
+    html.includes('复制实测数值') &&
+    html.includes('复制使用指令') &&
+    html.includes('复制最小示例') &&
+    html.includes('复制核心 API 清单')
 );
 
-console.log('\n=== 12. 公开包脱敏检查 ===');
+console.log('\n=== 13. 公开包脱敏检查 ===');
 if (P.layout === 'package') {
   // 发布前必须保证：包里不能出现本机绝对路径、不能出现 Windows 用户名
   // 盘符必须前面不是字母数字，否则英文单词结尾（"...Spec:\n- Scene"）会被误判成路径

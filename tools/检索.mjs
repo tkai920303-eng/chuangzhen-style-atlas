@@ -1,9 +1,9 @@
-// 素材库离线检索：不开服务也能查六库
+// 素材库离线检索：不开服务也能查八库
 //
 // 用法：
 //   node tools/检索.mjs <库> [关键词] [选项]
 //
-//   库：styles（风格库） | motions（动效库） | lighting（光影库） | prompts（Opus 提示词库） | mgcards（MG 风格卡库） | shorts（短片方法库） | all（全部七库）
+//   库：styles（风格库） | motions（动效库） | lighting（光影库） | prompts（Opus 提示词库） | mgcards（MG 风格卡库） | shorts（短片方法库） | jsfx（JS 动效库） | all（全部八库）
 //   关键词：匹配名称 / 英文名 / 分类 / 标签 / 提示词正文（不区分大小写）
 //
 //   选项：
@@ -32,6 +32,7 @@ const LIB_NAME = {
   prompts: '提示词库.json',
   mgcards: 'MG风格卡库.json',
   shorts: '短片方法库.json',
+  jsfx: 'JS动效库.json',
 };
 const LIB_LABEL = {
   styles: '风格库',
@@ -40,11 +41,12 @@ const LIB_LABEL = {
   prompts: 'Opus 提示词库',
   mgcards: 'MG 风格卡库',
   shorts: '短片方法库',
+  jsfx: 'JS 动效库',
 };
 
 const libArg = (argv.find((a) => !a.startsWith('--')) || 'all').toLowerCase();
-if (!['styles', 'motions', 'lighting', 'prompts', 'mgcards', 'shorts', 'all'].includes(libArg)) {
-  console.error(`未知库名：${libArg}（可用：styles / motions / lighting / prompts / mgcards / shorts / all）`);
+if (!['styles', 'motions', 'lighting', 'prompts', 'mgcards', 'shorts', 'jsfx', 'all'].includes(libArg)) {
+  console.error(`未知库名：${libArg}（可用：styles / motions / lighting / prompts / mgcards / shorts / jsfx / all）`);
   process.exit(1);
 }
 const libs = libArg === 'all' ? Object.keys(LIB_NAME) : [libArg];
@@ -95,7 +97,10 @@ for (const lib of libs) {
         x.paletteText, x.topic, x.film, x.energy, x.personality, x.frame, x.card,
         // 短片方法库的结构化字段（其余库没有这些字段，不影响）
         x.oneLiner, x.fit, x.unfit, x.topic, x.summary, x.paletteDesc,
-        ...(x.measured || []).flatMap((m) => [m[0], m[1]])]
+        ...(x.measured || []).flatMap((m) => [m[0], m[1]]),
+        // JS 动效库的结构化字段（核心 API、引入方式、版本）
+        x.install, x.libVersion, x.cardPath,
+        ...(x.api || [])]
         .filter(Boolean)
         .join(' ')
         .toLowerCase()

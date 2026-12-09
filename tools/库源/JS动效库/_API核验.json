@@ -1,0 +1,1757 @@
+{
+ "matter-js": {
+  "files": 41,
+  "names": {
+   "Engine.create": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "CHANGELOG.md"
+    ]
+   },
+   "Engine.update": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "build/matter.min.js"
+    ]
+   },
+   "Bodies.circle": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "CHANGELOG.md"
+    ]
+   },
+   "Bodies.rectangle": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "src/collision/Query.js"
+    ]
+   },
+   "Bodies.polygon": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "src/factory/Bodies.js"
+    ]
+   },
+   "Constraint.create": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "build/matter.min.js"
+    ]
+   },
+   "Composite.add": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "build/matter.min.js"
+    ]
+   },
+   "Composite.create": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "src/body/Composite.js"
+    ]
+   },
+   "Events.on": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "CHANGELOG.md"
+    ]
+   },
+   "Mouse.create": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "build/matter.min.js"
+    ]
+   },
+   "Render.create": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "CHANGELOG.md"
+    ]
+   },
+   "Render.run": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "src/render/Render.js"
+    ]
+   },
+   "applyForce": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "build/matter.min.js"
+    ]
+   },
+   "collisionFilter": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "build/matter.min.js"
+    ]
+   },
+   "frictionAir": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "build/matter.min.js"
+    ]
+   },
+   "restitution": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "build/matter.min.js"
+    ]
+   },
+   "gravity": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "build/matter.min.js"
+    ]
+   },
+   "Runner": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "build/matter.min.js"
+    ]
+   },
+   "Detector": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "build/matter.min.js"
+    ]
+   }
+  },
+  "constants": {
+   "gravity.scale": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "src/core/Engine.js"
+    ]
+   },
+   "默认 delta 16.666": {
+    "found": true,
+    "in": [
+     "build/matter.js",
+     "src/core/Engine.js"
+    ]
+   }
+  }
+ },
+ "tsparticles": {
+  "files": 5161,
+  "names": {
+   "tsParticles.load": {
+    "found": true,
+    "in": [
+     ".planning/codebase/TESTING.md",
+     ".planning/STATE.md"
+    ]
+   },
+   "loadJSON": {
+    "found": true,
+    "in": [
+     "bundles/pjs/README.md",
+     "CHANGELOG.md"
+    ]
+   },
+   "emitters": {
+    "found": true,
+    "in": [
+     ".planning/codebase/STRUCTURE.md",
+     ".planning/handovers/improvements/V5-IMP-01-MEASUREMENT.md"
+    ]
+   },
+   "particles": {
+    "found": true,
+    "in": [
+     ".planning/codebase/ARCHITECTURE.md",
+     ".planning/codebase/CONCERNS.md"
+    ]
+   },
+   "moves": {
+    "found": true,
+    "in": [
+     ".planning/handovers/V5-06-PARTICLES-MANAGER.md",
+     ".planning/ROADMAP.md"
+    ]
+   },
+   "shape": {
+    "found": true,
+    "in": [
+     ".planning/codebase/ARCHITECTURE.md",
+     ".planning/codebase/CONCERNS.md"
+    ]
+   },
+   "outModes": {
+    "found": true,
+    "in": [
+     ".planning/handovers/V5-07-PARTICLE.md",
+     ".planning/STATE.md"
+    ]
+   },
+   "interactivity": {
+    "found": true,
+    "in": [
+     ".planning/codebase/ARCHITECTURE.md",
+     ".planning/codebase/STRUCTURE.md"
+    ]
+   },
+   "detectRetina": {
+    "found": true,
+    "in": [
+     "bundles/fireworks/src/utils.ts",
+     "bundles/pjs/src/VincentGarreau/particles.ts"
+    ]
+   },
+   "fpsLimit": {
+    "found": true,
+    "in": [
+     "bundles/confetti/src/utils.ts",
+     "bundles/fireworks/src/utils.ts"
+    ]
+   },
+   "zIndex": {
+    "found": true,
+    "in": [
+     "bundles/confetti/README.md",
+     "bundles/confetti/src/ConfettiOptions.ts"
+    ]
+   },
+   "polygon": {
+    "found": true,
+    "in": [
+     ".planning/codebase/CONCERNS.md",
+     ".planning/v4-review/PERFORMANCE-AND-BUNDLES.md"
+    ]
+   },
+   "absorbers": {
+    "found": true,
+    "in": [
+     ".planning/codebase/ARCHITECTURE.md",
+     ".planning/codebase/STRUCTURE.md"
+    ]
+   },
+   "life": {
+    "found": true,
+    "in": [
+     ".planning/codebase/ARCHITECTURE.md",
+     ".planning/codebase/CONVENTIONS.md"
+    ]
+   },
+   "delay": {
+    "found": true,
+    "in": [
+     ".agents/skills/monitor-ci/scripts/ci-poll-decide.mjs",
+     ".agents/skills/monitor-ci/SKILL.md"
+    ]
+   },
+   "duration": {
+    "found": true,
+    "in": [
+     ".agents/skills/monitor-ci/scripts/ci-poll-decide.mjs",
+     ".agents/skills/monitor-ci/SKILL.md"
+    ]
+   },
+   "random": {
+    "found": true,
+    "in": [
+     ".planning/codebase/ARCHITECTURE.md",
+     ".planning/codebase/CONCERNS.md"
+    ]
+   },
+   "outMode": {
+    "found": true,
+    "in": [
+     ".planning/handovers/V5-07-PARTICLE.md",
+     ".planning/STATE.md"
+    ]
+   },
+   "move": {
+    "found": true,
+    "in": [
+     ".agents/skills/nx-generate/SKILL.md",
+     ".agents/skills/nx-import/references/ESLINT.md"
+    ]
+   },
+   "size": {
+    "found": true,
+    "in": [
+     ".planning/codebase/CONCERNS.md",
+     ".planning/codebase/STACK.md"
+    ]
+   },
+   "collisions": {
+    "found": true,
+    "in": [
+     ".agents/skills/nx-import/references/NEXT.md",
+     ".agents/skills/nx-import/references/VITE.md"
+    ]
+   },
+   "links": {
+    "found": true,
+    "in": [
+     ".agents/skills/link-workspace-packages/SKILL.md",
+     ".agents/skills/nx-import/SKILL.md"
+    ]
+   }
+  },
+  "constants": {}
+ },
+ "canvas-confetti": {
+  "files": 5,
+  "names": {
+   "confetti": {
+    "found": true,
+    "in": [
+     "build/build.js",
+     "index.html"
+    ]
+   },
+   "particleCount": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "angle": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "spread": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "startVelocity": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "decay": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "gravity": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "drift": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "ticks": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "origin": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "colors": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "shapes": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "scalar": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "zIndex": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "disableForReducedMotion": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/confetti.js"
+    ]
+   },
+   "useWorker": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/confetti.js"
+    ]
+   },
+   "resize": {
+    "found": true,
+    "in": [
+     "index.html",
+     "README.md"
+    ]
+   },
+   "reset": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/confetti.js"
+    ]
+   }
+  },
+  "constants": {
+   "particleCount 默认 50": {
+    "found": true,
+    "in": [
+     "index.html",
+     "src/confetti.js"
+    ]
+   },
+   "angle 默认 90": {
+    "found": true,
+    "in": [
+     "src/confetti.js"
+    ]
+   },
+   "spread 默认 45": {
+    "found": true,
+    "in": [
+     "src/confetti.js"
+    ]
+   },
+   "startVelocity 默认 45": {
+    "found": true,
+    "in": [
+     "index.html",
+     "src/confetti.js"
+    ]
+   },
+   "decay 默认 0.9": {
+    "found": true,
+    "in": [
+     "index.html",
+     "src/confetti.js"
+    ]
+   },
+   "ticks 默认 200": {
+    "found": true,
+    "in": [
+     "src/confetti.js"
+    ]
+   },
+   "scalar 默认 1": {
+    "found": true,
+    "in": [
+     "index.html",
+     "src/confetti.js"
+    ]
+   }
+  }
+ },
+ "zdog": {
+  "files": 26,
+  "names": {
+   "Zdog.Illustration": {
+    "found": true,
+    "in": [
+     "dist/zdog.dist.js",
+     "dist/zdog.dist.min.js"
+    ]
+   },
+   "Zdog.Shape": {
+    "found": true,
+    "in": [
+     "dist/zdog.dist.js",
+     "js/box.js"
+    ]
+   },
+   "Zdog.Group": {
+    "found": true,
+    "in": [
+     "dist/zdog.dist.js",
+     "js/cylinder.js"
+    ]
+   },
+   "Zdog.Projection": {
+    "found": false,
+    "in": []
+   },
+   "Zdog.Vector3": {
+    "found": false,
+    "in": []
+   },
+   "Zdog.Point3d": {
+    "found": false,
+    "in": []
+   },
+   "Zdog.Tween": {
+    "found": false,
+    "in": []
+   },
+   "Zdog.Easing": {
+    "found": false,
+    "in": []
+   },
+   "addTo": {
+    "found": true,
+    "in": [
+     "dist/zdog.dist.js",
+     "dist/zdog.dist.min.js"
+    ]
+   },
+   "update": {
+    "found": true,
+    "in": [
+     "dist/zdog.dist.js",
+     "dist/zdog.dist.min.js"
+    ]
+   },
+   "translate": {
+    "found": true,
+    "in": [
+     "dist/zdog.dist.js",
+     "dist/zdog.dist.min.js"
+    ]
+   },
+   "rotate": {
+    "found": true,
+    "in": [
+     "dist/zdog.dist.js",
+     "dist/zdog.dist.min.js"
+    ]
+   },
+   "scale": {
+    "found": true,
+    "in": [
+     "dist/zdog.dist.js",
+     "dist/zdog.dist.min.js"
+    ]
+   },
+   "zoom": {
+    "found": true,
+    "in": [
+     "dist/zdog.dist.js",
+     "dist/zdog.dist.min.js"
+    ]
+   },
+   "draggable": {
+    "found": false,
+    "in": []
+   },
+   "onDrag": {
+    "found": true,
+    "in": [
+     "dist/zdog.dist.js",
+     "dist/zdog.dist.min.js"
+    ]
+   },
+   "closed": {
+    "found": true,
+    "in": [
+     "dist/zdog.dist.js",
+     "dist/zdog.dist.min.js"
+    ]
+   },
+   "fill": {
+    "found": true,
+    "in": [
+     "dist/zdog.dist.js",
+     "dist/zdog.dist.min.js"
+    ]
+   },
+   "stroke": {
+    "found": true,
+    "in": [
+     "dist/zdog.dist.js",
+     "dist/zdog.dist.min.js"
+    ]
+   }
+  },
+  "constants": {}
+ },
+ "ogl": {
+  "files": 120,
+  "names": {
+   "Renderer": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/Renderer.js"
+    ]
+   },
+   "Camera": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/Camera.js"
+    ]
+   },
+   "Transform": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/Camera.js"
+    ]
+   },
+   "Program": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/Program.js"
+    ]
+   },
+   "Mesh": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/Camera.js"
+    ]
+   },
+   "Triangle": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/extras/Flowmap.js"
+    ]
+   },
+   "Plane": {
+    "found": true,
+    "in": [
+     "src/extras/Box.js",
+     "src/extras/Plane.js"
+    ]
+   },
+   "Texture": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/Renderer.js"
+    ]
+   },
+   "Geometry": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/Geometry.js"
+    ]
+   },
+   "setSize": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/Renderer.js"
+    ]
+   },
+   "render": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/Geometry.js"
+    ]
+   },
+   "perspective": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/Camera.js"
+    ]
+   },
+   "attribute": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/Camera.js"
+    ]
+   },
+   "setParent": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/Transform.js"
+    ]
+   },
+   "position": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/Camera.js"
+    ]
+   },
+   "scale": {
+    "found": true,
+    "in": [
+     "src/core/Geometry.js",
+     "src/core/Mesh.js"
+    ]
+   }
+  },
+  "constants": {}
+ },
+ "postprocessing": {
+  "files": 141,
+  "names": {
+   "EffectComposer": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/EffectComposer.js"
+    ]
+   },
+   "RenderPass": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/EffectComposer.js"
+    ]
+   },
+   "EffectPass": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/effects/BloomEffect.js"
+    ]
+   },
+   "BloomEffect": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/effects/BloomEffect.js"
+    ]
+   },
+   "DepthOfFieldEffect": {
+    "found": true,
+    "in": [
+     "src/effects/BokehEffect.js",
+     "src/effects/DepthOfFieldEffect.js"
+    ]
+   },
+   "VignetteEffect": {
+    "found": true,
+    "in": [
+     "src/effects/index.js",
+     "src/effects/VignetteEffect.js"
+    ]
+   },
+   "ChromaticAberrationEffect": {
+    "found": true,
+    "in": [
+     "src/effects/ChromaticAberrationEffect.js",
+     "src/effects/GlitchEffect.js"
+    ]
+   },
+   "NoiseEffect": {
+    "found": true,
+    "in": [
+     "src/effects/index.js",
+     "src/effects/NoiseEffect.js"
+    ]
+   },
+   "PixelationEffect": {
+    "found": true,
+    "in": [
+     "src/effects/index.js",
+     "src/effects/PixelationEffect.js"
+    ]
+   },
+   "SSAOEffect": {
+    "found": true,
+    "in": [
+     "src/effects/index.js",
+     "src/effects/SSAOEffect.js"
+    ]
+   },
+   "HueSaturationEffect": {
+    "found": true,
+    "in": [
+     "src/effects/HueSaturationEffect.js",
+     "src/effects/index.js"
+    ]
+   },
+   "OutlineEffect": {
+    "found": true,
+    "in": [
+     "src/effects/index.js",
+     "src/effects/OutlineEffect.js"
+    ]
+   },
+   "SMAAEffect": {
+    "found": true,
+    "in": [
+     "src/effects/index.js",
+     "src/effects/SMAAEffect.js"
+    ]
+   },
+   "FXAAEffect": {
+    "found": true,
+    "in": [
+     "src/effects/FXAAEffect.js",
+     "src/effects/index.js"
+    ]
+   },
+   "ToneMappingEffect": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/effects/index.js"
+    ]
+   },
+   "GodRaysEffect": {
+    "found": true,
+    "in": [
+     "src/effects/GodRaysEffect.js",
+     "src/effects/index.js"
+    ]
+   },
+   "GlitchEffect": {
+    "found": true,
+    "in": [
+     "src/effects/GlitchEffect.js",
+     "src/effects/index.js"
+    ]
+   },
+   "SepiaEffect": {
+    "found": true,
+    "in": [
+     "src/effects/index.js",
+     "src/effects/SepiaEffect.js"
+    ]
+   },
+   "ASCIIEffect": {
+    "found": true,
+    "in": [
+     "src/effects/ASCIIEffect.js",
+     "src/effects/index.js"
+    ]
+   },
+   "EffectAttribute": {
+    "found": true,
+    "in": [
+     "src/core/EffectShaderData.js",
+     "src/effects/BokehEffect.js"
+    ]
+   },
+   "addPass": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/core/EffectComposer.js"
+    ]
+   },
+   "setSize": {
+    "found": true,
+    "in": [
+     "src/core/EffectComposer.js",
+     "src/core/Resizable.js"
+    ]
+   },
+   "luminanceThreshold": {
+    "found": true,
+    "in": [
+     "src/effects/BloomEffect.js",
+     "src/effects/RealisticBokehEffect.js"
+    ]
+   },
+   "intensity": {
+    "found": true,
+    "in": [
+     "src/effects/BloomEffect.js",
+     "src/effects/SepiaEffect.js"
+    ]
+   }
+  },
+  "constants": {}
+ },
+ "aos": {
+  "files": 16,
+  "names": {
+   "AOS.init": {
+    "found": true,
+    "in": [
+     "README.md"
+    ]
+   },
+   "AOS.refresh": {
+    "found": true,
+    "in": [
+     "README.md"
+    ]
+   },
+   "data-aos": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/js/aos.js"
+    ]
+   },
+   "duration": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/js/aos.js"
+    ]
+   },
+   "easing": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/js/aos.js"
+    ]
+   },
+   "once": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/js/aos.js"
+    ]
+   },
+   "offset": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/js/aos.js"
+    ]
+   },
+   "delay": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/js/aos.js"
+    ]
+   },
+   "anchorPlacement": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/js/aos.js"
+    ]
+   },
+   "mirror": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/js/aos.js"
+    ]
+   },
+   "fade-up": {
+    "found": true,
+    "in": [
+     "README.md"
+    ]
+   },
+   "zoom-in": {
+    "found": true,
+    "in": [
+     "README.md"
+    ]
+   },
+   "slide-up": {
+    "found": true,
+    "in": [
+     "README.md"
+    ]
+   },
+   "flip": {
+    "found": true,
+    "in": [
+     "README.md"
+    ]
+   },
+   "aos:init": {
+    "found": false,
+    "in": []
+   },
+   "aos:out": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/js/helpers/handleScroll.js"
+    ]
+   }
+  },
+  "constants": {
+   "duration 默认 600": {
+    "found": false,
+    "in": []
+   },
+   "offset 默认 120": {
+    "found": true,
+    "in": [
+     "README.md",
+     "src/js/aos.js"
+    ]
+   },
+   "easing 默认 ease-out-cubic": {
+    "found": true,
+    "in": [
+     "README.md"
+    ]
+   }
+  }
+ },
+ "barba": {
+  "files": 110,
+  "names": {
+   "barba.init": {
+    "found": true,
+    "in": [
+     "packages/core/__mocks__/barba.ts",
+     "packages/core/__web__/scripts/container.js"
+    ]
+   },
+   "transitions": {
+    "found": true,
+    "in": [
+     "packages/core/CHANGELOG.md",
+     "packages/core/src/core.ts"
+    ]
+   },
+   "leave": {
+    "found": true,
+    "in": [
+     "packages/core/src/defs/hooks.ts",
+     "packages/core/src/defs/transition.ts"
+    ]
+   },
+   "enter": {
+    "found": true,
+    "in": [
+     "packages/core/src/core.ts",
+     "packages/core/src/defs/cache.ts"
+    ]
+   },
+   "preventCheck": {
+    "found": false,
+    "in": []
+   },
+   "request": {
+    "found": true,
+    "in": [
+     "packages/core/CHANGELOG.md",
+     "packages/core/src/core.ts"
+    ]
+   },
+   "cache": {
+    "found": true,
+    "in": [
+     "CI.md",
+     "packages/core/CHANGELOG.md"
+    ]
+   },
+   "once": {
+    "found": true,
+    "in": [
+     "CI.md",
+     "packages/core/CHANGELOG.md"
+    ]
+   },
+   "timeout": {
+    "found": true,
+    "in": [
+     "packages/core/CHANGELOG.md",
+     "packages/core/src/core.ts"
+    ]
+   },
+   "barba:enter": {
+    "found": false,
+    "in": []
+   },
+   "barba:leave": {
+    "found": false,
+    "in": []
+   },
+   "barba:enter:done": {
+    "found": false,
+    "in": []
+   },
+   "barba:leave:done": {
+    "found": false,
+    "in": []
+   },
+   "barba:beforeLeave": {
+    "found": false,
+    "in": []
+   },
+   "barba:afterLeave": {
+    "found": false,
+    "in": []
+   },
+   "barba:beforeEnter": {
+    "found": false,
+    "in": []
+   },
+   "barba:afterEnter": {
+    "found": false,
+    "in": []
+   },
+   "barba.hooks": {
+    "found": true,
+    "in": [
+     "packages/core/__web__/scripts/transitions/hooks.js",
+     "packages/core/__web__/scripts/views.js"
+    ]
+   },
+   "prevent-scroll": {
+    "found": false,
+    "in": []
+   },
+   "data-barba": {
+    "found": true,
+    "in": [
+     "packages/core/CHANGELOG.md",
+     "packages/core/src/modules/Prevent.ts"
+    ]
+   }
+  },
+  "constants": {}
+ },
+ "lax.js": {
+  "files": 7,
+  "names": {
+   "Lax": {
+    "found": true,
+    "in": [
+     "docs/lib/lax.min.js",
+     "docs/preset-explorer.html"
+    ]
+   },
+   "addPreset": {
+    "found": false,
+    "in": []
+   },
+   "addElement": {
+    "found": true,
+    "in": [
+     "docs/index.html",
+     "docs/lib/lax.min.js"
+    ]
+   },
+   "addDriver": {
+    "found": true,
+    "in": [
+     "docs/index.html",
+     "docs/lib/lax.min.js"
+    ]
+   },
+   "scrollY": {
+    "found": true,
+    "in": [
+     "docs/index.html",
+     "docs/lib/lax.min.js"
+    ]
+   },
+   "scrollX": {
+    "found": true,
+    "in": [
+     "README.md"
+    ]
+   },
+   "scroll": {
+    "found": true,
+    "in": [
+     "docs/index.html",
+     "docs/lib/lax.min.js"
+    ]
+   },
+   "inertia": {
+    "found": true,
+    "in": [
+     "docs/lib/lax.min.js",
+     "lib/lax.js"
+    ]
+   },
+   "useAnchor": {
+    "found": false,
+    "in": []
+   },
+   "speed": {
+    "found": true,
+    "in": [
+     "README.md"
+    ]
+   },
+   "rotation": {
+    "found": false,
+    "in": []
+   }
+  },
+  "constants": {}
+ },
+ "vivus": {
+  "files": 9,
+  "names": {
+   "Vivus": {
+    "found": true,
+    "in": [
+     "dist/vivus.js",
+     "dist/vivus.min.js"
+    ]
+   },
+   "play": {
+    "found": true,
+    "in": [
+     "dist/vivus.js",
+     "dist/vivus.min.js"
+    ]
+   },
+   "pause": {
+    "found": false,
+    "in": []
+   },
+   "reverse": {
+    "found": true,
+    "in": [
+     "dist/vivus.js",
+     "dist/vivus.min.js"
+    ]
+   },
+   "stop": {
+    "found": true,
+    "in": [
+     "dist/vivus.js",
+     "dist/vivus.min.js"
+    ]
+   },
+   "finish": {
+    "found": true,
+    "in": [
+     "dist/vivus.js",
+     "dist/vivus.min.js"
+    ]
+   },
+   "duration": {
+    "found": true,
+    "in": [
+     "dist/vivus.js",
+     "dist/vivus.min.js"
+    ]
+   },
+   "pathTiming": {
+    "found": true,
+    "in": [
+     "dist/vivus.js",
+     "dist/vivus.min.js"
+    ]
+   },
+   "dashArray": {
+    "found": false,
+    "in": []
+   },
+   "animationLoop": {
+    "found": false,
+    "in": []
+   },
+   "onComplete": {
+    "found": false,
+    "in": []
+   },
+   "path": {
+    "found": true,
+    "in": [
+     "dist/vivus.js",
+     "dist/vivus.min.js"
+    ]
+   },
+   "delay": {
+    "found": true,
+    "in": [
+     "dist/vivus.js",
+     "dist/vivus.min.js"
+    ]
+   },
+   "repeat": {
+    "found": false,
+    "in": []
+   }
+  },
+  "constants": {
+   "duration 默认 200": {
+    "found": true,
+    "in": [
+     "readme.md"
+    ]
+   },
+   "delay 默认 0": {
+    "found": true,
+    "in": [
+     "readme.md"
+    ]
+   }
+  }
+ },
+ "velocity": {
+  "files": 178,
+  "names": {
+   "Velocity": {
+    "found": true,
+    "in": [
+     "CHANGELOG.md",
+     "CONTRIBUTING.md"
+    ]
+   },
+   "animate": {
+    "found": true,
+    "in": [
+     "babel.config.js",
+     "CHANGELOG.md"
+    ]
+   },
+   "set": {
+    "found": true,
+    "in": [
+     "babel.config.js",
+     "CHANGELOG.md"
+    ]
+   },
+   "sequence": {
+    "found": true,
+    "in": [
+     "CHANGELOG.md",
+     "src/Velocity/actions/finish.ts"
+    ]
+   },
+   "stagger": {
+    "found": true,
+    "in": [
+     "src/velocityFn.ts",
+     "velocity.d.ts"
+    ]
+   },
+   "translateX": {
+    "found": true,
+    "in": [
+     "gsap/GreenSock Animation Platform (GSAP) Speed Test.html",
+     "src-ui/attention_seekers/headShake.ts"
+    ]
+   },
+   "translateY": {
+    "found": true,
+    "in": [
+     "gsap/GreenSock Animation Platform (GSAP) Speed Test.html"
+    ]
+   },
+   "scale": {
+    "found": true,
+    "in": [
+     "gsap/GreenSock Animation Platform (GSAP) Speed Test.html",
+     "src-ui/attention_seekers/pulse.ts"
+    ]
+   },
+   "rotate": {
+    "found": true,
+    "in": [
+     "CHANGELOG.md",
+     "gsap/GreenSock Animation Platform (GSAP) Speed Test.html"
+    ]
+   },
+   "opacity": {
+    "found": true,
+    "in": [
+     "gsap/GreenSock Animation Platform (GSAP) Speed Test.html",
+     "legacy/opacity.ts"
+    ]
+   },
+   "easeOutQuint": {
+    "found": true,
+    "in": [
+     "src/Velocity/easing/bezier.ts",
+     "velocity.d.ts"
+    ]
+   },
+   "easeInOutCubic": {
+    "found": true,
+    "in": [
+     "src/Velocity/easing/bezier.ts",
+     "velocity.d.ts"
+    ]
+   },
+   "easeOutElastic": {
+    "found": true,
+    "in": [
+     "src/Velocity/easing/elastic.ts",
+     "velocity.d.ts"
+    ]
+   },
+   "easeInBack": {
+    "found": true,
+    "in": [
+     "src/Velocity/easing/back.ts",
+     "velocity.d.ts"
+    ]
+   },
+   "easeOutBack": {
+    "found": true,
+    "in": [
+     "src/Velocity/easing/back.ts",
+     "velocity.d.ts"
+    ]
+   },
+   "spring": {
+    "found": true,
+    "in": [
+     "src/Velocity/css/colors.ts",
+     "src/Velocity/easing/easings.ts"
+    ]
+   },
+   "springEase": {
+    "found": false,
+    "in": []
+   },
+   "delay": {
+    "found": true,
+    "in": [
+     "CHANGELOG.md",
+     "gsap/GreenSock Animation Platform (GSAP) Speed Test.html"
+    ]
+   },
+   "duration": {
+    "found": true,
+    "in": [
+     "CHANGELOG.md",
+     "gsap/GreenSock Animation Platform (GSAP) Speed Test.html"
+    ]
+   },
+   "loop": {
+    "found": true,
+    "in": [
+     "CHANGELOG.md",
+     "gsap/GreenSock Animation Platform (GSAP) Speed Test.html"
+    ]
+   },
+   "times": {
+    "found": true,
+    "in": [
+     "CHANGELOG.md",
+     "gsap/GreenSock Animation Platform (GSAP) Speed Test.html"
+    ]
+   },
+   "keyframes": {
+    "found": false,
+    "in": []
+   },
+   "borderRadius": {
+    "found": true,
+    "in": [
+     "src/Velocity/normalizations/style.ts",
+     "velocity.es5.js"
+    ]
+   },
+   "backgroundColor": {
+    "found": true,
+    "in": [
+     "gsap/GreenSock Animation Platform (GSAP) Speed Test.html",
+     "src/Velocity/camelCase.ts"
+    ]
+   },
+   "boxShadow": {
+    "found": false,
+    "in": []
+   }
+  },
+  "constants": {}
+ },
+ "kute.js": {
+  "files": 163,
+  "names": {
+   "KUTE": {
+    "found": true,
+    "in": [
+     "dist/kute.esm.js",
+     "dist/kute.esm.min.js"
+    ]
+   },
+   "fromTo": {
+    "found": true,
+    "in": [
+     "dist/kute.esm.js",
+     "dist/kute.esm.min.js"
+    ]
+   },
+   "to": {
+    "found": true,
+    "in": [
+     "dist/kute.esm.js",
+     "dist/kute.esm.min.js"
+    ]
+   },
+   "timeline": {
+    "found": false,
+    "in": []
+   },
+   "draw": {
+    "found": true,
+    "in": [
+     "dist/kute.esm.js",
+     "dist/kute.esm.min.js"
+    ]
+   },
+   "morph": {
+    "found": true,
+    "in": [
+     "dist/kute.esm.js",
+     "dist/kute.esm.min.js"
+    ]
+   },
+   "attr": {
+    "found": true,
+    "in": [
+     "dist/kute.esm.js",
+     "dist/kute.esm.min.js"
+    ]
+   },
+   "dash": {
+    "found": true,
+    "in": [
+     "dist/kute.esm.js",
+     "dist/kute.esm.min.js"
+    ]
+   },
+   "svg": {
+    "found": true,
+    "in": [
+     "dist/kute.esm.js",
+     "dist/kute.esm.min.js"
+    ]
+   },
+   "easeInOutQuart": {
+    "found": false,
+    "in": []
+   },
+   "easeOutExpo": {
+    "found": false,
+    "in": []
+   },
+   "easeOutElastic": {
+    "found": false,
+    "in": []
+   },
+   "duration": {
+    "found": true,
+    "in": [
+     "dist/kute.esm.js",
+     "dist/kute.esm.min.js"
+    ]
+   },
+   "delay": {
+    "found": true,
+    "in": [
+     "dist/kute.esm.js",
+     "dist/kute.esm.min.js"
+    ]
+   },
+   "repeat": {
+    "found": true,
+    "in": [
+     "dist/kute.esm.js",
+     "dist/kute.esm.min.js"
+    ]
+   },
+   "complete": {
+    "found": true,
+    "in": [
+     "dist/kute.esm.js",
+     "dist/kute.js"
+    ]
+   },
+   "begin": {
+    "found": false,
+    "in": []
+   },
+   "update": {
+    "found": true,
+    "in": [
+     "dist/kute.esm.js",
+     "dist/kute.esm.min.js"
+    ]
+   }
+  },
+  "constants": {}
+ },
+ "react-motion": {
+  "files": 19,
+  "names": {
+   "Motion": {
+    "found": true,
+    "in": [
+     "HISTORY.md",
+     "README.md"
+    ]
+   },
+   "interpolate": {
+    "found": true,
+    "in": [
+     "HISTORY.md",
+     "README.md"
+    ]
+   },
+   "defaultStyle": {
+    "found": true,
+    "in": [
+     "HISTORY.md",
+     "README.md"
+    ]
+   },
+   "style": {
+    "found": true,
+    "in": [
+     "HISTORY.md",
+     "README.md"
+    ]
+   },
+   "animate": {
+    "found": true,
+    "in": [
+     "HISTORY.md",
+     "README.md"
+    ]
+   },
+   "onRest": {
+    "found": true,
+    "in": [
+     "HISTORY.md",
+     "README.md"
+    ]
+   },
+   "onUpdate": {
+    "found": false,
+    "in": []
+   },
+   "MotionValue": {
+    "found": false,
+    "in": []
+   },
+   "spring": {
+    "found": true,
+    "in": [
+     "HISTORY.md",
+     "README.md"
+    ]
+   }
+  },
+  "constants": {}
+ },
+ "react-flip-toolkit": {
+  "files": 54,
+  "names": {
+   "Flipper": {
+    "found": true,
+    "in": [
+     "CHANGELOG.md",
+     "packages/flip-toolkit/README.md"
+    ]
+   },
+   "FlipElement": {
+    "found": false,
+    "in": []
+   },
+   "Flip": {
+    "found": true,
+    "in": [
+     "CHANGELOG.md",
+     "packages/flip-toolkit/mocha/tests.js"
+    ]
+   },
+   "useFlip": {
+    "found": false,
+    "in": []
+   },
+   "flipKey": {
+    "found": true,
+    "in": [
+     "packages/flip-toolkit/src/types.ts",
+     "packages/react-flip-toolkit/src/Flipper/index.tsx"
+    ]
+   },
+   "absolute": {
+    "found": true,
+    "in": [
+     "packages/flip-toolkit/src/flip/animateUnflippedElements/animateUnflippedElements.domtest.js",
+     "packages/flip-toolkit/src/flip/animateUnflippedElements/index.ts"
+    ]
+   },
+   "stagger": {
+    "found": true,
+    "in": [
+     "CHANGELOG.md",
+     "packages/flip-toolkit/src/flip/animateFlippedElements/index.ts"
+    ]
+   },
+   "scale": {
+    "found": true,
+    "in": [
+     "packages/flip-toolkit/@types/rematrix.d.ts",
+     "packages/flip-toolkit/mocha/testrunner.html"
+    ]
+   },
+   "onEnter": {
+    "found": false,
+    "in": []
+   },
+   "onLeave": {
+    "found": false,
+    "in": []
+   },
+   "isFlipping": {
+    "found": false,
+    "in": []
+   },
+   "duration": {
+    "found": true,
+    "in": [
+     "CHANGELOG.md"
+    ]
+   },
+   "ease": {
+    "found": true,
+    "in": [
+     "CHANGELOG.md",
+     "CONTRIBUTING.md"
+    ]
+   }
+  },
+  "constants": {}
+ }
+}

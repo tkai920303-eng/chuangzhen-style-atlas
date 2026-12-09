@@ -5,7 +5,7 @@ description: "查找视觉风格、动效语言与布光方案，产出可直接
 
 # 素材风格图鉴 · Style & Motion Atlas
 
-七个**可直接复制使用**的参考库。每一条都带参考图与成品提示词。
+八个**可直接复制使用**的参考库。每一条都带参考图与成品提示词。
 
 | 库 | id | 条目 | 解决什么问题 |
 |---|---|---|---|
@@ -16,6 +16,7 @@ description: "查找视觉风格、动效语言与布光方案，产出可直接
 | Opus 提示词库 | `prompts` | 703 | 「用代码拍视频」该怎么下指令：616 位作者的公开提示词原文（无图） |
 | MG 风格卡库 | `mgcards` | 16 | 一支 10 秒 MG 怎么排：版式坐标表 / 10 秒时间表 / 设计色板 / 技术路线 / 踩坑清单 / 样片源码 |
 | 短片方法库 | `shorts` | 12 | 一条爆款旁白短片怎么做：脚本公式 / 画面质感 / 镜头动效 / 光影调色 / 声音工程（带分项实测数值） |
+| JS 动效库 | `jsfx` | 15 | 一个 JS 动效库能干什么：核心 API 速查 / 关键参数 / 引入方式 / 最小示例 |
 
 全部条目与参考图都在仓库里，**不需要联网、不需要 API key、不需要起服务**。
 
@@ -33,6 +34,7 @@ data/Vibe画法库.json        26 条   知识短片方法条目（六种画法 
 data/提示词库.json          703 条   Opus 5.5 视频提示词原文 + 作者 + 原帖 + 技术标签（MIT）
 data/MG风格卡库.json        16 条    MG 制作卡：版式坐标表 + 10 秒时间表 + 设计色板 + 技术路线 + 踩坑 + 样片源码（MIT）
 data/短片方法库.json         12 条    爆款旁白短片的做法：脚本公式 / 画面质感 / 镜头动效 / 光影调色 / 声音工程（每条带分项实测数值，MIT）
+data/JS动效库.json            15 条    15 个 JS/TS 动效与图形库：核心 API 速查 / 关键参数 / 引入方式 / 最小示例（逐条授权，MIT 13 · ISC 1 · Zlib 1 · Unlicense 1 · GPL-3.0 1）
 data/vibe件清单.json        VKit 25 件 + VK 核心 API 21 项（从上游代码实际解析）
 data/配色板.json            981 条参考图的实解码配色（键 = 文件名）
 data/atlas-image-credits.json  504 张 atlas 主图的逐条授权判读
@@ -43,6 +45,7 @@ assets/动效参考图/           147 张   本地动效与组件的规格卡 + 
 assets/光影参考图/           64 张    自产布光示意图
 assets/MG参考图/             32 个    16 张样片静帧（抽帧 1280×720）+ 16 张样片动图（上游动画 WebP）
 assets/短片参考图/           12 张    短片方法库自产规格卡（分项实测数值卡，无任何第三方画面）
+assets/JS动效参考图/          15 张    JS 动效库自产 API 速查卡（核心 API + 关键参数，无任何第三方画面）
 tools/检索.mjs               离线检索（推荐入口）
 tools/检索Vibe画法.mjs       Vibe 画法库离线检索（两层命中 + --kit 件清单）
 tools/vibe引擎/              上游 MIT 件库源码（vk.js / vk-kit.js）+ 许可 + 说明
@@ -50,10 +53,12 @@ tools/sakuga-vfx/            Sakuga VFX 孔版改编核心（core.js / kbfx.mjs�
 docs/awesome-gamedev-agent-skills.md  游戏开发 Agent 技能精选指针（Apache-2.0 上游，不搬运原文）
 docs/ui-aesthetic-motion-skills.md  UI / 审美 / 动效技能指针（4 个上游仓库，不搬运原文）
 docs/claude-animated-shorts.md  卡通三维故事短片技能指针（MIT 上游，不搬运原文与参考帧）
+docs/handraw-style.md  手绘风格编号提示词技能指针（MIT 附署名要求，不搬运原文与参考图）
 docs/界面叙事拆解_伪产品演示.md  伪产品演示短片的自产分析结论（不收原片画面与字幕）
 tools/库源/                  条目数据源：本地风格 / 画面设计沉淀 / 光影库条目 / 光影示意图 + 第三方剔除清单
 tools/库源/MG风格卡/         十五画境整支：16 张风格卡 + 11 篇通用手艺 + 16 支样片源码 + starter 运行时 + OFL 字体 + 上游许可原文
 tools/库源/Claude动画短片/        Claude 动画短片的 MIT 代码：SKILL.md + templates 工程模板 + 上游 MIT 许可
+tools/库源/JS动效库/            15 个 JS/TS 动效与图形库的源码（14 个随包，Typed.js 为 GPL-3.0 不随包）+ 许可原文 + API 核验表
 我的作品/                    （可选）用户自己扫描的作品索引，在 .gitignore 里，不入库
 ```
 
@@ -70,6 +75,7 @@ node tools/检索.mjs lighting 逆光                  # 光影库
 node tools/检索.mjs prompts three.js              # Opus 提示词库（提示词正文 / 作者 / 技术标签都能搜）
 node tools/检索.mjs mgcards 锁定                   # MG 风格卡库（版式 / 时间表 / 配色 / 踩坑都能搜）
 node tools/检索.mjs shorts 墨线                   # 短片方法库（实测数值也能搜，如「3.09」「4.1 词/秒」）
+node tools/检索.mjs jsfx Engine.update            # JS 动效库（核心 API 也能搜）
 node tools/检索.mjs all --source=atlas --limit=5    # 跨库 + 按来源
 node tools/检索.mjs motions --list-cats            # 先看有哪些分类
 node tools/检索.mjs styles bloom --json            # JSON 输出，供脚本消费
@@ -95,6 +101,7 @@ curl "http://127.0.0.1:5178/api/atlas/vibe?q=转场"          # Vibe 画法库
 curl "http://127.0.0.1:5178/api/atlas/prompts?q=shader"    # Opus 提示词库
 curl "http://127.0.0.1:5178/api/atlas/mgcards?q=锁定"      # MG 风格卡库
 curl "http://127.0.0.1:5178/api/atlas/shorts?q=墨线"        # 短片方法库（可搜实测数值）
+curl "http://127.0.0.1:5178/api/atlas/jsfx?q=Engine.update"     # JS 动效库（可搜核心 API）
 ```
 
 `?cat=` 是**精确匹配**，分类名先从 `/api/atlas` 的 `libs.<库>.categories` 里取。
@@ -329,6 +336,46 @@ node tools/检索.mjs mgcards 锁定 --limit=5   # 版式 / 时间表 / 配色 /
 node tools/检索.mjs shorts 墨线 --limit=5   # 实测数值也能搜（"3.09"、"4.1 词/秒"）
 ```
 
+### JS 动效库
+
+代码库条目：**`card` 是方法正文**（这个库能干什么、怎么接、有哪些坑），
+**`api` 是核心 API 名单**（逐字回上游源码核过），**`measured` 是关键参数**，
+`code.js` 是**可直接运行的最小示例**。参考图是本库自产的 API 速查卡。
+
+```jsonc
+{
+  "id": "jsfx-matter",
+  "name": "Matter.js", "nameEn": "Matter.js 2D Physics",
+  "cardNo": "01", "category": "物理与碰撞",
+  "source": "js-anim-libraries",
+  "sourceUrl": "https://github.com/liabru/matter-js",
+  "cardPath": "src/",
+  "summary": "…", "oneLiner": "…", "fit": "…", "unfit": "…",
+  "tags": ["物理", "碰撞", "刚体"],
+  "libVersion": "0.20.0", "stargazers": 18751,
+  "measured": [["默认重力", "gravity = { x: 0, y: 1, scale: 0.001 }"], ["默认时间步 delta", "16.666 ms（固定步长，源码实测）"]],
+  "api": ["Engine.create", "Engine.update", "Bodies.circle", "Composite.add", "Constraint.create", "Events.on"],
+  "install": "npm i matter-js（UMD 全局 Matter）",
+  "prompt": "【画面】…【配色】…【动法】…【光影】…",
+  "card": "（方法正文）",
+  "code": { "html": "", "js": "（最小示例）", "note": "安装与许可说明" },
+  "refs": ["JS动效参考图/速查卡_jsfx-matter_Matter.js.png"],
+  "license": "MIT", "credit": "Matter.js · liabru/matter-js（MIT，Copyright (c) Liam Brummitt and contributors）",
+  "imageLicense": "速查卡为本库自产（API 名称与数值回上游源码核过）",
+  "imageRedistributable": true,
+  "sourceShipped": true
+}
+```
+
+- 取用方法：要**能干什么**看 `card`；要**API 名**看 `api`；要**参数**看 `measured`；要**直接抄**看 `code.js`
+- **API 名都回上游源码核过**——核验表随包放在 `tools/库源/JS动效库/_API核验.json`
+- `sourceShipped` 为 `false` 的条目（Typed.js，GPL-3.0）**源码不随包**，需要请到上游取
+- 上游源码随包放在 `tools/库源/JS动效库/`，许可原文与《许可说明.md》一并保留
+
+```sh
+node tools/检索.mjs jsfx Engine.update --limit=5   # 按核心 API 搜
+```
+
 ---
 
 ## 取参考图
@@ -420,6 +467,13 @@ curl -O "http://127.0.0.1:5178/atlas-img/动效预览图/动效预览_motion_pop
 14. **界面叙事拆解只收自产分析结论**：说明见 `docs/界面叙事拆解_伪产品演示.md`。
    原片画面、论文版面、配乐、界面标识与字幕文案未授权再分发，不得把关键帧、拼版或字幕原文写入仓库。
    提示词须改写成自有孔版组件与当期数据，禁止用来复原原片界面。
+15. **JS 动效库的 15 个上游逐条授权不同**：MIT 13、ISC 1（canvas-confetti）、Zlib 1（postprocessing）、
+   Unlicense 1（ogl，无独立 LICENSE 文件，目录内附《许可说明.md》）、**GPL-3.0 1（Typed.js）**。
+   源码随包分发 14 个，放在 `tools/库源/JS动效库/`；**Typed.js 的源码不随包**——
+   GPL 是 copyleft，并进 MIT 授权的公开仓库会让整个仓库变成 GPL-3.0，需要代码请到上游取并自行遵守该许可。
+   条目里的 API 名称与数值均回上游源码核过，核验表见 `tools/库源/JS动效库/_API核验.json`。
+16. **手绘风格编号提示词技能指针为 MIT 上游（附带署名要求）**：说明见 `docs/handraw-style.md`。
+   上游 `yang0/handraw-style` 为 MIT License (with Attribution Requirement)（Copyright 2026 yang0）。本仓库只收录中文指针，**不搬运**技能原文、图鉴与参考图。允许商业化，但引用或二次开发须保留作者 yang0 与原仓库地址 https://github.com/yang0/handraw-style。正片主流程仍是 MotionHarness + GSAP，官方封面仍走既定对话。
 
 > 受限主图已在构建时自动剔除；仓库维护者若要再清一次：`npm run strip:restricted`（幂等，先用 `npm run strip:restricted:dry` 看清单）。
 
