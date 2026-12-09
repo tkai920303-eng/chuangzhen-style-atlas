@@ -5,7 +5,7 @@ description: "查找视觉风格、动效语言与布光方案，产出可直接
 
 # 素材风格图鉴 · Style & Motion Atlas
 
-八个**可直接复制使用**的参考库。每一条都带参考图与成品提示词。
+十个**可直接复制使用**的参考库。每一条都带参考图与成品提示词。
 
 | 库 | id | 条目 | 解决什么问题 |
 |---|---|---|---|
@@ -17,6 +17,8 @@ description: "查找视觉风格、动效语言与布光方案，产出可直接
 | MG 风格卡库 | `mgcards` | 16 | 一支 10 秒 MG 怎么排：版式坐标表 / 10 秒时间表 / 设计色板 / 技术路线 / 踩坑清单 / 样片源码 |
 | 短片方法库 | `shorts` | 12 | 一条爆款旁白短片怎么做：脚本公式 / 画面质感 / 镜头动效 / 光影调色 / 声音工程（带分项实测数值） |
 | JS 动效库 | `jsfx` | 15 | 一个 JS 动效库能干什么：核心 API 速查 / 关键参数 / 引入方式 / 最小示例 |
+| UI 与设计工具库 | `uid` | 18 | 一个设计工具能干什么：核心能力 / 关键参数 / 引入方式 / 最小示例 |
+| 创作工具库 | `creative` | 9 | 一件创作工具能干什么：3D / 声音 / 色彩 / 绘画 / 设计协作 |
 
 全部条目与参考图都在仓库里，**不需要联网、不需要 API key、不需要起服务**。
 
@@ -35,6 +37,8 @@ data/提示词库.json          703 条   Opus 5.5 视频提示词原文 + 作�
 data/MG风格卡库.json        16 条    MG 制作卡：版式坐标表 + 10 秒时间表 + 设计色板 + 技术路线 + 踩坑 + 样片源码（MIT）
 data/短片方法库.json         12 条    爆款旁白短片的做法：脚本公式 / 画面质感 / 镜头动效 / 光影调色 / 声音工程（每条带分项实测数值，MIT）
 data/JS动效库.json            15 条    15 个 JS/TS 动效与图形库：核心 API 速查 / 关键参数 / 引入方式 / 最小示例（逐条授权，MIT 13 · ISC 1 · Zlib 1 · Unlicense 1 · GPL-3.0 1）
+data/UI与设计工具库.json         18 条    18 个 UI / 设计 / 创作工具上游：核心能力 / 关键参数 / 引入方式 / 最小示例（MIT 10 · Apache-2.0 4 · ISC 1 · tldraw license 1）
+data/创作工具库.json             9 条     9 个创作工具上游：视频色彩 / 动效引擎 / 三维游戏 / 声音合成 / 设计绘画（MIT 2 · BSD-3 1 · MPL-2.0 1 · GPL 系 5）
 data/vibe件清单.json        VKit 25 件 + VK 核心 API 21 项（从上游代码实际解析）
 data/配色板.json            981 条参考图的实解码配色（键 = 文件名）
 data/atlas-image-credits.json  504 张 atlas 主图的逐条授权判读
@@ -46,6 +50,8 @@ assets/光影参考图/           64 张    自产布光示意图
 assets/MG参考图/             32 个    16 张样片静帧（抽帧 1280×720）+ 16 张样片动图（上游动画 WebP）
 assets/短片参考图/           12 张    短片方法库自产规格卡（分项实测数值卡，无任何第三方画面）
 assets/JS动效参考图/          15 张    JS 动效库自产 API 速查卡（核心 API + 关键参数，无任何第三方画面）
+assets/UI与设计参考图/         18 张    UI 与设计工具库自产能力速查卡（核心能力 + 关键参数，无任何第三方画面）
+assets/创作工具参考图/          9 张     创作工具库自产能力速查卡（核心能力 + 关键参数，无任何第三方画面）
 tools/检索.mjs               离线检索（推荐入口）
 tools/检索Vibe画法.mjs       Vibe 画法库离线检索（两层命中 + --kit 件清单）
 tools/vibe引擎/              上游 MIT 件库源码（vk.js / vk-kit.js）+ 许可 + 说明
@@ -59,6 +65,8 @@ tools/库源/                  条目数据源：本地风格 / 画面设计沉�
 tools/库源/MG风格卡/         十五画境整支：16 张风格卡 + 11 篇通用手艺 + 16 支样片源码 + starter 运行时 + OFL 字体 + 上游许可原文
 tools/库源/Claude动画短片/        Claude 动画短片的 MIT 代码：SKILL.md + templates 工程模板 + 上游 MIT 许可
 tools/库源/JS动效库/            15 个 JS/TS 动效与图形库的源码（14 个随包，Typed.js 为 GPL-3.0 不随包）+ 许可原文 + API 核验表
+tools/库源/UI与设计工具库/        17 个 UI / 设计 / 创作工具上游的源码（tldraw 非开源许可不随包）+ 各仓许可原文
+tools/库源/创作工具库/            4 个创作工具上游的源码（Blender / Audacity / VCV Rack / Vital / Krita 为 GPL 系不随包）+ 各仓许可原文
 我的作品/                    （可选）用户自己扫描的作品索引，在 .gitignore 里，不入库
 ```
 
@@ -76,6 +84,8 @@ node tools/检索.mjs prompts three.js              # Opus 提示词库（提示
 node tools/检索.mjs mgcards 锁定                   # MG 风格卡库（版式 / 时间表 / 配色 / 踩坑都能搜）
 node tools/检索.mjs shorts 墨线                   # 短片方法库（实测数值也能搜，如「3.09」「4.1 词/秒」）
 node tools/检索.mjs jsfx Engine.update            # JS 动效库（核心 API 也能搜）
+node tools/检索.mjs uid createScale                 # UI 与设计工具库（核心能力也能搜）
+node tools/检索.mjs creative bpy                    # 创作工具库（核心能力也能搜）
 node tools/检索.mjs all --source=atlas --limit=5    # 跨库 + 按来源
 node tools/检索.mjs motions --list-cats            # 先看有哪些分类
 node tools/检索.mjs styles bloom --json            # JSON 输出，供脚本消费
@@ -102,6 +112,8 @@ curl "http://127.0.0.1:5178/api/atlas/prompts?q=shader"    # Opus 提示词库
 curl "http://127.0.0.1:5178/api/atlas/mgcards?q=锁定"      # MG 风格卡库
 curl "http://127.0.0.1:5178/api/atlas/shorts?q=墨线"        # 短片方法库（可搜实测数值）
 curl "http://127.0.0.1:5178/api/atlas/jsfx?q=Engine.update"     # JS 动效库（可搜核心 API）
+curl "http://127.0.0.1:5178/api/atlas/uid?q=createScale"          # UI 与设计工具库（可搜核心能力）
+curl "http://127.0.0.1:5178/api/atlas/creative?q=bpy"             # 创作工具库（可搜核心能力）
 ```
 
 `?cat=` 是**精确匹配**，分类名先从 `/api/atlas` 的 `libs.<库>.categories` 里取。
@@ -378,6 +390,86 @@ node tools/检索.mjs jsfx Engine.update --limit=5   # 按核心 API 搜
 
 ---
 
+### UI 与设计工具库
+
+设计工具类条目：**`card` 是方法正文**（这个工具能干什么、怎么接、有哪些坑），
+**`api` 是核心能力名单**（逐字回上游源码核过），**`measured` 是关键参数**，
+`code.js` 是**可直接运行的最小示例**。参考图是本库自产的能力速查卡。
+
+```jsonc
+{
+  "id": "uid-leonardo",
+  "name": "Leonardo", "nameEn": "Leonardo Contrast Colors",
+  "cardNo": "12", "category": "配色",
+  "source": "ui-design-toolchain",
+  "sourceUrl": "https://github.com/adobe/leonardo",
+  "cardPath": "packages/contrast-colors/",
+  "summary": "…", "oneLiner": "…", "fit": "…", "unfit": "…",
+  "tags": ["配色", "对比度", "无障碍"],
+  "libVersion": "Apache-2.0 · 2,217 star", "stargazers": 2217,
+  "measured": [["核心函数", "createScale(options) —— 生成色阶；contrast() 算对比度"], ["输出色彩空间", "HEX / RGB / HSL / OKLCH / CAM02 …"]],
+  "api": ["createScale", "contrast", "convertColorValue", "luminance", "minPositive", "ratioName"],
+  "install": "npm i @adobe/leonardo",
+  "prompt": "【画面】…【配色】…【动法】…【光影】…",
+  "card": "（方法正文）",
+  "code": { "html": "", "js": "（最小示例）", "note": "安装与许可说明" },
+  "refs": ["UI与设计参考图/速查卡_uid-leonardo_Leonardo.png"],
+  "license": "Apache-2.0", "credit": "Leonardo · adobe/leonardo（Apache-2.0，Copyright Nate Baldwin）",
+  "imageLicense": "速查卡为本库自产（要点与参数回上游源码核过）",
+  "imageRedistributable": true,
+  "sourceShipped": true
+}
+```
+
+- 取用方法：要**能干什么**看 `card`；要**能力名**看 `api`；要**参数**看 `measured`；要**直接抄**看 `code.js`
+- **`sourceShipped` 为 `false` 的条目（tldraw）源码不随包**——上游不是开源许可，需要请到上游取并遵守其条款
+- 上游源码随包放在 `tools/库源/UI与设计工具库/`，许可原文一并保留
+
+```sh
+node tools/检索.mjs uid createScale --limit=5   # 按核心能力搜
+```
+
+### 创作工具库
+
+创作工具类条目：**`card` 是方法正文**（这个工具能干什么、怎么接、有哪些坑），
+**`api` 是核心能力名单**（逐字回上游源码核过），**`measured` 是关键参数**，
+`code.js` 是**可直接运行的最小示例**。参考图是本库自产的能力速查卡。
+
+```jsonc
+{
+  "id": "crt-godot",
+  "name": "Godot", "nameEn": "Godot Game Engine",
+  "cardNo": "04", "category": "三维与游戏",
+  "source": "creative-toolchain",
+  "sourceUrl": "https://github.com/godotengine/godot",
+  "cardPath": "modules/ core/ scene/ servers/",
+  "summary": "…", "oneLiner": "…", "fit": "…", "unfit": "…",
+  "tags": ["引擎", "3D", "GDScript"],
+  "libVersion": "MIT · 121,830 star", "stargazers": 121830,
+  "measured": [["脚本", "GDScript；4.x 亦支持 C#"], ["导出平台", "Windows / macOS / Linux / Android / iOS / Web"]],
+  "api": ["Node", "SceneTree", "Signal", "GDScript", ".tscn", "create_tween"],
+  "install": "下载官方二进制；或从源码编译（MIT）",
+  "prompt": "【画面】…【配色】…【动法】…【光影】…",
+  "card": "（方法正文）",
+  "code": { "html": "", "js": "（最小示例）", "note": "安装与许可说明" },
+  "refs": ["创作工具参考图/速查卡_crt-godot_Godot.png"],
+  "license": "MIT", "credit": "Godot Engine · godotengine/godot（MIT，Copyright (c) 2014-present Godot Engine contributors）",
+  "imageLicense": "速查卡为本库自产（要点与参数回上游源码核过）",
+  "imageRedistributable": true,
+  "sourceShipped": true
+}
+```
+
+- 取用方法：要**能干什么**看 `card`；要**能力名**看 `api`；要**参数**看 `measured`；要**直接抄**看 `code.js`
+- **`sourceShipped` 为 `false` 的条目（Blender / Audacity / VCV Rack / Vital / Krita）源码不随包**——
+  上游是 GPL 系 copyleft，并进 MIT 授权的仓库会有许可污染风险，需要请到上游取并遵守其条款
+- 随包源码在 `tools/库源/创作工具库/`，许可原文一并保留
+
+```sh
+node tools/检索.mjs uid createScale --limit=5   # UI 与设计工具库
+node tools/检索.mjs creative bpy --limit=5      # 创作工具库
+```
+
 ## 取参考图
 
 `refs[]` 里的值是**相对 `assets/` 根目录**的路径（正斜杠，含子目录）：
@@ -474,6 +566,14 @@ curl -O "http://127.0.0.1:5178/atlas-img/动效预览图/动效预览_motion_pop
    条目里的 API 名称与数值均回上游源码核过，核验表见 `tools/库源/JS动效库/_API核验.json`。
 16. **手绘风格编号提示词技能指针为 MIT 上游（附带署名要求）**：说明见 `docs/handraw-style.md`。
    上游 `yang0/handraw-style` 为 MIT License (with Attribution Requirement)（Copyright 2026 yang0）。本仓库只收录中文指针，**不搬运**技能原文、图鉴与参考图。允许商业化，但引用或二次开发须保留作者 yang0 与原仓库地址 https://github.com/yang0/handraw-style。正片主流程仍是 MotionHarness + GSAP，官方封面仍走既定对话。
+17. **UI 与设计工具库的 18 个上游逐条授权不同**：MIT 10、Apache-2.0 4、ISC 1、
+    **tldraw license 1（tldraw，非开源）**。其余 17 个仓的源码随包放在 `tools/库源/UI与设计工具库/`；
+    **tldraw 的源码不随包**——它的条款明写「不得作为独立产品分发」「生产环境需 License Key」，
+    需要源码请到上游取并遵守其条款，生产环境使用需自行申请许可。
+18. **创作工具库的 9 个上游里有 5 个是 GPL 系**：Blender（GNU GPL）、Audacity（GPLv3）、
+    VCV Rack（GPL + 非商用插件例外）、Vital（GPLv3）、Krita（GPLv3）。
+    **源码不随包** —— copyleft 的源码并进 MIT 授权的仓库会有许可污染风险；只收方法条目，
+    需要源码请到上游取并遵守其条款。随包的是 OpenColorIO（BSD-3）、React Spring（MIT）、Godot（MIT）、Penpot（MPL-2.0）。
 
 > 受限主图已在构建时自动剔除；仓库维护者若要再清一次：`npm run strip:restricted`（幂等，先用 `npm run strip:restricted:dry` 看清单）。
 

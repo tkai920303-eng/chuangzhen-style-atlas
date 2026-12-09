@@ -289,6 +289,87 @@ Zdog v1.1.3 源码里没有 `Zdog.Tween` 与 `Zdog.Projection`、Typed.js 的许
 `npm run verify` 有对应断言：15 条齐备、每条有 API 名单与关键参数、GPL 的那一个源码不在包内、
 每个随包仓都有许可原文或《许可说明.md》、库源内无二进制素材。
 
+## ⚠️ UI 与设计工具库：18 个上游，逐条授权不同
+
+「UI 与设计工具库」（`data/UI与设计工具库.json`，18 条）收的是界面与创作工具链的方法条目：
+核心能力、关键参数、引入方式与可直接运行的最小示例。
+
+**逐仓授权如下**（实测自各仓的 LICENSE / package.json，核对于 2026-12-09）：
+
+| 上游 | 许可 | 版权声明 | 源码随包 |
+|---|---|---|---|
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | Copyright (c) 2024 Next Level Builder | ✅ |
+| [anthropics/skills](https://github.com/anthropics/skills) · `skills/frontend-design` | Apache-2.0（技能自带 LICENSE.txt） | Anthropic | ✅ |
+| [anthropics/skills](https://github.com/anthropics/skills) · `skills/theme-factory` | Apache-2.0（技能自带 LICENSE.txt） | Anthropic | ✅ |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | Copyright Paul Bakaus | ✅ |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT | Copyright (c) 2026 Hallmark contributors | ✅ |
+| [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | Apache-2.0 | Google | ✅ |
+| [meta/astryx](https://github.com/meta/astryx) | MIT | Copyright (c) 2026 Meta Platforms, Inc. | ✅ |
+| [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | MIT | Copyright (c) 2023 shadcn | ✅ |
+| [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) | MIT | Copyright (c) Tailwind Labs, Inc. | ✅ |
+| [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | Apache-2.0 | Copyright Microsoft Corporation | ✅ |
+| [magicuidesign/magicui](https://github.com/magicuidesign/magicui) | MIT | Copyright (c) Magic UI | ✅ |
+| [lucide-icons/lucide](https://github.com/lucide-icons/lucide) | ISC | Copyright (c) 2026 Lucide Icons and Contributors | ✅ |
+| [adobe/leonardo](https://github.com/adobe/leonardo) | Apache-2.0 | Copyright Nate Baldwin | ✅ |
+| [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) | MIT | Copyright (c) 2020 Excalidraw | ✅ |
+| **[tldraw/tldraw](https://github.com/tldraw/tldraw)** | **tldraw license（源码可见，非开源）** | Copyright tldraw Inc. | ❌ **不随包** |
+| [rough-stuff/rough](https://github.com/rough-stuff/rough) | MIT | Copyright (c) 2019 Preet Shihn | ✅ |
+| [PavelDoGreat/WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) | MIT | Copyright (c) 2017 Pavel Dobryakov | ✅ |
+| [danielgatis/rembg](https://github.com/danielgatis/rembg) | MIT | Copyright (c) 2020 Daniel Gatis | ✅ |
+
+**tldraw 为什么不给源码**：它的 `LICENSE.md` 是「tldraw license」——**源码可见，但不是 MIT / Apache**。
+条款里明写「Not to distribute the Software or modifications of the Software as a standalone product,
+but only as part of another application.」「Not to use the Software in Production Environments.」
+商业与非商业另有替代许可，需向 tldraw 申请（带 License Key）。
+把它的源码放进公开仓库再分发，正是条款明文禁止的事。所以本包**只收它的方法条目**，
+需要源码请到上游取，并按其条款使用；生产环境使用需自行取得许可。
+
+**其余 17 个仓的源码随包分发**，放在 `tools/库源/UI与设计工具库/`。
+收编政策：**只收源码与文档**（文本类、单文件 ≤ 512 KB）；演示素材（位图 / 视频 / 字体 / 模型 / wasm / pdf）一律不收，
+测试与快照文件也不收。全仓合计约 1.2 GB，收到 **76 MB / 12,177 个文件**。
+每个仓的许可原文随源码保留。
+
+**参考图是本库自产的能力速查卡**（`assets/UI与设计参考图/`），卡上只有能力、参数与用法，
+**没有任何第三方画面**；上游 README 里的演示截图与素材属第三方，**不随本仓库再分发**。
+
+`npm run verify` 有对应断言：18 条齐备、每条有核心能力与关键参数、非开源许可的那一个源码不在包内、
+每个随包仓都有许可原文、库源内无二进制素材。
+
+## ⚠️ 创作工具库：9 个上游，其中 5 个是 GPL 系
+
+「创作工具库」（`data/创作工具库.json`，9 条）收的是创作工具链的方法条目：
+核心能力、关键参数、引入方式与可直接运行的最小示例。
+
+**逐仓授权如下**（实测自各仓的 LICENSE / COPYING / package.json，核对于 2026-12-09）：
+
+| 上游 | 许可 | 版权声明 | 源码随包 |
+|---|---|---|---|
+| [AcademySoftwareFoundation/OpenColorIO](https://github.com/AcademySoftwareFoundation/OpenColorIO) | BSD-3-Clause | Copyright Contributors to the OpenColorIO Project | ✅ |
+| [pmndrs/react-spring](https://github.com/pmndrs/react-spring) | MIT | Copyright (c) 2018-present Paul Henschel, react-spring, all contributors | ✅ |
+| [blender/blender](https://github.com/blender/blender) | **GNU GPL** | Copyright Blender Foundation | ❌ **不随包** |
+| [godotengine/godot](https://github.com/godotengine/godot) | MIT | Copyright (c) 2014-present Godot Engine contributors | ✅ |
+| [audacity/audacity](https://github.com/audacity/audacity) | **GPLv3**（部分源文件 GPLv2+；文档 CC-BY 3.0） | Copyright (c) 2000-2024 Audacity Developers | ❌ **不随包** |
+| [VCVRack/Rack](https://github.com/VCVRack/Rack) | **GPL**（附 VCV Rack Non-Commercial Plugin License Exception） | Copyright © 2016-2023 VCV | ❌ **不随包** |
+| [mtytel/vital](https://github.com/mtytel/vital) | **GPL-3.0** | Copyright (c) 2017 Vital Audio | ❌ **不随包** |
+| [KDE/krita](https://github.com/KDE/krita) | **GPL-3.0** | Copyright (C) 1998-2024 The Krita Team | ❌ **不随包** |
+| [penpot/penpot](https://github.com/penpot/penpot) | MPL-2.0 | Penpot contributors | ✅ |
+
+**为什么 5 个 GPL 系不随包**：GPL 是 copyleft。把 GPL 源码并进一个整体按 MIT 授权发布的仓库，会让整个仓库变成 GPL-3.0。
+本仓库的根 `LICENSE` 是 MIT，所以这 5 个**只收方法条目**（能力、参数、用法、许可要点），需要源码请到上游取，并自行遵守其条款。
+其中 Vital 的上游 README 还写明：闭源商业应用要用它的源码，得联系 `licensing@vital.audio` 取得非 GPLv3 许可。
+
+**随包分发的 4 个仓**，放在 `tools/库源/创作工具库/`（53 MB / 4,905 个文件）：
+OpenColorIO（`src/` `include/` `share/`）、React Spring（`packages/` `docs/`）、
+Godot（`modules/` `core/` `scene/` `servers/`）、Penpot（`backend/` `common/` `render-wasm/` `plugins/` `mcp/`）。
+收编政策与其他库一致：**只收源码与文档**，演示素材、测试与快照文件不收；
+另外还加了一条**内容级过滤**——上游文档里偶尔带开发者自己的本机路径（实测 OpenColorIO 的 `share/dev/windows/README.md` 里有开发者家目录路径），那是别人的隐私，转发行时不该带着走，这类文件直接不收。
+
+**参考图是本库自产的能力速查卡**（`assets/创作工具参考图/`），卡上只有能力、参数与用法，**没有任何第三方画面**；
+上游 README 里的演示截图与素材属第三方，**不随本仓库再分发**。
+
+`npm run verify` 有对应断言：9 条齐备、每条有核心能力与关键参数、**GPL 系的 5 个源码不在包内**、
+每个随包仓都有许可原文、库源内无二进制素材。
+
 ## 自产内容
 
 以下内容由本项目自行生成，版权归本项目所有（MIT）：
@@ -301,6 +382,9 @@ Zdog v1.1.3 源码里没有 `Zdog.Tween` 与 `Zdog.Projection`、Typed.js 的许
 - `assets/动效预览图/动效预览_FX-KIT-PARTICLES-001.*`、`动效预览_FX-ML-SHUTTER-001.*` —— 作者自有工程的渲染实拍，**2 条**
 - `assets/短片参考图/短片规格卡_*.png` —— 短片方法库的**自产规格卡**（分项实测数值 + 配色 token + 制作要点，无任何第三方画面），**12 张**
 - `assets/JS动效参考图/速查卡_*.png` —— JS 动效库的**自产速查卡**（API 名称与数值回上游源码核过，无任何第三方画面），**15 张**
+- `assets/UI与设计参考图/速查卡_*.png` —— UI 与设计工具库的**自产速查卡**（要点与参数回上游源码核过，无任何第三方画面），**18 张**
+- `assets/创作工具参考图/速查卡_*.png` —— 创作工具库的**自产速查卡**（要点与参数回上游源码核过，无任何第三方画面），**9 张**
+- `assets/创作工具参考图/速查卡_*.png` —— 创作工具库的**自产速查卡**（要点与参数回上游源码核过，无任何第三方画面），**9 张**
 - `data/*.json` 中由本项目组装的提示词与结构化字段
 
 ## 使用须知

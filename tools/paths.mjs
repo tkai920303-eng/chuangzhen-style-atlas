@@ -78,6 +78,13 @@ export const IMG_SHORTS = '短片参考图';
 // JS 动效库参考图：自产 API 速查卡（核心 API + 关键参数 + 引入方式），来自 15 个 JS 动效上游
 // 注：上游 README 里的演示截图属第三方素材，不随包分发；本库参考图一律自产。
 export const IMG_JSFX = 'JS动效参考图';
+// UI 与设计工具库参考图：自产能力速查卡（核心能力 + 关键参数 + 引入方式），来自 17 个 UI / 设计上游
+// 注：上游 README 里的演示截图属第三方素材，不随包分发；本库参考图一律自产。
+export const IMG_UID = 'UI与设计参考图';
+// 创作工具库参考图：自产能力速查卡，来自 9 个创作工具上游
+// 注：Blender / Audacity / VCV Rack / Vital / Krita 为 GPL 系，源码不随包
+//（copyleft 的源码并进 MIT 授权的公开仓库会有许可污染风险）
+export const IMG_CREATIVE = '创作工具参考图';
 // 界面截图：图鉴页面的实拍图，用于 README 配图与仓库封面图（自产内容）
 export const IMG_SCREENSHOT = '界面截图';
 // 注：vibe 的样片图在本地库是 02_素材\图片库\知识短片参考图\，但**不随开源包分发**

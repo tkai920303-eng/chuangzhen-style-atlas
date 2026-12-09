@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html dir="ltr">
+  <head>
+    {{> htmlHead }}
+  </head>
+  <body class="spectrum spectrum--medium appFrame">
+    <div id="pageLoader">
+      <div class="spectrum-ProgressCircle spectrum-ProgressCircle--indeterminate spectrum-ProgressCircle--large">
+        <div class="spectrum-ProgressCircle-track"></div>
+        <div class="spectrum-ProgressCircle-fills">
+          <div class="spectrum-ProgressCircle-fillMask1">
+            <div class="spectrum-ProgressCircle-fillSubMask1">
+              <div class="spectrum-ProgressCircle-fill"></div>
+            </div>
+          </div>
+          <div class="spectrum-ProgressCircle-fillMask2">
+            <div class="spectrum-ProgressCircle-fillSubMask2">
+              <div class="spectrum-ProgressCircle-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page" style="opacity: 0">
+      {{> header_theme }}
+
+      {{> tab_palette }}
+      {{> tab_accessibility }}
+      {{> tab_theme }}
+
+      <div id="dialogOverlay" style="display: none"></div>
+
+      {{> dialog_bulkKeyColors }}
+      {{> dialog_bulkLightnessStops }}
+      {{> dialog_importURL }}
+
+      {{> toast_cvdPreview }}
+    </div>
+
+    <script src="theme.js" type="module"></script>
+  </body>
+</html>

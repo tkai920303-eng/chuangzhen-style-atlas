@@ -88,15 +88,17 @@ const health = await req('/api/health');
 check('健康检查 ok', health.status === 200 && JSON.parse(health.body).ok === true);
 const api = await req('/api/atlas');
 const apiJson = JSON.parse(api.body);
-check('库概要八库齐全', api.status === 200 && ['styles', 'motions', 'lighting', 'vibe', 'prompts', 'mgcards', 'shorts', 'jsfx'].every((k) => apiJson.libs[k]));
+check('库概要十库齐全', api.status === 200 && ['styles', 'motions', 'lighting', 'vibe', 'prompts', 'mgcards', 'shorts', 'jsfx', 'uid', 'creative'].every((k) => apiJson.libs[k]));
 check('库概要含 Vibe 画法库', api.status === 200 && !!apiJson.libs.vibe);
 check('库概要含 Opus 提示词库', api.status === 200 && !!apiJson.libs.prompts);
 check('库概要含 MG 风格卡库', api.status === 200 && !!apiJson.libs.mgcards);
 check('库概要含短片方法库', api.status === 200 && !!apiJson.libs.shorts);
 check('库概要含 JS 动效库', api.status === 200 && !!apiJson.libs.jsfx);
+check('库概要含 UI 与设计工具库', api.status === 200 && !!apiJson.libs.uid);
+check('库概要含创作工具库', api.status === 200 && !!apiJson.libs.creative);
 console.log(
   '  条目数：' +
-    ['styles', 'motions', 'lighting', 'vibe', 'prompts', 'mgcards', 'shorts', 'jsfx'].map((k) => `${k}=${apiJson.libs[k]?.counts?.total ?? apiJson.libs[k]?.counts?.items ?? '?'}`).join('  ')
+    ['styles', 'motions', 'lighting', 'vibe', 'prompts', 'mgcards', 'shorts', 'jsfx', 'uid', 'creative'].map((k) => `${k}=${apiJson.libs[k]?.counts?.total ?? apiJson.libs[k]?.counts?.items ?? '?'}`).join('  ')
 );
 const all = await req('/api/atlas/styles');
 const allJson = JSON.parse(all.body);
@@ -136,10 +138,15 @@ const jsfxJson = JSON.parse(jsfxAll.body);
 check('JS 动效库可取', jsfxAll.status === 200 && jsfxJson.total === 15, `total=${jsfxJson.total}`);
 const jsfxQ = await req('/api/atlas/jsfx?q=' + encodeURIComponent('Engine.update'));
 check('JS 动效库可按核心 API 搜索', jsfxQ.status === 200 && JSON.parse(jsfxQ.body).total > 0, `total=${JSON.parse(jsfxQ.body).total}`);
+const uidAll = await req('/api/atlas/uid');
+const uidJson = JSON.parse(uidAll.body);
+check('UI 与设计工具库可取', uidAll.status === 200 && uidJson.total === 18, `total=${uidJson.total}`);
+const uidQ = await req('/api/atlas/uid?q=' + encodeURIComponent('createScale'));
+check('UI 与设计工具库可按核心能力搜索', uidQ.status === 200 && JSON.parse(uidQ.body).total > 0, `total=${JSON.parse(uidQ.body).total}`);
 
 console.log('\n=== 3. 参考图 ===');
 // 注意：上游 vibe 的样片图未获再分发授权，不随包分发，因此这里没有「知识短片参考图」
-const imgDirs = ['风格参考图', '动效预览图', '动效参考图', '光影参考图', 'MG参考图', '短片参考图', 'JS动效参考图'];
+const imgDirs = ['风格参考图', '动效预览图', '动效参考图', '光影参考图', 'MG参考图', '短片参考图', 'JS动效参考图', 'UI与设计参考图', '创作工具参考图'];
 for (const d of imgDirs) {
   const dir = path.join(PKG, 'assets', d);
   const f = fs.readdirSync(dir).find((x) => /\.(webp|png|jpg)$/i.test(x));

@@ -390,18 +390,18 @@ if (jsfxExists) {
   const withheld = JX.filter((x) => x.sourceShipped === false);
   check(
     '有源码随包的条目都落了库源',
-    shipped.every((x) => fs.existsSync(path.join(jsfxSrc, x.sourceUrl.split('/').pop()))),
+    shipped.every((x) => fs.existsSync(path.join(jsfxSrc, x.sourceKey || x.sourceUrl.split('/').pop()))),
     `${shipped.length} 个`
   );
   check(
     'GPL-3.0 的条目不进包（copyleft 不污染 MIT 仓库）',
-    withheld.length === 1 && withheld[0].license === 'GPL-3.0' && !fs.existsSync(path.join(jsfxSrc, withheld[0].sourceUrl.split('/').pop())),
+    withheld.length === 1 && withheld[0].license === 'GPL-3.0' && !fs.existsSync(path.join(jsfxSrc, withheld[0].sourceKey || withheld[0].sourceUrl.split('/').pop())),
     withheld.map((x) => `${x.name}(${x.license})`).join(' ')
   );
   // 库源里必须每仓都有许可原文（两个没有 LICENSE 文件的仓另附《许可说明.md》）
   const needNote = JX.filter((x) => x.sourceShipped !== false);
   const missingLicense = needNote.filter((x) => {
-    const dir = path.join(jsfxSrc, x.sourceUrl.split('/').pop());
+    const dir = path.join(jsfxSrc, x.sourceKey || x.sourceUrl.split('/').pop());
     const hasLicense = fs.existsSync(path.join(dir, 'LICENSE')) || fs.existsSync(path.join(dir, 'LICENSE.md')) || fs.existsSync(path.join(dir, 'LICENSE.txt'));
     const hasNote = fs.existsSync(path.join(dir, '许可说明.md'));
     return !hasLicense && !hasNote;
@@ -424,12 +424,155 @@ if (jsfxExists) {
   check('库源内无二进制素材（只收文本代码与文档）', binCount === 0, binCount ? `${binCount} 个：${binSample.join(' ')}` : '');
 }
 
-console.log('\n=== 11. file:// 离线打开的相对路径 ===');
+
+console.log('\n=== 11. UI 与设计工具库 ===');
+const uidPath = path.join(P.data, 'UI与设计工具库.json');
+const uidExists = fs.existsSync(uidPath);
+check('data/UI与设计工具库.json', uidExists, uidExists ? `${(fs.statSync(uidPath).size / 1024).toFixed(1)} KB` : '缺失');
+if (uidExists) {
+  const udoc = JSON.parse(fs.readFileSync(uidPath, 'utf8').replace(/^\uFEFF/, ''));
+  const U = udoc.items || [];
+  check('UI 与设计工具库 18 条', U.length === 18, `${U.length} 条`);
+  check('id 唯一', new Set(U.map((x) => x.id)).size === U.length);
+  check(
+    '六个分类齐备（设计技能与规范 / 界面框架与组件 / 配色 / 白板与草图 / 图形与特效 / 工具与自动化）',
+    new Set(U.map((x) => x.category)).size === 6,
+    [...new Set(U.map((x) => x.category))].join(' / ')
+  );
+  check('每条都有上游仓库、许可与署名', U.every((x) => x.sourceUrl && x.license && x.credit && x.sourceUrl.startsWith('https://github.com/')));
+  check('每条都有核心能力清单（≥ 3 个）', U.every((x) => Array.isArray(x.api) && x.api.length >= 3), `最少 ${Math.min(...U.map((x) => (x.api || []).length))} 个`);
+  check('每条都有关键参数表（≥ 3 项）', U.every((x) => Array.isArray(x.measured) && x.measured.length >= 3));
+  check('每条都有版本 / star / 引入方式', U.every((x) => x.libVersion && x.stargazers > 0 && x.install));
+  check('每条都有最小示例代码', U.every((x) => x.code && x.code.js && x.code.js.length > 30));
+  check('每条都挂着速查卡', U.every((x) => (x.refs || []).length === 1));
+  check('速查卡 18 张（自产能力速查卡）', (dirs['UI与设计参考图'] || 0) === 18, `${dirs['UI与设计参考图'] || 0} 张`);
+  const uRefs = U.flatMap((x) => x.refs || []);
+  check('速查卡引用全部存在', uRefs.every((f) => imgSet.has(f)), uRefs.filter((f) => !imgSet.has(f)).slice(0, 3).join(' '));
+
+  // 授权：非开源许可的那一个（tldraw）不随包，别的都随
+  const uidSrc = path.join(P.tools, '库源', 'UI与设计工具库');
+  const shipped = U.filter((x) => x.sourceShipped !== false);
+  const withheld = U.filter((x) => x.sourceShipped === false);
+  check(
+    '有源码随包的条目都落了库源',
+    shipped.every((x) => fs.existsSync(path.join(uidSrc, x.sourceKey || (x.sourceUrl || '').split('/').pop()))),
+    `${shipped.length} 个`
+  );
+  check(
+    '非开源许可的条目不进包',
+    withheld.length === 1 && /非开源/.test(withheld[0].license) && !fs.existsSync(path.join(uidSrc, withheld[0].sourceKey || (withheld[0].sourceUrl || '').split('/').pop())),
+    withheld.map((x) => `${x.name}(${x.license})`).join(' ')
+  );
+  // 每个随包仓都有许可原文
+  const needNote = U.filter((x) => x.sourceShipped !== false);
+  // 许可原文可能在仓根，也可能在子目录里（Anthropic 的每个技能各带一份 LICENSE.txt）——
+  // 所以递归找一层，而不是只看仓根。
+  const findLicense = (dir, depth = 0) => {
+    if (depth > 2) return false;
+    let entries = [];
+    try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return false; }
+    for (const e of entries) {
+      if (e.isFile() && /^(licen[sc]e|copying|notice)(\.(md|txt|rst))?$/i.test(e.name)) return true;
+    }
+    for (const e of entries) {
+      if (e.isDirectory() && findLicense(path.join(dir, e.name), depth + 1)) return true;
+    }
+    return false;
+  };
+  const missingLicense = needNote.filter((x) => {
+    const dir = path.join(uidSrc, x.sourceKey || (x.sourceUrl || '').split('/').pop());
+    return !findLicense(dir);
+  });
+  check('每个随包仓都有许可原文', missingLicense.length === 0, missingLicense.map((x) => x.name).join(' '));
+  // 库源里不许有二进制素材
+  let binCount = 0;
+  const binSample = [];
+  (function walkBin(d) {
+    if (!fs.existsSync(d)) return;
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { walkBin(p); continue; }
+      if (!/\.(md|txt|ts|tsx|js|mjs|cjs|jsx|json|css|scss|less|html|vue|svelte|astro|mdx|hbs|ejs|pug|yml|yaml|svg|xml|tsv|csv|map|py|pyi|rs|toml|sh)$/i.test(e.name)
+          && !/^(licen[sc]e|copying|notice)$/i.test(e.name)) {
+        binCount++;
+        if (binSample.length < 3) binSample.push(path.relative(uidSrc, p));
+      }
+    }
+  })(uidSrc);
+  check('库源内无二进制素材（只收文本代码与文档）', binCount === 0, binCount ? `${binCount} 个：${binSample.join(' ')}` : '');
+}
+
+
+console.log('\n=== 12. 创作工具库 ===');
+const crtPath = path.join(P.data, '创作工具库.json');
+const crtExists = fs.existsSync(crtPath);
+check('data/创作工具库.json', crtExists, crtExists ? `${(fs.statSync(crtPath).size / 1024).toFixed(1)} KB` : '缺失');
+if (crtExists) {
+  const cdoc = JSON.parse(fs.readFileSync(crtPath, 'utf8').replace(/^\uFEFF/, ''));
+  const C = cdoc.items || [];
+  check('创作工具库 9 条', C.length === 9, `${C.length} 条`);
+  check('id 唯一', new Set(C.map((x) => x.id)).size === C.length);
+  check(
+    '五个分类齐备（视频与色彩 / 动效引擎 / 三维与游戏 / 声音与合成 / 设计与绘画）',
+    new Set(C.map((x) => x.category)).size === 5,
+    [...new Set(C.map((x) => x.category))].join(' / ')
+  );
+  check('每条都有上游仓库、许可与署名', C.every((x) => x.sourceUrl && x.license && x.credit && x.sourceUrl.startsWith('https://github.com/')));
+  check('每条都有核心能力清单（≥ 5 个）', C.every((x) => Array.isArray(x.api) && x.api.length >= 5), `最少 ${Math.min(...C.map((x) => (x.api || []).length))} 个`);
+  check('每条都有关键参数表（≥ 3 项）', C.every((x) => Array.isArray(x.measured) && x.measured.length >= 3));
+  check('每条都有版本 / star / 引入方式', C.every((x) => x.libVersion && x.stargazers > 0 && x.install));
+  check('每条都有最小示例代码', C.every((x) => x.code && x.code.js && x.code.js.length > 30));
+  check('每条都挂着速查卡', C.every((x) => (x.refs || []).length === 1));
+  check('速查卡 9 张（自产能力速查卡）', (dirs['创作工具参考图'] || 0) === 9, `${dirs['创作工具参考图'] || 0} 张`);
+  const cRefs = C.flatMap((x) => x.refs || []);
+  check('速查卡引用全部存在', cRefs.every((f) => imgSet.has(f)), cRefs.filter((f) => !imgSet.has(f)).slice(0, 3).join(' '));
+
+  // 授权：GPL 系（copyleft）不随包，其余随包
+  const crtSrc = path.join(P.tools, '库源', '创作工具库');
+  const shippedC = C.filter((x) => x.sourceShipped !== false);
+  const withheldC = C.filter((x) => x.sourceShipped === false);
+  check(
+    '有源码随包的条目都落了库源',
+    shippedC.every((x) => fs.existsSync(path.join(crtSrc, x.sourceKey || (x.sourceUrl || '').split('/').pop()))),
+    `${shippedC.length} 个`
+  );
+  check(
+    'GPL 系（copyleft）的条目不进包',
+    withheldC.length === 5 && withheldC.every((x) => /^GPL/i.test(x.license)) &&
+      withheldC.every((x) => !fs.existsSync(path.join(crtSrc, x.sourceKey || (x.sourceUrl || '').split('/').pop()))),
+    withheldC.map((x) => `${x.name}(${x.license})`).join(' ')
+  );
+  // 随包仓的许可原文
+  const missingC = shippedC.filter((x) => {
+    const dir = path.join(crtSrc, x.sourceKey || (x.sourceUrl || '').split('/').pop());
+    const has = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'COPYING'].some((f) => fs.existsSync(path.join(dir, f)));
+    return !has;
+  });
+  check('每个随包仓都有许可原文', missingC.length === 0, missingC.map((x) => x.name).join(' '));
+  // 库源里不许有二进制素材
+  let binC = 0;
+  const binSampleC = [];
+  (function walkBinC(d) {
+    if (!fs.existsSync(d)) return;
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { walkBinC(p); continue; }
+      if (!/\.(md|txt|ts|tsx|js|mjs|cjs|jsx|json|css|scss|less|html|vue|svelte|astro|mdx|hbs|ejs|pug|yml|yaml|svg|xml|tsv|csv|map|py|pyi|rs|toml|sh|cpp|cc|cxx|c|h|hpp|hh|hxx|mm|m|glsl|vert|frag|comp|metal|proto|gradle|cmake|mk|am|ac|in|bat|ps1|sql|graphql|gql|jsonc)$/i.test(e.name)
+        && !/^(licen[sc]e|copying|notice)$/i.test(e.name)) {
+        binC++;
+        if (binSampleC.length < 3) binSampleC.push(path.relative(crtSrc, p));
+      }
+    }
+  })(crtSrc);
+  check('库源内无二进制素材（只收文本代码与文档）', binC === 0, binC ? `${binC} 个：${binSampleC.join(' ')}` : '');
+}
+
+console.log('\n=== 13. file:// 离线打开的相对路径 ===');
 const htmlDir = path.dirname(htmlP);
 const rel = path.resolve(htmlDir, path.relative(path.dirname(htmlP), P.assets));
 check('图鉴相对图片根目录解析正确', rel === P.assets, rel);
 
-console.log('\n=== 12. 图鉴内联数据 ===');
+console.log('\n=== 14. 图鉴内联数据 ===');
 const html = fs.readFileSync(htmlP, 'utf8');
 check('内联了三库', html.includes('"styles"') && html.includes('"motions"') && html.includes('"lighting"'));
 check('内联了 Vibe 画法库', html.includes('"vibe"') && html.includes('Vibe 画法库'));
@@ -437,6 +580,8 @@ check('内联了 Opus 提示词库', html.includes('"prompts"') && html.includes
 check('内联了 MG 风格卡库', html.includes('"mgcards"') && html.includes('MG 风格卡库'));
 check('内联了短片方法库', html.includes('"shorts"') && html.includes('短片方法库'));
 check('内联了 JS 动效库', html.includes('"jsfx"') && html.includes('JS 动效库'));
+check('内联了 UI 与设计工具库', html.includes('"uid"') && html.includes('UI 与设计工具库'));
+check('内联了创作工具库', html.includes('"creative"') && html.includes('创作工具库'));
 check('无外部脚本引用', !/<script[^>]+src=/.test(html));
 const extTags = [...html.matchAll(/<(script|link)\b[^>]*\b(?:src|href)=["']([^"']+)["']/gi)]
   .map((x) => x[2]).filter((t) => /^https?:/i.test(t));
@@ -455,10 +600,11 @@ check(
     html.includes('复制实测数值') &&
     html.includes('复制使用指令') &&
     html.includes('复制最小示例') &&
-    html.includes('复制核心 API 清单')
+    html.includes('复制核心 API 清单') &&
+    html.includes('复制核心能力清单')
 );
 
-console.log('\n=== 13. 公开包脱敏检查 ===');
+console.log('\n=== 15. 公开包脱敏检查 ===');
 if (P.layout === 'package') {
   // 发布前必须保证：包里不能出现本机绝对路径、不能出现 Windows 用户名
   // 盘符必须前面不是字母数字，否则英文单词结尾（"...Spec:\n- Scene"）会被误判成路径

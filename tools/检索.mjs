@@ -33,6 +33,8 @@ const LIB_NAME = {
   mgcards: 'MG风格卡库.json',
   shorts: '短片方法库.json',
   jsfx: 'JS动效库.json',
+  uid: 'UI与设计工具库.json',
+  creative: '创作工具库.json',
 };
 const LIB_LABEL = {
   styles: '风格库',
@@ -42,11 +44,13 @@ const LIB_LABEL = {
   mgcards: 'MG 风格卡库',
   shorts: '短片方法库',
   jsfx: 'JS 动效库',
+  uid: 'UI 与设计工具库',
+  creative: '创作工具库',
 };
 
 const libArg = (argv.find((a) => !a.startsWith('--')) || 'all').toLowerCase();
-if (!['styles', 'motions', 'lighting', 'prompts', 'mgcards', 'shorts', 'jsfx', 'all'].includes(libArg)) {
-  console.error(`未知库名：${libArg}（可用：styles / motions / lighting / prompts / mgcards / shorts / jsfx / all）`);
+if (!['styles', 'motions', 'lighting', 'prompts', 'mgcards', 'shorts', 'jsfx', 'uid', 'creative', 'all'].includes(libArg)) {
+  console.error(`未知库名：${libArg}（可用：styles / motions / lighting / prompts / mgcards / shorts / jsfx / uid / creative / all）`);
   process.exit(1);
 }
 const libs = libArg === 'all' ? Object.keys(LIB_NAME) : [libArg];

@@ -1,6 +1,6 @@
 // 素材风格图鉴 · 零依赖服务
 //
-// 只做一件事：把八个参考库与它们的参考图，以网页形式提供出来。
+// 只做一件事：把十个参考库与它们的参考图，以网页形式提供出来。
 // 不引入任何第三方依赖，Node ≥ 18 即可运行。
 //
 //   node server/server.mjs            默认 127.0.0.1:5178
@@ -30,6 +30,8 @@ const LIBS = {
   mgcards: path.join(DATA, 'MG风格卡库.json'),
   shorts: path.join(DATA, '短片方法库.json'),
   jsfx: path.join(DATA, 'JS动效库.json'),
+  uid: path.join(DATA, 'UI与设计工具库.json'),
+  creative: path.join(DATA, '创作工具库.json'),
 };
 
 const MIME = {

@@ -55,6 +55,20 @@ try {
 } catch {
   console.warn('  ! 未找到 JS动效库.json，图鉴将不生成「JS 动效库」页签');
 }
+// UI 与设计工具库：17 个 UI / 设计 / 创作工具上游，可缺省
+let uid = null;
+try {
+  uid = readJson(path.join(IDX, 'UI与设计工具库.json'));
+} catch {
+  console.warn('  ! 未找到 UI与设计工具库.json，图鉴将不生成「UI 与设计工具库」页签');
+}
+// 创作工具库：9 个创作工具上游（视频色彩 / 动效 / 三维 / 声音 / 设计绘画）
+let creative = null;
+try {
+  creative = readJson(path.join(IDX, '创作工具库.json'));
+} catch {
+  console.warn('  ! 未找到 创作工具库.json，图鉴将不生成「创作工具库」页签');
+}
 
 const DATA = {
   generatedAt: styles.generatedAt,
@@ -76,6 +90,12 @@ if (shorts) {
 }
 if (jsfx) {
   DATA.jsfx = { name: jsfx.name, counts: jsfx.counts, categories: jsfx.categories, items: jsfx.items };
+}
+if (uid) {
+  DATA.uid = { name: uid.name, counts: uid.counts, categories: uid.categories, items: uid.items };
+}
+if (creative) {
+  DATA.creative = { name: creative.name, counts: creative.counts, categories: creative.categories, items: creative.items };
 }
 
 // 内联 JSON 的安全转义：避免 </script> 与 HTML 注释序列
@@ -231,6 +251,8 @@ main{max-width:1680px;margin:0 auto;padding:0 22px 60px}
       ${mgcards ? '<button data-tab="mgcards">MG 风格卡库<span class="n" id="n-mgcards"></span></button>' : ''}
       ${shorts ? '<button data-tab="shorts">短片方法库<span class="n" id="n-shorts"></span></button>' : ''}
       ${jsfx ? '<button data-tab="jsfx">JS 动效库<span class="n" id="n-jsfx"></span></button>' : ''}
+      ${uid ? '<button data-tab="uid">UI 与设计工具库<span class="n" id="n-uid"></span></button>' : ''}
+      ${creative ? '<button data-tab="creative">创作工具库<span class="n" id="n-creative"></span></button>' : ''}
     </div>
     <div class="search">
       <span class="icon">⌕</span>
@@ -283,7 +305,7 @@ let cat = '';
 let q = '';
 let shown = PAGE;
 const SRC_ZH = { local:'本地', atlas:'atlas', 'motion-prompt':'motion-prompt', web:'网络', 'awesome-opus5-5-videos':'awesome-opus5-5', 'shiwu-huajing':'十五画境', 'claude-animated-shorts':'Claude 动画短片', 'js-anim-libraries':'JS 动效库' };
-const CAT_KEY = { styles:'category', motions:'packName', lighting:'category', vibe:'category', prompts:'category', mgcards:'category', shorts:'category', jsfx:'category' };
+const CAT_KEY = { styles:'category', motions:'packName', lighting:'category', vibe:'category', prompts:'category', mgcards:'category', shorts:'category', jsfx:'category', uid:'category', creative:'category' };
 
 document.getElementById('stamp').textContent = '生成于 ' + new Date(DATA.generatedAt).toLocaleString('zh-CN', { hour12:false });
 document.getElementById('n-styles').textContent = DATA.styles.items.length;
@@ -294,6 +316,8 @@ if (DATA.prompts) document.getElementById('n-prompts').textContent = DATA.prompt
 if (DATA.mgcards) document.getElementById('n-mgcards').textContent = DATA.mgcards.items.length;
 if (DATA.shorts) document.getElementById('n-shorts').textContent = DATA.shorts.items.length;
 if (DATA.jsfx) document.getElementById('n-jsfx').textContent = DATA.jsfx.items.length;
+if (DATA.uid) document.getElementById('n-uid').textContent = DATA.uid.items.length;
+if (DATA.creative) document.getElementById('n-creative').textContent = DATA.creative.items.length;
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list = () => DATA[tab].items;
@@ -337,6 +361,22 @@ function match(it){
     s += ' '+(it.oneLiner||'')+' '+(it.fit||'')+' '+(it.unfit||'')+' '+(it.topic||'')
       +' '+(it.frame||'')+' '+(it.energy||'')+' '+(it.personality||'')+' '+(it.difficulty||'')
       +' '+(it.install||'')+' '+(it.libVersion||'')+' '+(it.card||'')
+      +' '+((it.api||[]).join(' '))
+      +' '+((it.measured||[]).map(m=>(m[0]||'')+' '+(m[1]||'')).join(' '));
+  }
+  // UI 与设计工具库：核心能力、关键参数、引入方式与正文也要能搜到
+  if(tab==='uid'){
+    s += ' '+(it.oneLiner||'')+' '+(it.fit||'')+' '+(it.unfit||'')+' '+(it.topic||'')
+      +' '+(it.frame||'')+' '+(it.energy||'')+' '+(it.personality||'')+' '+(it.difficulty||'')
+      +' '+(it.install||'')+' '+(it.libVersion||'')+' '+(it.license||'')+' '+(it.card||'')
+      +' '+((it.api||[]).join(' '))
+      +' '+((it.measured||[]).map(m=>(m[0]||'')+' '+(m[1]||'')).join(' '));
+  }
+  // 创作工具库：核心能力、关键参数、引入方式与正文也要能搜到
+  if(tab==='creative'){
+    s += ' '+(it.oneLiner||'')+' '+(it.fit||'')+' '+(it.unfit||'')+' '+(it.topic||'')
+      +' '+(it.frame||'')+' '+(it.energy||'')+' '+(it.personality||'')+' '+(it.difficulty||'')
+      +' '+(it.install||'')+' '+(it.libVersion||'')+' '+(it.license||'')+' '+(it.card||'')
       +' '+((it.api||[]).join(' '))
       +' '+((it.measured||[]).map(m=>(m[0]||'')+' '+(m[1]||'')).join(' '));
   }
@@ -396,6 +436,12 @@ function render(){
   } else if(tab==='jsfx'){
     document.getElementById('srcInfo').textContent = '上游 ' + (DATA.jsfx.items.length) + ' 个 JS / TS 动效与图形库 · MIT 等开源许可逐条标注';
     document.getElementById('cntInfo').textContent = '（每条含核心 API 速查、关键参数、引入方式与最小示例；参考图为自产速查卡）';
+  } else if(tab==='uid'){
+    document.getElementById('srcInfo').textContent = '上游 ' + (DATA.uid.items.length) + ' 个 UI / 设计 / 创作工具上游 · 许可逐条标注';
+    document.getElementById('cntInfo').textContent = '（每条含核心能力、关键参数、引入方式与最小示例；参考图为自产速查卡）';
+  } else if(tab==='creative'){
+    document.getElementById('srcInfo').textContent = '上游 ' + (DATA.creative.items.length) + ' 个创作工具上游 · GPL 系源码不随包';
+    document.getElementById('cntInfo').textContent = '（每条含核心能力、关键参数、引入方式与最小示例；参考图为自产速查卡）';
   } else {
     document.getElementById('cntInfo').textContent = tab==='motions' ? '（含白模版条目 '+list().filter(x=>x.whitened).length+' 条）' : '';
   }
@@ -481,6 +527,8 @@ function openDrawer(it){
     mgcards: 'MG 制作卡提示词 · 画面 / 配色 / 动法 / 光影',
     shorts: '短片制作提示词 · 画面 / 配色 / 动法 / 光影',
     jsfx: '使用指令 · 怎么把这个库接进你的项目',
+    uid: '使用指令 · 怎么把这个工具接进你的设计流程',
+    creative: '使用指令 · 怎么把这件工具接进你的制作流程',
   };
   html += pre(PROMPT_HEAD[tab] || '提示词', it.prompt);
 
@@ -653,6 +701,89 @@ function openDrawer(it){
       + '</div>';
   }
 
+  if(tab==='creative'){
+    html += kv([
+      ['编号', it.cardNo ? 'No.' + it.cardNo : null],
+      ['分类', it.category],
+      ['一句话', it.oneLiner],
+      ['版本', it.libVersion],
+      ['许可', it.license],
+      ['适合', it.fit],
+      ['不适合', it.unfit],
+      ['主题', it.topic],
+      ['画幅', it.frame],
+      ['能量', it.energy],
+      ['气质', it.personality],
+      ['难度', it.difficulty],
+      ['引入', it.install],
+      ['上游路径', it.cardPath],
+      ['场景标签', (it.tags||[]).join(' · ')],
+    ]);
+    if(it.api && it.api.length){
+      html += '<div class="sec"><h3>核心能力</h3><div class="pre"><span class="lb">回上游源码核过的名称与参数</span>\\n\\n'
+        + it.api.map(a=>'· '+esc(a)).join('\\n') + '</div></div>';
+    }
+    if(it.measured && it.measured.length){
+      html += '<div class="sec"><h3>关键参数</h3><table class="mt">'
+        + it.measured.map(m=>'<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1])+'</td></tr>').join('')
+        + '</table></div>';
+    }
+    if(it.code && it.code.js){
+      html += '<div class="sec"><h3>最小示例</h3><div class="pre"><span class="lb">可直接复制</span>\\n\\n'+esc(it.code.js)+'</div></div>';
+    }
+    if(it.sourceUrl){
+      html += '<div class="sec"><h3>上游仓库</h3><div class="links"><a href="'+esc(it.sourceUrl)+'" target="_blank" rel="noopener">'+esc(it.sourceUrl)+'</a></div></div>';
+    }
+    html += '<div class="credit"><b>出处与授权</b>：'+esc(it.credit||'')+'（'+esc(it.license||'')+'）。'
+      + '参考图为<b>本库自产速查卡</b>（要点与参数回上游源码核过），随包分发。'
+      + (it.sourceShipped
+        ? '上游源码随包放在 <code>tools/库源/创作工具库/</code>，许可原文一并保留。'
+        : '⚠ 本条上游是 <b>GPL 系 copyleft</b>，源码<b>不随包分发</b>，需要请到上游取并遵守该许可。')
+      + '</div>';
+  }
+
+  if(tab==='uid'){
+    html += kv([
+      ['编号', it.cardNo ? 'No.' + it.cardNo : null],
+      ['分类', it.category],
+      ['一句话', it.oneLiner],
+      ['版本', it.libVersion],
+      ['许可', it.license],
+      ['适合', it.fit],
+      ['不适合', it.unfit],
+      ['主题', it.topic],
+      ['画幅', it.frame],
+      ['能量', it.energy],
+      ['气质', it.personality],
+      ['难度', it.difficulty],
+      ['引入', it.install],
+      ['上游路径', it.cardPath],
+      ['场景标签', (it.tags||[]).join(' · ')],
+    ]);
+    if(it.api && it.api.length){
+      html += '<div class="sec"><h3>核心能力</h3><div class="pre"><span class="lb">回上游源码核过的名称与参数</span>\\n\\n'
+        + it.api.map(a=>'· '+esc(a)).join('\\n') + '</div></div>';
+    }
+    if(it.measured && it.measured.length){
+      html += '<div class="sec"><h3>关键参数</h3><table class="mt">'
+        + it.measured.map(m=>'<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1])+'</td></tr>').join('')
+        + '</table></div>';
+    }
+    if(it.code && it.code.js){
+      html += '<div class="sec"><h3>最小示例</h3><div class="pre"><span class="lb">可直接复制</span>\\n\\n'+esc(it.code.js)+'</div></div>';
+    }
+    if(it.sourceUrl){
+      html += '<div class="sec"><h3>上游仓库</h3><div class="links"><a href="'+esc(it.sourceUrl)+'" target="_blank" rel="noopener">'+esc(it.sourceUrl)+'</a></div></div>';
+    }
+    html += '<div class="credit"><b>出处与授权</b>：'+esc(it.credit||'')+'（'+esc(it.license||'')+'）。'
+      + '参考图为<b>本库自产速查卡</b>（要点与参数回上游源码核过），随包分发；'
+      + '上游 README 里的演示截图与素材属第三方，<b>不随本仓库再分发</b>。'
+      + (it.sourceShipped
+        ? '上游源码随包放在 <code>tools/库源/UI与设计工具库/</code>，许可原文一并保留。'
+        : '⚠ 本条上游<b>不是开源许可</b>，源码<b>不随包分发</b>，需要请到上游取并遵守其条款。')
+      + '</div>';
+  }
+
   if(it.whitened){
     html += '<div class="sec"><h3>白模版 · 去风格化</h3><div class="pre"><span class="lb">'+
       esc(it.whitened.rules)+'</span>\\n\\n'+esc(it.whitened.prompt)+'</div></div>';
@@ -725,6 +856,22 @@ function openDrawer(it){
     acts.push(['copy','复制完整方法卡', full]);
     if(it.code && it.code.js) acts.push(['copy','复制最小示例', it.code.js]);
     if(it.api && it.api.length) acts.push(['copy','复制核心 API 清单', it.api.join('\\n')]);
+  }
+  if(tab==='creative'){
+    acts.push(['copy','复制使用指令', it.prompt]);
+    const full = (it.card||'') + '\\n\\n---\\n出处：' + (it.credit||'') + '（' + (it.license||'') + '）'
+      + '\\n上游仓库：' + (it.sourceUrl||'');
+    acts.push(['copy','复制完整方法卡', full]);
+    if(it.code && it.code.js) acts.push(['copy','复制最小示例', it.code.js]);
+    if(it.api && it.api.length) acts.push(['copy','复制核心能力清单', it.api.join('\\n')]);
+  }
+  if(tab==='uid'){
+    acts.push(['copy','复制使用指令', it.prompt]);
+    const full = (it.card||'') + '\\n\\n---\\n出处：' + (it.credit||'') + '（' + (it.license||'') + '）'
+      + '\\n上游仓库：' + (it.sourceUrl||'');
+    acts.push(['copy','复制完整方法卡', full]);
+    if(it.code && it.code.js) acts.push(['copy','复制最小示例', it.code.js]);
+    if(it.api && it.api.length) acts.push(['copy','复制核心能力清单', it.api.join('\\n')]);
   }
   html += '<div class="dacts">' + acts.map((a,i)=>'<button class="btn '+(i===0?'pri':'')+'" data-act="'+i+'">'+esc(a[1])+'</button>').join('') + '</div>';
 
@@ -817,7 +964,9 @@ console.log(`体积 ${size} MB；风格 ${DATA.styles.items.length} / 动效 ${D
   + (DATA.prompts ? ` / Opus 提示词 ${DATA.prompts.items.length}` : '')
   + (DATA.mgcards ? ` / MG 风格卡 ${DATA.mgcards.items.length}` : '')
   + (DATA.shorts ? ` / 短片方法 ${DATA.shorts.items.length}` : '')
-  + (DATA.jsfx ? ` / JS 动效 ${DATA.jsfx.items.length}` : ''));
+  + (DATA.jsfx ? ` / JS 动效 ${DATA.jsfx.items.length}` : '')
+  + (DATA.uid ? ` / UI 与设计 ${DATA.uid.items.length}` : '')
+  + (DATA.creative ? ` / 创作工具 ${DATA.creative.items.length}` : ''));
 
 // 自检：抽出内联 <script> 做语法检查，防止模板字符串吃掉转义导致运行时报错
 const m = html.match(/<script>([\s\S]*?)<\/script>/);
