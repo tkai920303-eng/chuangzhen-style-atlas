@@ -264,6 +264,9 @@ main{max-width:var(--maxw);margin:0 auto;padding:0 24px 72px}
 .card:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
 .thumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--panel2),var(--panel3));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s var(--ease)}
+/* 竖版能力卡 / 速查卡：默认居中裁切会只截到卡片中段（看不见编号与名称），
+   改成从顶部裁 —— 卡片最上方的编号、名称、许可徽标才是识别信息。 */
+.thumb img.top{object-position:top}
 .card:hover .thumb img{transform:scale(1.03)}
 .thumb .ph{color:var(--faint);font-size:11.5px;font-family:var(--mono);text-align:center;padding:12px;line-height:1.7}
 .thumb .tag{position:absolute;top:9px;left:9px;background:var(--tag-bg);border:1px solid var(--line2);border-radius:6px;padding:2px 8px;font-size:10.5px;color:var(--tag-ink);backdrop-filter:blur(6px)}
@@ -559,7 +562,10 @@ function thumb(it){
   const isRemote = /^https?:/.test(r);
   const src = isRemote ? r : imgUrl(r);
   const srcText = tab === 'prompts' ? (it.category || '') : (it.category||it.packName||'');
-  return '<div class="thumb"><img loading="lazy" src="'+esc(src)+'" alt="'+esc(it.name)+'" onerror="onImgErr(this)"><span class="tag">'+esc(tagText)+'</span><span class="src">'+esc(srcText)+'</span></div>';
+  // 这四个库的参考图是竖版能力卡 / 速查卡，从顶部裁才看得见编号与名称
+  const CARD_TABS = ['jsfx','uid','creative','openmotion'];
+  const topCls = CARD_TABS.includes(tab) ? ' class="top"' : '';
+  return '<div class="thumb"><img loading="lazy"'+topCls+' src="'+esc(src)+'" alt="'+esc(it.name)+'" onerror="onImgErr(this)"><span class="tag">'+esc(tagText)+'</span><span class="src">'+esc(srcText)+'</span></div>';
 }
 
 function render(){
