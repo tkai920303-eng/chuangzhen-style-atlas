@@ -15,7 +15,7 @@
 | 本页中文说明（可借鉴的方法、何时引用、不要照搬的部分） | **随包分发**（本项目自撰） |
 | 上游代码与文档（根目录与子技能 `SKILL.md`、STYLES / LAYOUTS / COLORS、画廊与脚本） | **不随包分发**——欢迎使用、修改和商业化，但许可要求：衍生或二次开发须保留作者 yang0 与原仓库地址 https://github.com/yang0/handraw-style；需要原文请到上游取，并保留 `LICENSE` 与 Copyright 行 |
 | 风格参考图、拼图大表、画廊页面 | **不随包分发** |
-| 三库条目与参考图 | **不改**（风格 567 / 动效 385 / 光影 141 等条数维持原数） |
+| 三库条目与参考图 | **不改**（风格 567 / 动效 409 / 光影 141 等条数维持原数） |
 
 同名或相近的仓库还有不少拷贝、翻译和周边工具，例如 `yang0/dsh-handraw-style`（图像工作台插件）、`yang0/handraw-client`（桌面客户端）、`lacemou/handraw-style-router`（按主题筛五个风格候选）、`jzlosman/handraw-style-english`（非官方英译）。本说明只针对 `yang0/handraw-style` 这一份原仓库。
 

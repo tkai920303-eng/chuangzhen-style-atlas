@@ -18,7 +18,7 @@ console.log('=== 1. 产出文件 ===');
 console.log(`  布局：${P.layout}（根目录 ${P.root}）`);
 const files = [
   ['风格库.json', 567],
-  ['动效库.json', 385],
+  ['动效库.json', 409],
   ['光影库.json', 141],
   ['MG风格卡库.json', 16],
 ];
@@ -47,8 +47,8 @@ check('本地风格条目都有 sourcePath', S.filter((x) => x.source === 'local
 console.log('\n=== 3. 动效库 + 白模化 ===');
 const M = docs['动效库.json'].items;
 const mp = M.filter((x) => x.source === 'motion-prompt');
-check('motion-prompt 240 条', mp.length === 240);
-check('240 条全部有白模版', mp.every((x) => x.whitened && x.whitened.prompt && x.whitened.prompt.length > 100));
+check('motion-prompt 264 条', mp.length === 264);
+check('264 条全部有白模版', mp.every((x) => x.whitened && x.whitened.prompt && x.whitened.prompt.length > 100));
 check('白模版含中性灰白 #e8e8e8', mp.every((x) => x.whitened.prompt.includes('#e8e8e8')));
 check('白模版含 6 个可替换槽位', mp.every((x) => x.whitened.slots.length === 6));
 check('白模版规格已去色', mp.every((x) => x.whitened.spec.every((l) => !/\b(coral|blue|yellow|mint)\b/i.test(l))));
@@ -95,7 +95,7 @@ check(
   dirs['风格参考图'] === expectStyleImgs,
   `${dirs['风格参考图']}`
 );
-check('动效预览图 436 个（216 条 × 海报+动图，再加工程实拍 2 条）', dirs['动效预览图'] === 436, `${dirs['动效预览图']}`);
+check('动效预览图 484 个（240 条 × 海报+动图，再加工程实拍 2 条）', dirs['动效预览图'] === 484, `${dirs['动效预览图']}`);
 check('动效参考图 147 个', dirs['动效参考图'] === 147, `${dirs['动效参考图']}`);
 check('光影参考图 64 个', dirs['光影参考图'] === 64, `${dirs['光影参考图']}`);
 let palCount = 0;
@@ -119,7 +119,7 @@ check(
   S.every(hasImg),
   sStrip ? `${S.length - sStrip} 条有图 + ${sStrip} 条版权保留已剔除` : `${S.length} 条`
 );
-check('动效库 385 条全部有图', M.every((x) => (x.refs || []).length > 0));
+check('动效库 409 条全部有图', M.every((x) => (x.refs || []).length > 0));
 check(
   '光影库 141 条全部有图（版权保留条目除外）',
   L.every(hasImg),
@@ -128,7 +128,7 @@ check(
     return n ? `${L.length - n} 条有图 + ${n} 条版权保留已剔除` : `${L.length} 条`;
   })()
 );
-check('动效库 218 条带循环动图', M.filter((x) => x.preview).length === 218, `${M.filter((x) => x.preview).length}`);
+check('动效库 242 条带循环动图', M.filter((x) => x.preview).length === 242, `${M.filter((x) => x.preview).length}`);
 
 console.log('\n=== 6. Vibe 画法库 ===');
 const vibePath = path.join(P.data, 'Vibe画法库.json');

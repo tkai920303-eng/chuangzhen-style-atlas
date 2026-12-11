@@ -27,7 +27,7 @@
 | [Atlas of Visual Effects](https://atlas.letz.ai) | 504 条特效条目的**主参考图**（`assets/风格参考图/风格图鉴_<slug>.webp`） | **逐条不同**，判读结果见 [`docs/图源署名.md`](docs/图源署名.md) | 主图落盘随仓库分发；条目的 `credit` / `imageLicense` / `imageRedistributable` 字段保留权利声明 |
 | 同上 | 504 条特效的 **LetzAI 效果指令原文**（`data/风格库.json` 的 `letzaiPrompt`） | Atlas 未公开发布提示词授权条款；其 SKILL.md 允许「原样保留提示词、改写版另行说明」 | `letzaiPrompt` 为**原文**，`prompt` 为本项目的中文七段改写版，二者并存 |
 | 同上 | **历史例图**（`gallery[]`） | 逐张不同，见 `gallery[].license` 与 `gallery[].artist` | **未随仓库分发**；图鉴页面运行时从 `atlas.letz.ai` 远程读取，并在图下标出作者与授权 |
-| [motion-prompt](https://github.com/showheyohtaki/motion-prompt) | 240 条动效的提示词与元素代码、24 张画风卡 | **MIT** | 元素代码首行保留原作者授权注释；画风卡为作者原图 |
+| [motion-prompt](https://github.com/showheyohtaki/motion-prompt) | 264 条动效的提示词与元素代码、24 张画风卡 | **MIT** | 元素代码首行保留原作者授权注释；画风卡为作者原图 |
 | [XO3D Labs](https://labs.xo3d.co.uk/lighting-rig-library/) | 24 套布光方案的参数（光位、仰角、光比、色温） | 免费工具，页面注明 © XO3D Ltd | **未复制其图片**，仅使用参数并据此**自产**示意图 |
 | [Filmfarm](https://filmfarm.de/zh/key-light-2) | 光影术语、自然光、人物光位的文字描述 | 公开网页内容 | **未复制其图片**，仅使用文字参数并据此**自产**示意图 |
 | [LabNol](https://www.labnol.com/photography/portrait-lighting) | 人物光位的文字描述 | 公开网页内容 | 同上 |
@@ -378,7 +378,7 @@ Godot（`modules/` `core/` `scene/` `servers/`）、Penpot（`backend/` `common/
 - `assets/动效参考图/*.png` —— 本地工程动效与组件的规格卡（源码位置、参数、依赖、状态），**144 张**；另有 Sakuga VFX 孔版改编的逐帧表 **3 张**（由改编后的核心在本机逐步截得）
 - `assets/风格参考图/风格图鉴_画面设计沉淀_*.jpg` —— 《画面设计沉淀》条目的自绘风格示意图，**15 张**
 - `assets/光影参考图/光影示意_*.png` 与 `assets/动效参考图/动效规格卡_vd-*.png` —— 《画面设计沉淀》条目的自绘示意图，**25 张（光影 11 + 动效 14）**
-- `assets/动效预览图/动效预览_<pack>_<slug>.{webp,png}` —— 由 motion-prompt 的 MIT 元素代码**在本机渲染**得到（Canvas 绘制函数原样执行，未改动作者内容），**216 条**
+- `assets/动效预览图/动效预览_<pack>_<slug>.{webp,png}` —— 由 motion-prompt 的 MIT 元素代码**在本机渲染**得到（Canvas 绘制函数原样执行，未改动作者内容），**240 条**
 - `assets/动效预览图/动效预览_FX-KIT-PARTICLES-001.*`、`动效预览_FX-ML-SHUTTER-001.*` —— 作者自有工程的渲染实拍，**2 条**
 - `assets/短片参考图/短片规格卡_*.png` —— 短片方法库的**自产规格卡**（分项实测数值 + 配色 token + 制作要点，无任何第三方画面），**12 张**
 - `assets/JS动效参考图/速查卡_*.png` —— JS 动效库的**自产速查卡**（API 名称与数值回上游源码核过，无任何第三方画面），**15 张**

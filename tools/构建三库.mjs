@@ -260,7 +260,11 @@ const mpCat = readJson(path.join(CACHE, 'motion-catalog.json'), { elements: [], 
 const mpByPack = {};
 for (const el of mpCat.elements) (mpByPack[el.pack] = mpByPack[el.pack] || []).push(el);
 const packZh = {};
-for (const p of mpCat.packs) packZh[p.pack] = { title: p.title?.['zh-Hans'] || p.title?.en || p.pack, cats: p.categories };
+const packScalable = {};
+for (const p of mpCat.packs) {
+  packZh[p.pack] = { title: p.title?.['zh-Hans'] || p.title?.en || p.pack, cats: p.categories };
+  packScalable[p.pack] = p.scalable === true;
+}
 
 // 画风参考图：作者公开的 packs/artstyle/img/style-NN.webp（MIT）
 const ART_MAP = readJson(path.join(CACHE, '画风图映射.json'), []);
@@ -463,7 +467,7 @@ for (const el of mpCat.elements) {
     amplitude: amplitudeLines.join(' '),
     spec: specLines,
     specWhiten: wSpec,
-    canvas: { width: el.width, height: el.height, cycle: el.cycle, scalable: el.pack === 'ui' || el.pack === 'lp' || el.pack === 'lp2' || el.pack === 'photo' || el.pack === 'artstyle' || el.pack === 'diagram' },
+    canvas: { width: el.width, height: el.height, cycle: el.cycle, scalable: packScalable[el.pack] === true },
     tags: el.tags || [],
     prompt: [
       `【动效】${el.meaning?.['zh-Hans'] || el.meaning?.en || ''}`,
