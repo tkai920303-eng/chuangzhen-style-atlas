@@ -1063,11 +1063,13 @@ function openDrawer(it){
     if(it.api && it.api.length) acts.push(['copy','复制核心能力清单', it.api.join('\\n')]);
   }
   if(tab==='openmotion'){
-    acts.push(['copy','复制使用指令', it.prompt]);
+    // 「不收」档只留事实字段，没有提示词与能力卡正文 —— 不给「复制使用指令 / 复制完整能力卡」
+    // 这两个按钮，免得复制出空内容；许可判定是事实，留着。
+    if(it.prompt) acts.push(['copy','复制使用指令', it.prompt]);
     const full = (it.card||'') + '\\n\\n---\\n出处：' + (it.credit||'') + '（' + (it.license||'') + '）'
       + '\\n许可档位：' + (it.licenseTier||'') + '｜' + (it.sourcePolicy||'')
       + '\\n上游仓库：' + (it.sourceUrl||'');
-    acts.push(['copy','复制完整能力卡', full]);
+    if(it.card) acts.push(['copy','复制完整能力卡', full]);
     if(it.install) acts.push(['copy','复制引入命令', it.install]);
     if(it.licenseNote) acts.push(['copy','复制许可判定', it.licenseNote]);
   }
