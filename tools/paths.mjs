@@ -85,6 +85,10 @@ export const IMG_UID = 'UI与设计参考图';
 // 注：Blender / Audacity / VCV Rack / Vital / Krita 为 GPL 系，源码不随包
 //（copyleft 的源码并进 MIT 授权的公开仓库会有许可污染风险）
 export const IMG_CREATIVE = '创作工具参考图';
+// 开源动效库参考图：自产能力卡，来自 139 个全球开源动效与 Agent Skill 上游
+// 注：本轮只收条目不收上游源码（许可分三档，见 条目 licenseTier 字段），
+// 能力卡不含任何第三方像素，随包分发
+export const IMG_OPENMOTION = '开源动效参考图';
 // 界面截图：图鉴页面的实拍图，用于 README 配图与仓库封面图（自产内容）
 export const IMG_SCREENSHOT = '界面截图';
 // 注：vibe 的样片图在本地库是 02_素材\图片库\知识短片参考图\，但**不随开源包分发**

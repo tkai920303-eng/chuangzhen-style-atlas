@@ -567,6 +567,43 @@ if (crtExists) {
   check('库源内无二进制素材（只收文本代码与文档）', binC === 0, binC ? `${binC} 个：${binSampleC.join(' ')}` : '');
 }
 
+console.log('\n=== 12-B. 开源动效库 ===');
+const omPath = path.join(P.data, '开源动效库.json');
+const omExists = fs.existsSync(omPath);
+check('data/开源动效库.json', omExists, omExists ? `${(fs.statSync(omPath).size / 1024).toFixed(1)} KB` : '缺失');
+if (omExists) {
+  const odoc = JSON.parse(fs.readFileSync(omPath, 'utf8').replace(/^\uFEFF/, ''));
+  const O = odoc.items || [];
+  check('开源动效库 139 条', O.length === 139, `${O.length} 条`);
+  check('id 唯一', new Set(O.map((x) => x.id)).size === O.length);
+  check(
+    '四个赛道齐备（AI / Skill · Web / React · 3D / WebGPU / Shader · 2D 矢量 / Manim）',
+    new Set(O.map((x) => x.category)).size === 4,
+    [...new Set(O.map((x) => x.category))].join(' / ')
+  );
+  check('每条都有上游仓库、许可、档位与署名', O.every((x) => x.sourceUrl && x.license && x.licenseTier && x.credit));
+  check('每条都标了许可判定依据（站点口径 + 上游实测）', O.every((x) => x.licenseNote && x.licenseNote.includes('站点口径：') && x.licenseNote.includes('上游实测：')));
+  check('每条都有核验依据出处', O.every((x) => x.licenseEvidence && x.licenseEvidence.length > 4));
+  check('每条都挂着自产能力卡', O.every((x) => (x.refs || []).length === 1));
+  check('能力卡 139 张（自产）', (dirs['开源动效参考图'] || 0) === 139, `${dirs['开源动效参考图'] || 0} 张`);
+  const oRefs = O.flatMap((x) => x.refs || []);
+  check('能力卡引用全部存在', oRefs.every((f) => imgSet.has(f)), oRefs.filter((f) => !imgSet.has(f)).slice(0, 3).join(' '));
+  check('能力卡路径都在「开源动效参考图」目录下', oRefs.every((f) => f.startsWith('开源动效参考图/')), oRefs.find((f) => !f.startsWith('开源动效参考图/')) || '');
+  // 三档分档：宽松许可可收源码 / copyleft 与非 OSI 条款只收条目 / 素材归属不明不收
+  const tiers = { 可收源码: 0, 只收条目: 0, 不收: 0 };
+  for (const x of O) tiers[x.licenseTier] = (tiers[x.licenseTier] || 0) + 1;
+  check('许可分三档且条数自洽（可收源码 / 只收条目 / 不收）', Object.values(tiers).reduce((a, b) => a + b, 0) === O.length, JSON.stringify(tiers));
+  const PERMISSIVE_LIC = /^(MIT|Apache-2\.0|ISC|BSD(-\d-Clause)?|Zlib|CC0-1\.0|Unlicense|OFL-1\.1)$/;
+  check('可收源码档全部是宽松许可', O.filter((x) => x.licenseTier === '可收源码').every((x) => PERMISSIVE_LIC.test(x.license)), O.filter((x) => x.licenseTier === '可收源码').map((x) => x.license).filter((l) => !PERMISSIVE_LIC.test(l)).join(' '));
+  check('copyleft 与非 OSI 条款一律不归「可收源码」', O.filter((x) => /GPL|AGPL|LGPL|Commons|Prosperity|Hippocratic|Preview|Remotion|GSAP|Notice|UNLICENSED|FSL/i.test(x.license)).every((x) => x.licenseTier !== '可收源码'));
+  check('只收条目与不收档的条目都不随包分发源码', O.filter((x) => x.licenseTier !== '可收源码').every((x) => x.sourceShipped === false));
+  check('本轮没有任何上游源码随包分发', O.every((x) => x.sourceShipped === false), `${O.filter((x) => x.sourceShipped !== false).length} 条`);
+  check('没有编造 API 清单（本轮未逐仓核验 API）', O.every((x) => Array.isArray(x.api) && x.api.length === 0));
+  check('每条都有引入命令或明确的空值', O.every((x) => x.install === '' || typeof x.install === 'string'));
+  check('每条都标了来源站点（视频之王）', O.every((x) => (x.source || '').includes('视频之王')), O.find((x) => !(x.source || '').includes('视频之王'))?.name || '');
+  check('能力卡为自产且可再分发', O.every((x) => x.imageRedistributable === true && /自产/.test(x.imageLicense || '')));
+}
+
 console.log('\n=== 13. file:// 离线打开的相对路径 ===');
 const htmlDir = path.dirname(htmlP);
 const rel = path.resolve(htmlDir, path.relative(path.dirname(htmlP), P.assets));
@@ -582,6 +619,7 @@ check('内联了短片方法库', html.includes('"shorts"') && html.includes('�
 check('内联了 JS 动效库', html.includes('"jsfx"') && html.includes('JS 动效库'));
 check('内联了 UI 与设计工具库', html.includes('"uid"') && html.includes('UI 与设计工具库'));
 check('内联了创作工具库', html.includes('"creative"') && html.includes('创作工具库'));
+check('内联了开源动效库', html.includes('"openmotion"') && html.includes('开源动效库'));
 check('无外部脚本引用', !/<script[^>]+src=/.test(html));
 const extTags = [...html.matchAll(/<(script|link)\b[^>]*\b(?:src|href)=["']([^"']+)["']/gi)]
   .map((x) => x[2]).filter((t) => /^https?:/i.test(t));

@@ -5,46 +5,74 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>素材风格图鉴</title>
 <style>
-:root{--bg:#0e1014;--panel:#161a21;--line:#252b35;--fg:#e8eaed;--fg2:#a9b0bb;--fg3:#6f7783;--accent:#4fd1c5}
+/* 令牌与图鉴页同一套：bg / panel / line / ink / acc / r-* / ease。
+   亮色为默认（这是给别人看的门面页，不是要长时间盯图的工作台）。 */
+:root{
+  --bg:#f7f7f8; --panel:#ffffff; --panel2:#f3f4f6;
+  --line:rgba(11,13,18,.10); --line2:rgba(11,13,18,.16);
+  --ink:#0b0d12; --ink2:#3d4250; --mut:#6b7180; --faint:#9aa0ab;
+  --acc:#4f46e5; --acc2:#7c3aed; --link:#2563eb;
+  --acc-soft:rgba(79,70,229,.10);
+  --r-ctl:8px; --r-blk:12px; --r-pane:16px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --shadow:0 1px 2px rgba(11,13,18,.04);
+  --shadow-lg:0 1px 2px rgba(11,13,18,.04),0 12px 32px -12px rgba(11,13,18,.16);
+  --codebg:#f5f6f8; --termbg:#0f172a; --termink:#e2e8f0;
+  --font:"SF Pro Text",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --font-d:"SF Pro Display",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --num:"Space Grotesk","SF Pro Display",-apple-system,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --maxw:1080px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding:56px 24px 80px}
-h1{font-size:34px;margin:0 0 10px;letter-spacing:-.02em}
-.sub{color:var(--fg2);margin:0 0 34px;font-size:16px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:0 0 38px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
-.card .n{font-size:30px;font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}
-.card .t{color:var(--fg2);font-size:13.5px;margin-top:4px}
-.card .d{color:var(--fg3);font-size:12.5px;margin-top:8px;line-height:1.6}
-.cta{display:inline-block;background:var(--accent);color:#06231f;font-weight:650;text-decoration:none;padding:13px 26px;border-radius:9px;font-size:16px}
-.cta:hover{filter:brightness(1.08)}
-h2{font-size:17px;margin:40px 0 14px;color:var(--fg)}
-ul{margin:0;padding-left:20px;color:var(--fg2)}
-li{margin:7px 0}
-code{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:2px 7px;font-size:13px;color:var(--accent);font-family:ui-monospace,Consolas,monospace}
-pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;color:var(--fg2);font-size:13.5px;line-height:1.75}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 var(--font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:56px 24px 88px}
+.eyebrow{display:flex;align-items:center;gap:9px;font:600 11.5px/1 var(--font);letter-spacing:.15em;text-transform:uppercase;color:var(--mut)}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+h1{font:700 40px/1.16 var(--font-d);letter-spacing:-.024em;margin:18px 0 12px}
+.sub{color:var(--mut);margin:0 0 38px;font-size:16px;line-height:1.75;max-width:70ch}
+h2{font:700 20px/1.35 var(--font-d);letter-spacing:-.012em;margin:52px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:12px;margin:0 0 38px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-pane);padding:18px 20px;box-shadow:var(--shadow);transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--line2)}
+.card .n{font:700 30px/1.1 var(--num);color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.card .t{color:var(--ink);font-size:13.5px;font-weight:600;margin-top:6px}
+.card .d{color:var(--mut);font-size:12.5px;margin-top:6px;line-height:1.6}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;padding:13px 26px;border-radius:var(--r-ctl);font-size:15px;transition:filter .16s var(--ease),transform .16s var(--ease)}
+.cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);margin-left:10px}
+.cta.ghost:hover{color:var(--acc);border-color:var(--acc);filter:none}
+p{color:var(--ink2)}
+ul{margin:0;padding-left:20px;color:var(--ink2)}
+li{margin:9px 0}
+li b{color:var(--ink)}
+code{background:var(--codebg);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px;color:var(--acc);font-family:var(--mono)}
+pre{background:var(--termbg);color:var(--termink);border:1px solid var(--line);border-radius:var(--r-blk);padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.8}
 pre code{background:none;border:none;padding:0;color:inherit}
-footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--fg3);font-size:13px}
-a{color:var(--accent)}
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
+a{color:var(--link)}
+.note{background:var(--acc-soft);border:1px solid rgba(79,70,229,.20);border-radius:var(--r-blk);padding:14px 18px;color:var(--ink2);font-size:13.5px;line-height:1.7}
+.note b{color:var(--ink)}
+@media(max-width:700px){
+  .wrap{padding:36px 18px 60px}
+  h1{font-size:29px}
+  .sub{font-size:15px}
+  .cta.ghost{margin-left:0;margin-top:10px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>素材风格图鉴</h1>
-  <p class="sub">视觉风格 · 动效语言 · 光影布光 · 画法 · 提示词原文 · MG 风格卡 · 短片方法 —— 七个可直接复制使用的参考库，每条都带参考图与成品提示词。</p>
+  <div class="eyebrow"><span class="dot"></span>VIDEO KING ATLAS · 素材风格图鉴</div>
+  <h1>十一个可以直接抄作业的参考库</h1>
+  <p class="sub">视觉风格 · 动效语言 · 光影布光 · 知识短片画法 · 提示词原文 · MG 制作卡 · 短片方法 · JS 动效 · UI 与设计工具 · 创作工具 · 全球开源动效库 —— 每一条都带参考图或原文出处，每一条都能一键复制。</p>
 
   <div class="stats" id="stats"><div class="card"><div class="n">…</div><div class="t">加载中</div></div></div>
 
-  <p><a class="cta" href="/atlas">打开视觉参考图鉴 →</a></p>
-
-  <h2>我的作品</h2>
-  <p>这个仓库<strong>只提供参考库</strong>（风格 / 动效 / 光影 / Vibe 画法 / Opus 提示词 / MG 风格卡 / 短片方法）。你自己的作品库是另一回事——
-  用仓库自带的扫描器索引你自己的目录，两边互不干扰：</p>
-  <pre><code>npm run scan -- "D:/你的作品目录"   # 扫描并索引你自己的作品
-npm start                            # 然后打开 http://127.0.0.1:5178/myworks</code></pre>
-  <p>扫描结果写在仓库根目录的 <code>我的作品/</code> 里，该目录已在 <code>.gitignore</code> 中，
-  <strong>你的作品不会被提交进这个公开仓库</strong>。</p>
-  <p><a class="cta" href="/myworks">打开我的作品 →</a></p>
+  <p>
+    <a class="cta" href="/atlas">打开视觉参考图鉴 →</a>
+    <a class="cta ghost" href="/myworks">打开我的作品 →</a>
+  </p>
 
   <h2>这是什么</h2>
   <ul>
@@ -55,8 +83,23 @@ npm start                            # 然后打开 http://127.0.0.1:5178/mywork
     <li><b>Opus 提示词库</b>：703 条「用代码拍视频」的公开提示词原文，附作者与原帖链接。</li>
     <li><b>MG 风格卡库</b>：16 张 MG 制作卡 —— 1920×1080 版式坐标表、10 秒时间表、设计色板、技术路线、踩坑清单与样片源码。</li>
     <li><b>短片方法库</b>：12 条爆款旁白短片的做法 —— 脚本公式、画面质感、镜头动效、光影调色、声音工程，每条都带实测数值。</li>
-    <li>每个条目都能一键复制提示词；动效条目在详情里可以直接播放循环预览动图。</li>
+    <li><b>JS 动效库</b>：15 个 JS / TS 动效与图形库 —— 核心 API 速查、关键参数、引入方式与最小示例。</li>
+    <li><b>UI 与设计工具库</b>：18 个界面与设计工具上游 —— 核心能力、关键参数与最小示例。</li>
+    <li><b>创作工具库</b>：9 件创作工具 —— 3D / 声音 / 色彩 / 绘画 / 设计协作。</li>
+    <li><b>开源动效库</b>：139 个全球开源动效引擎与 Agent Skill —— <b>许可逐条回源核验</b>，并分好「可收源码 / 只收条目 / 不收」三档。</li>
   </ul>
+
+  <div class="note">
+    <b>四条规矩。</b>依据可复核（配色从图片里实解码、授权逐条判读、条数全部可数）｜不编造画面（没有渲染预览就给规格卡）｜
+    授权逐条说清（第三方图片一张一个授权，MIT 管不到它们）｜私人的永远不进来（你的作品、你的本机路径，一行都不会有）。
+  </div>
+
+  <h2>我的作品</h2>
+  <p>这个仓库<strong>只提供参考库</strong>。你自己的作品库是另一回事——用仓库自带的扫描器索引你自己的目录，两边互不干扰：</p>
+  <pre><code>npm run scan -- "D:/你的作品目录"   # 扫描并索引你自己的作品
+npm start                            # 然后打开 http://127.0.0.1:5178/myworks</code></pre>
+  <p>扫描结果写在仓库根目录的 <code>我的作品/</code> 里，该目录已在 <code>.gitignore</code> 中，
+  <strong>你的作品不会被提交进这个公开仓库</strong>。</p>
 
   <h2>本地运行</h2>
   <pre><code>npm install     # 运行时零依赖，仅预览渲染工具需要 playwright-core
@@ -72,6 +115,10 @@ GET /api/atlas/vibe              Vibe 画法库全量（?q= 搜索，?cat= 分�
 GET /api/atlas/prompts           Opus 提示词库全量（?q= 搜索，?cat= 分类）
 GET /api/atlas/mgcards           MG 风格卡库全量（?q= 搜索，?cat= 分类）
 GET /api/atlas/shorts            短片方法库全量（?q= 搜索，?cat= 分类）
+GET /api/atlas/jsfx              JS 动效库全量（?q= 搜索，?cat= 分类）
+GET /api/atlas/uid               UI 与设计工具库全量（?q= 搜索，?cat= 分类）
+GET /api/atlas/creative          创作工具库全量（?q= 搜索，?cat= 分类）
+GET /api/atlas/openmotion        开源动效库全量（?q= 搜索，?cat= 分类）
 GET /atlas-img/&lt;目录&gt;/&lt;文件&gt;   参考图</code></pre>
 
   <footer id="foot">素材风格图鉴 · 零第三方依赖的本地素材库</footer>
@@ -87,6 +134,10 @@ fetch('/api/atlas').then(r=>r.json()).then(d=>{
     ['prompts','Opus 提示词库','公开提示词原文，附作者与原帖'],
     ['mgcards','MG 风格卡库','MG 制作卡：版式坐标表 + 10 秒时间表 + 样片源码'],
     ['shorts','短片方法库','爆款旁白短片的做法：脚本公式 + 实测数值 + 完整工程'],
+    ['jsfx','JS 动效库','JS / TS 动效与图形库：核心 API + 关键参数'],
+    ['uid','UI 与设计工具库','界面与设计工具：核心能力 + 关键参数'],
+    ['creative','创作工具库','3D / 声音 / 色彩 / 绘画 / 设计协作工具'],
+    ['openmotion','开源动效库','139 个开源动效与 Agent Skill，许可逐条核验'],
   ];
   document.getElementById('stats').innerHTML=rows.map(([k,t,desc])=>{
     const lib=L[k]||{};const c=lib.counts||{};const n=c.total!==undefined?c.total:(c.items||0);

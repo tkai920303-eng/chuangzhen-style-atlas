@@ -35,6 +35,7 @@ const LIB_NAME = {
   jsfx: 'JS动效库.json',
   uid: 'UI与设计工具库.json',
   creative: '创作工具库.json',
+  openmotion: '开源动效库.json',
 };
 const LIB_LABEL = {
   styles: '风格库',
@@ -46,11 +47,12 @@ const LIB_LABEL = {
   jsfx: 'JS 动效库',
   uid: 'UI 与设计工具库',
   creative: '创作工具库',
+  openmotion: '开源动效库',
 };
 
 const libArg = (argv.find((a) => !a.startsWith('--')) || 'all').toLowerCase();
-if (!['styles', 'motions', 'lighting', 'prompts', 'mgcards', 'shorts', 'jsfx', 'uid', 'creative', 'all'].includes(libArg)) {
-  console.error(`未知库名：${libArg}（可用：styles / motions / lighting / prompts / mgcards / shorts / jsfx / uid / creative / all）`);
+if (!['styles', 'motions', 'lighting', 'prompts', 'mgcards', 'shorts', 'jsfx', 'uid', 'creative', 'openmotion', 'all'].includes(libArg)) {
+  console.error(`未知库名：${libArg}（可用：styles / motions / lighting / prompts / mgcards / shorts / jsfx / uid / creative / openmotion / all）`);
   process.exit(1);
 }
 const libs = libArg === 'all' ? Object.keys(LIB_NAME) : [libArg];
@@ -104,6 +106,8 @@ for (const lib of libs) {
         ...(x.measured || []).flatMap((m) => [m[0], m[1]]),
         // JS 动效库的结构化字段（核心 API、引入方式、版本）
         x.install, x.libVersion, x.cardPath,
+        // 开源动效库的结构化字段（许可、档位、判定依据、署名）
+        x.license, x.licenseTier, x.licenseNote, x.sourcePolicy, x.credit,
         ...(x.api || [])]
         .filter(Boolean)
         .join(' ')

@@ -44,7 +44,10 @@ function req(pathname) {
   return new Promise((resolve) => {
     let r;
     try {
-      r = http.request({ host: HOST, port: PORT, path: pathname, method: 'GET' }, (res) => {
+      // agent:false —— 每次请求用独立连接，不复用 keep-alive 套接字。
+      // Node 19 起全局 agent 默认开启 keep-alive，服务端 5 秒后关掉空闲套接字，
+      // 下一个请求落在刚被关掉的套接字上就会 "socket hang up"（假失败）。
+      r = http.request({ host: HOST, port: PORT, path: pathname, method: 'GET', agent: false }, (res) => {
         const chunks = [];
         res.on('data', (d) => chunks.push(d));
         res.on('end', () =>
@@ -88,7 +91,7 @@ const health = await req('/api/health');
 check('健康检查 ok', health.status === 200 && JSON.parse(health.body).ok === true);
 const api = await req('/api/atlas');
 const apiJson = JSON.parse(api.body);
-check('库概要十库齐全', api.status === 200 && ['styles', 'motions', 'lighting', 'vibe', 'prompts', 'mgcards', 'shorts', 'jsfx', 'uid', 'creative'].every((k) => apiJson.libs[k]));
+check('库概要十一库齐全', api.status === 200 && ['styles', 'motions', 'lighting', 'vibe', 'prompts', 'mgcards', 'shorts', 'jsfx', 'uid', 'creative', 'openmotion'].every((k) => apiJson.libs[k]));
 check('库概要含 Vibe 画法库', api.status === 200 && !!apiJson.libs.vibe);
 check('库概要含 Opus 提示词库', api.status === 200 && !!apiJson.libs.prompts);
 check('库概要含 MG 风格卡库', api.status === 200 && !!apiJson.libs.mgcards);
@@ -96,6 +99,7 @@ check('库概要含短片方法库', api.status === 200 && !!apiJson.libs.shorts
 check('库概要含 JS 动效库', api.status === 200 && !!apiJson.libs.jsfx);
 check('库概要含 UI 与设计工具库', api.status === 200 && !!apiJson.libs.uid);
 check('库概要含创作工具库', api.status === 200 && !!apiJson.libs.creative);
+check('库概要含开源动效库', api.status === 200 && !!apiJson.libs.openmotion);
 console.log(
   '  条目数：' +
     ['styles', 'motions', 'lighting', 'vibe', 'prompts', 'mgcards', 'shorts', 'jsfx', 'uid', 'creative'].map((k) => `${k}=${apiJson.libs[k]?.counts?.total ?? apiJson.libs[k]?.counts?.items ?? '?'}`).join('  ')
@@ -143,10 +147,17 @@ const uidJson = JSON.parse(uidAll.body);
 check('UI 与设计工具库可取', uidAll.status === 200 && uidJson.total === 18, `total=${uidJson.total}`);
 const uidQ = await req('/api/atlas/uid?q=' + encodeURIComponent('createScale'));
 check('UI 与设计工具库可按核心能力搜索', uidQ.status === 200 && JSON.parse(uidQ.body).total > 0, `total=${JSON.parse(uidQ.body).total}`);
+const omAll = await req('/api/atlas/openmotion');
+const omJson = JSON.parse(omAll.body);
+check('开源动效库可取', omAll.status === 200 && omJson.total === 139, `total=${omJson.total}`);
+const omQ = await req('/api/atlas/openmotion?q=' + encodeURIComponent('Remotion'));
+check('开源动效库可按许可与名称搜索', omQ.status === 200 && JSON.parse(omQ.body).total > 0, `total=${JSON.parse(omQ.body).total}`);
+const omTier = await req('/api/atlas/openmotion?q=' + encodeURIComponent('可收源码'));
+check('开源动效库可按许可档位搜索', omTier.status === 200 && JSON.parse(omTier.body).total > 0, `total=${JSON.parse(omTier.body).total}`);
 
 console.log('\n=== 3. 参考图 ===');
 // 注意：上游 vibe 的样片图未获再分发授权，不随包分发，因此这里没有「知识短片参考图」
-const imgDirs = ['风格参考图', '动效预览图', '动效参考图', '光影参考图', 'MG参考图', '短片参考图', 'JS动效参考图', 'UI与设计参考图', '创作工具参考图'];
+const imgDirs = ['风格参考图', '动效预览图', '动效参考图', '光影参考图', 'MG参考图', '短片参考图', 'JS动效参考图', 'UI与设计参考图', '创作工具参考图', '开源动效参考图'];
 for (const d of imgDirs) {
   const dir = path.join(PKG, 'assets', d);
   const f = fs.readdirSync(dir).find((x) => /\.(webp|png|jpg)$/i.test(x));

@@ -1,7 +1,7 @@
 {
   "name": "chuangzhen-style-atlas",
   "version": "1.0.0",
-  "description": "素材风格图鉴：风格 / 动效 / 光影 / Vibe 画法 / Opus 提示词 / MG 风格卡 / 短片方法七个可复制的参考库，每条都带参考图与成品提示词",
+  "description": "素材风格图鉴：风格 / 动效 / 光影 / Vibe 画法 / Opus 提示词 / MG 风格卡 / 短片方法 / JS 动效 / UI 与设计工具 / 创作工具 / 开源动效十一个可复制的参考库，每条都带参考图与成品提示词",
   "type": "module",
   "license": "MIT",
   "author": "tkai920303-eng",
@@ -13,7 +13,7 @@
   "bugs": {
     "url": "https://github.com/tkai920303-eng/chuangzhen-style-atlas/issues"
   },
-  "keywords": ["design-system", "style-guide", "motion", "lighting", "prompt", "atlas", "素材库", "风格库", "动效库", "光影库", "画法库", "提示词库", "风格卡"],
+  "keywords": ["design-system", "style-guide", "motion", "lighting", "prompt", "atlas", "素材库", "风格库", "动效库", "光影库", "画法库", "提示词库", "风格卡", "开源动效"],
   "engines": {
     "node": ">=18"
   },
@@ -30,6 +30,8 @@
     "render:lighting": "node tools/预览渲染/渲染光影示意图.mjs",
     "render:card": "node tools/预览渲染/渲染动效规格卡.mjs",
     "render:verify": "node tools/预览渲染/验证动图.mjs",
+    "render:openmotion": "node tools/预览渲染/渲染开源动效卡.mjs",
+    "verify:appearance": "node tools/预览渲染/验收图鉴外观.mjs",
     "strip:restricted": "node tools/剔除受限主图.mjs",
     "strip:restricted:dry": "node tools/剔除受限主图.mjs --dry-run",
     "search": "node tools/检索.mjs",

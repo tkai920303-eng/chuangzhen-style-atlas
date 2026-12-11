@@ -32,6 +32,7 @@ const LIBS = {
   jsfx: path.join(DATA, 'JS动效库.json'),
   uid: path.join(DATA, 'UI与设计工具库.json'),
   creative: path.join(DATA, '创作工具库.json'),
+  openmotion: path.join(DATA, '开源动效库.json'),
 };
 
 const MIME = {
@@ -173,6 +174,8 @@ const EXTRA_SEARCH_FIELDS = [
   'energy', 'personality', 'frame', 'card', 'paletteDesc',
   // JS 动效库独有：核心 API 名单、引入方式、版本号
   'install', 'libVersion', 'cardPath',
+  // 开源动效库独有：许可、档位、判定依据、署名 —— 搜「可收源码」「GPL」要能命中
+  'license', 'licenseTier', 'licenseNote', 'sourcePolicy', 'credit',
 ];
 // 短片方法库的实测数值是 [指标名, 实测值] 的二元组数组，
 // 直接 join 进检索串，让「墨线 3.09」「3.5-4.1 词/秒」这类实测数字能被搜到。

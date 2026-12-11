@@ -19,6 +19,7 @@ description: "查找视觉风格、动效语言与布光方案，产出可直接
 | JS 动效库 | `jsfx` | 15 | 一个 JS 动效库能干什么：核心 API 速查 / 关键参数 / 引入方式 / 最小示例 |
 | UI 与设计工具库 | `uid` | 18 | 一个设计工具能干什么：核心能力 / 关键参数 / 引入方式 / 最小示例 |
 | 创作工具库 | `creative` | 9 | 一件创作工具能干什么：3D / 声音 / 色彩 / 绘画 / 设计协作 |
+| 开源动效库 | `openmotion` | 139 | 全球开源动效引擎与 Agent Skill 能干什么：赛道 / 许可 / 档位 / 引入命令 |
 
 全部条目与参考图都在仓库里，**不需要联网、不需要 API key、不需要起服务**。
 
@@ -39,6 +40,7 @@ data/短片方法库.json         12 条    爆款旁白短片的做法：脚本
 data/JS动效库.json            15 条    15 个 JS/TS 动效与图形库：核心 API 速查 / 关键参数 / 引入方式 / 最小示例（逐条授权，MIT 13 · ISC 1 · Zlib 1 · Unlicense 1 · GPL-3.0 1）
 data/UI与设计工具库.json         18 条    18 个 UI / 设计 / 创作工具上游：核心能力 / 关键参数 / 引入方式 / 最小示例（MIT 10 · Apache-2.0 4 · ISC 1 · tldraw license 1）
 data/创作工具库.json             9 条     9 个创作工具上游：视频色彩 / 动效引擎 / 三维游戏 / 声音合成 / 设计绘画（MIT 2 · BSD-3 1 · MPL-2.0 1 · GPL 系 5）
+data/开源动效库.json             139 条    139 个全球开源动效引擎与 Agent Skill：赛道 / 许可 / 档位 / 引入命令（可收源码 106 · 只收条目 30 · 不收 3）
 data/vibe件清单.json        VKit 25 件 + VK 核心 API 21 项（从上游代码实际解析）
 data/配色板.json            981 条参考图的实解码配色（键 = 文件名）
 data/atlas-image-credits.json  504 张 atlas 主图的逐条授权判读
@@ -52,6 +54,7 @@ assets/短片参考图/           12 张    短片方法库自产规格卡（分
 assets/JS动效参考图/          15 张    JS 动效库自产 API 速查卡（核心 API + 关键参数，无任何第三方画面）
 assets/UI与设计参考图/         18 张    UI 与设计工具库自产能力速查卡（核心能力 + 关键参数，无任何第三方画面）
 assets/创作工具参考图/          9 张     创作工具库自产能力速查卡（核心能力 + 关键参数，无任何第三方画面）
+assets/开源动效参考图/         139 张    开源动效库自产能力卡（赛道 / 许可判定 / 引入命令，无任何第三方画面）
 tools/检索.mjs               离线检索（推荐入口）
 tools/检索Vibe画法.mjs       Vibe 画法库离线检索（两层命中 + --kit 件清单）
 tools/vibe引擎/              上游 MIT 件库源码（vk.js / vk-kit.js）+ 许可 + 说明
@@ -86,6 +89,7 @@ node tools/检索.mjs shorts 墨线                   # 短片方法库（实测
 node tools/检索.mjs jsfx Engine.update            # JS 动效库（核心 API 也能搜）
 node tools/检索.mjs uid createScale                 # UI 与设计工具库（核心能力也能搜）
 node tools/检索.mjs creative bpy                    # 创作工具库（核心能力也能搜）
+node tools/检索.mjs openmotion 可收源码               # 开源动效库（许可档位也能搜）
 node tools/检索.mjs all --source=atlas --limit=5    # 跨库 + 按来源
 node tools/检索.mjs motions --list-cats            # 先看有哪些分类
 node tools/检索.mjs styles bloom --json            # JSON 输出，供脚本消费
@@ -114,6 +118,7 @@ curl "http://127.0.0.1:5178/api/atlas/shorts?q=墨线"        # 短片方法库�
 curl "http://127.0.0.1:5178/api/atlas/jsfx?q=Engine.update"     # JS 动效库（可搜核心 API）
 curl "http://127.0.0.1:5178/api/atlas/uid?q=createScale"          # UI 与设计工具库（可搜核心能力）
 curl "http://127.0.0.1:5178/api/atlas/creative?q=bpy"             # 创作工具库（可搜核心能力）
+curl "http://127.0.0.1:5178/api/atlas/openmotion?q=Remotion"        # 开源动效库（可搜许可与引入命令）
 ```
 
 `?cat=` 是**精确匹配**，分类名先从 `/api/atlas` 的 `libs.<库>.categories` 里取。
@@ -468,6 +473,28 @@ node tools/检索.mjs uid createScale --limit=5   # 按核心能力搜
 ```sh
 node tools/检索.mjs uid createScale --limit=5   # UI 与设计工具库
 node tools/检索.mjs creative bpy --limit=5      # 创作工具库
+node tools/检索.mjs openmotion GPL --limit=5    # 开源动效库（按许可筛）
+```
+
+### 开源动效库
+
+开源动效类条目：**`card` 是能力卡正文**（这个上游能干什么、怎么装、适合什么），
+**`license` 是实测许可**（回上游核过的，不是二手转述），
+**`licenseTier` 是许可档位**（`可收源码` / `只收条目` / `不收`），
+**`licenseNote` 是三段式判定**（站点口径 / 上游实测 / 本库判定），
+**`licenseEvidence` 是核验依据原文**，**`measured` 是关键参数**（star / 许可 / 形态 / 档位）。
+
+- 条目字段：`id`（`om-001` 起）、`name`、`category`（四个赛道）、`summary` / `oneLiner`（一句话能力）、
+  `fit` / `unfit`、`tags`、`install`（引入命令）、`credit`（上游署名）、`prompt`（使用指令）
+- **本轮没有上游源码随包**（139 条 `sourceShipped` 全为 `false`）——
+  宽松许可那 106 条的源码入库另开一轮做
+- **`api` 是空数组、`libVersion` 留空** —— 本轮只做了许可与存在性核验，没逐仓核 API，没核过的不写
+- 参考图是本库**自产能力卡**（139 张），不含任何第三方像素
+
+```sh
+node tools/检索.mjs openmotion Remotion --limit=5   # 按名称 / 许可搜
+node tools/检索.mjs openmotion 可收源码 --limit=5   # 按许可档位搜
+node tools/检索.mjs openmotion --list-cats          # 四个赛道
 ```
 
 ## 取参考图
@@ -574,6 +601,10 @@ curl -O "http://127.0.0.1:5178/atlas-img/动效预览图/动效预览_motion_pop
     VCV Rack（GPL + 非商用插件例外）、Vital（GPLv3）、Krita（GPLv3）。
     **源码不随包** —— copyleft 的源码并进 MIT 授权的仓库会有许可污染风险；只收方法条目，
     需要源码请到上游取并遵守其条款。随包的是 OpenColorIO（BSD-3）、React Spring（MIT）、Godot（MIT）、Penpot（MPL-2.0）。
+19. **开源动效库的 139 个上游**：条目收自公开网站「视频之王」的「开源动效库」分区，
+    但**许可没有照抄站点** —— 139 条全部回上游核验过（GitHub API 109 / LICENSE 正文 15 / 包清单 15）。
+    分三档：**可收源码 106**（宽松许可）、**只收条目 30**（copyleft 与非 OSI 条款）、**不收 3**（素材归属待核 / 无许可声明 / 专有 SaaS）。
+    **本轮一份上游源码都没随包分发**；参考图是本库自产的 139 张能力卡，不含任何第三方像素。
 
 > 受限主图已在构建时自动剔除；仓库维护者若要再清一次：`npm run strip:restricted`（幂等，先用 `npm run strip:restricted:dry` 看清单）。
 
