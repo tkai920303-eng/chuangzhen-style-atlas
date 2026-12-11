@@ -629,7 +629,39 @@ if (omExists) {
   check('可收源码档全部是宽松许可', O.filter((x) => x.licenseTier === '可收源码').every((x) => PERMISSIVE_LIC.test(x.license)), O.filter((x) => x.licenseTier === '可收源码').map((x) => x.license).filter((l) => !PERMISSIVE_LIC.test(l)).join(' '));
   check('copyleft 与非 OSI 条款一律不归「可收源码」', O.filter((x) => /GPL|AGPL|LGPL|Commons|Prosperity|Hippocratic|Preview|Remotion|GSAP|Notice|UNLICENSED|FSL/i.test(x.license)).every((x) => x.licenseTier !== '可收源码'));
   check('只收条目与不收档的条目都不随包分发源码', O.filter((x) => x.licenseTier !== '可收源码').every((x) => x.sourceShipped === false));
-  check('本轮没有任何上游源码随包分发', O.every((x) => x.sourceShipped === false), `${O.filter((x) => x.sourceShipped !== false).length} 条`);
+  // 源码随包：第一轮只做许可核验（139 条一律不收源码），第二轮起按分档收源码。
+  // 随包的仓必须落在库源目录里、必须带许可原文、库源里不许有二进制素材。
+  const omShipped = O.filter((x) => x.sourceShipped === true);
+  const omWithheld = O.filter((x) => x.sourceShipped !== true);
+  const omSrc = path.join(P.tools, '库源', '开源动效库');
+  check(
+    '源码随包的条目都落在库源目录',
+    omShipped.length > 0 && omShipped.every((x) => fs.existsSync(path.join(omSrc, x.sourceKey || ''))),
+    omShipped.map((x) => `${x.name}→${x.sourceKey}`).join(' ')
+  );
+  check('未随包的条目一律 sourceShipped = false', omWithheld.every((x) => x.sourceShipped !== true), `${omWithheld.length} 条`);
+  const omMissingLic = omShipped.filter((x) => {
+    const dir = path.join(omSrc, x.sourceKey || '');
+    const hasLicense = fs.existsSync(path.join(dir, 'LICENSE')) || fs.existsSync(path.join(dir, 'LICENSE.md')) || fs.existsSync(path.join(dir, 'LICENSE.txt'));
+    const hasNote = fs.existsSync(path.join(dir, '许可说明.md'));
+    return !hasLicense && !hasNote;
+  });
+  check('每个随包仓都有许可原文或《许可说明.md》', omMissingLic.length === 0, omMissingLic.map((x) => x.name).join(' '));
+  let omBin = 0;
+  const omBinSample = [];
+  (function walkOmBin(d) {
+    if (!fs.existsSync(d)) return;
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { walkOmBin(p); continue; }
+      if (!/\.(md|txt|js|mjs|cjs|jsx|json|py|pyi|sh|swift|html|css|yml|yaml|toml)$/i.test(e.name)
+          && !/^(licen[sc]e|copying|notice|third_party|acknowledgements)$/i.test(e.name)) {
+        omBin++;
+        if (omBinSample.length < 3) omBinSample.push(path.relative(omSrc, p));
+      }
+    }
+  })(omSrc);
+  check('开源动效库库源内无二进制素材（只收文本代码与文档）', omBin === 0, omBin ? `${omBin} 个：${omBinSample.join(' ')}` : '');
   check('没有编造 API 清单（本轮未逐仓核验 API）', O.every((x) => Array.isArray(x.api) && x.api.length === 0));
   check('每条都有引入命令或明确的空值', O.every((x) => (x.licenseTier === '不收' ? !x.install : typeof x.install === 'string')), O.filter((x) => !(x.licenseTier === '不收' ? !x.install : typeof x.install === 'string')).map((x) => x.id).join(' '));
   check('每条都标了来源站点（视频之王）', O.every((x) => (x.source || '').includes('视频之王')), O.find((x) => !(x.source || '').includes('视频之王'))?.name || '');

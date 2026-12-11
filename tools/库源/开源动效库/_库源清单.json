@@ -1,0 +1,228 @@
+{
+ "generatedAt": "2026-12-11T14:50:16.923Z",
+ "policy": "只收上游原创的代码与文档（文本类、单文件 ≤ 512 KB）；第三方组件与素材、上游声明为演示素材的文件、含开发者本机路径的文件一律不收",
+ "repos": [
+  {
+   "repo": "andyhuo520/vibe-knowledge",
+   "branch": "main",
+   "commit": "c3a13a85f7cc560e5d396f063baecea4b2748e1e",
+   "license": "MIT",
+   "shipped": true,
+   "reason": "上游提供许可全文（LICENSE），代码与文档随包分发",
+   "note": "上游 NOTICE.md 自述「MIT 只覆盖代码和文档」；样片 / 封面 / 动图 / 默认 BGM / 默认配音音色 / 字体 / 图标集 / 第三方插画 / vendored 第三方库按其声明留在上游，本库不收",
+   "files": 245,
+   "bytes": 1752061,
+   "addedByRepo": [
+    "许可说明.md"
+   ]
+  }
+ ],
+ "droppedByReason": {
+  "第三方组件或素材": 134,
+  "内容含开发者本机路径（/andyhu/i）": 5,
+  "非文本类（素材或二进制）": 2,
+  "上游声明为演示素材（作者作品）": 44
+ },
+ "droppedSample": [
+  {
+   "path": "skills/ai-teardown/engine/assets/fonts/LXGWWenKai-Regular.ttf",
+   "size": 25575676,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/ai-teardown/engine/assets/fonts/LXGWWenKai-Medium.ttf",
+   "size": 25379848,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/ai-teardown/engine/assets/fonts/NotoSansSC-VF.ttf",
+   "size": 17772300,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/ai-teardown/engine/assets/iconsets/tabler.json",
+   "size": 2141660,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "docs/style-flash.gif",
+   "size": 1846713,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/ai-teardown/engine/assets/iconsets/icon-park.json",
+   "size": 1529588,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/vibe-knowledge/assets/music/vibe-bgm.m4a",
+   "size": 1100991,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/ai-teardown/engine/assets/iconsets/icon-park-twotone.json",
+   "size": 1020970,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/ai-teardown/engine/assets/iconsets/icon-park-outline.json",
+   "size": 1015726,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/ai-teardown/engine/assets/iconsets/icon-park-solid.json",
+   "size": 974650,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/ai-teardown/engine/assets/iconsets/iconoir.json",
+   "size": 669804,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "docs/style-wall.jpg",
+   "size": 647057,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/collage/still.jpg",
+   "size": 608161,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/ai-teardown/engine/assets/vendor/x6.min.js",
+   "size": 583500,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/ai-teardown/engine/assets/iconsets/lucide.json",
+   "size": 583284,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/scroll/still.jpg",
+   "size": 549804,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "docs/audio/mix-demo-voice-plus-bgm.m4a",
+   "size": 496380,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/dunhuang/still.jpg",
+   "size": 430946,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/copper/still.jpg",
+   "size": 419209,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/qinghua/still.jpg",
+   "size": 399344,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/ai-teardown/engine/cine/vendor/three.core.min.js",
+   "size": 381130,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/riso/still.jpg",
+   "size": 372748,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/constructivist/still.jpg",
+   "size": 364274,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/woodcut/still.jpg",
+   "size": 352777,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/ai-teardown/engine/cine/vendor/three.module.min.js",
+   "size": 338914,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "docs/audio/default-voice-demo.m4a",
+   "size": 338746,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/desktop/still.jpg",
+   "size": 307920,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/vibe-knowledge/assets/voice/default-voice-ref.wav",
+   "size": 268544,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/ai-teardown/engine/assets/vendor/lottie_canvas.min.js",
+   "size": 265948,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/vapor/still.jpg",
+   "size": 246458,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/ransom/still.jpg",
+   "size": 246241,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/variety/still.jpg",
+   "size": 227764,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/tvnews/still.jpg",
+   "size": 203624,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/lighttable/still.jpg",
+   "size": 187881,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/blueprint/still.jpg",
+   "size": 172072,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "skills/ai-teardown/engine/assets/fonts/GeistMono-VF.ttf",
+   "size": 171948,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/ai-teardown/engine/assets/fonts/Geist-VF.ttf",
+   "size": 169056,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "docs/posters/ep03-money-laundering.jpg",
+   "size": 165852,
+   "reason": "第三方组件或素材"
+  },
+  {
+   "path": "skills/vibe-knowledge/styles/neon/still.jpg",
+   "size": 156671,
+   "reason": "上游声明为演示素材（作者作品）"
+  },
+  {
+   "path": "docs/posters/ep01-tiers-compare.jpg",
+   "size": 150915,
+   "reason": "第三方组件或素材"
+  }
+ ]
+}

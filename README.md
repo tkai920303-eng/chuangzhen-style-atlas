@@ -23,7 +23,7 @@
 > 「JS 动效库」的 15 个上游**逐条**授权不同：MIT 13 个、ISC 1 个、Zlib 1 个、Unlicense 1 个（无独立 LICENSE 文件，另附《许可说明.md》）；**Typed.js 是 GPL-3.0，源码不随包分发**（见 NOTICE）。
 > 「UI 与设计工具库」的 18 个上游同样逐条授权不同：MIT / Apache-2.0 / ISC 混合，**tldraw 不是开源许可，源码不随包分发**（见 NOTICE）。
 > 「创作工具库」的 9 个上游里**有 5 个是 GPL 系**（Blender / Audacity / VCV Rack / Vital / Krita）——copyleft 的源码并进 MIT 授权的仓库会有许可污染风险，**只收方法条目，源码不随包**（见 NOTICE）。
-> 「开源动效库」的 139 个上游**逐条回源核验过许可**，并分好三档：**可收源码 106 / 只收条目 30 / 不收 3**。本轮**只收条目，一份上游源码都没随包**——宽松许可那 106 条的源码入库另开一轮（见 NOTICE）。
+> 「开源动效库」的 139 个上游**逐条回源核验过许可**，并分好三档：**可收源码 106 / 只收条目 30 / 不收 3**。其中 **1 个仓的源码已随包分发**（`andyhuo520/vibe-knowledge`，MIT）——收的是它自己声明属于 MIT 的**代码与文档**，字体、图标集、插画、样片与默认音频按其 NOTICE 留在上游（见 NOTICE）。
 
 零第三方依赖的本地素材库：克隆下来 `npm start` 就能用 —— 不要数据库，不要构建，不要联网，也不要账号。
 
@@ -275,7 +275,7 @@ GPL 的源码并进 MIT 授权的公开仓库会有许可污染风险，所以**
 | 只收条目 | 30 | copyleft（AGPL / GPL / LGPL 共 15）或非 OSI 条款（Commons Clause / Remotion Custom / Prosperity / Hippocratic / Preview / FSL / GSAP Standard / Required Notice / UNLICENSED / 待核） |
 | 不收 | 3 | 素材归属待核、无任何许可声明、专有 SaaS 无源码仓库 |
 
-**本轮一份上游源码都没随包分发** —— 宽松许可那 106 条的源码入库另开一轮做，理由是本库一贯的标准是「API 名称要回上游源码核过」，不能只凭一张清单就宣称「可收源码」。同理，**每条的 `api` 是空数组、`libVersion` 留空** —— 没核过就不写。
+**源码随包分发的有 1 个仓** —— [andyhuo520/vibe-knowledge](https://github.com/andyhuo520/vibe-knowledge)（MIT，1,150 star）。它上游自己的 `NOTICE.md` 就写明「MIT 只覆盖本仓库的代码和文档」，本库的收编边界照着这句话划：收它原创的**代码与文档**（245 个文件 / 1.71 MB，含 `LICENSE`、`NOTICE.md`、`THIRD_PARTY.md`、`ACKNOWLEDGEMENTS.md` 与《许可说明.md》），**不收**字体（65.87 MB）、图标集、第三方插画、vendored 第三方库、样片与默认音频（见 NOTICE）。其余 138 条仍只收条目 —— 没核过的 `api` 是空数组、`libVersion` 留空，不写没核过的东西。
 
 **「不收」档的 3 条只留事实字段** —— 判为不收的条目不带站点描述、安装命令、提示词与能力卡正文进包，也不生成能力卡；索引里只保留编号、名称、仓库地址、不收原因与许可核验出处（标 `contentRedacted: true`）。
 
@@ -505,7 +505,8 @@ GET /atlas-img/<目录>/<文件>       取参考图
 │   │   ├── Claude动画短片/   Claude 动画短片的 MIT 代码：SKILL.md + templates 工程模板（15 个 TSX + 8 个 PY + 5 个脚本）+ 上游 MIT 许可
 │   │   ├── JS动效库/         15 个 JS/TS 动效与图形库的源码（按「只收文本代码与文档」收）+ 许可原文 + API 核验表
 │   │   ├── UI与设计工具库/     17 个 UI / 设计 / 创作工具上游的源码 + 许可原文（tldraw 非开源许可，不入包）
-│   │   └── 创作工具库/          4 个创作工具上游的源码 + 许可原文（Blender / Audacity / VCV Rack / Vital / Krita 为 GPL 系，不入包）
+│   │   ├── 创作工具库/          4 个创作工具上游的源码 + 许可原文（Blender / Audacity / VCV Rack / Vital / Krita 为 GPL 系，不入包）
+│   │   └── 开源动效库/          vibe-knowledge 的代码与文档（245 个文件）+ 上游 LICENSE / NOTICE / THIRD_PARTY + 《许可说明.md》（其余 138 条只收条目）
 │   ├── vibe引擎/             上游 MIT 件库源码（vk.js / vk-kit.js）+ 许可 + 说明
 │   ├── sakuga-vfx/           Sakuga VFX 孔版改编核心（core.js / kbfx.mjs）+ 上游 MIT 许可
 │   └── 预览渲染/             Canvas 渲染器（动效预览 / 布光示意图 / 规格卡）
@@ -631,6 +632,9 @@ npm run render:verify    # 用 ImageDecoder 逐个校验动图帧数
   Zlib 1（postprocessing）、Unlicense 1（ogl，无独立 LICENSE 文件，另附《许可说明.md》）。
   **Typed.js 是 GPL-3.0**（copyleft），源码**不随包分发**，只收方法条目；需要代码请到上游取并自行遵守该许可。
   其余 14 个仓的源码随包放在 `tools/库源/JS动效库/`（只收文本代码与文档，演示资源与二进制素材不收）。
+- **开源动效库 · vibe-knowledge**：上游 [andyhuo520/vibe-knowledge](https://github.com/andyhuo520/vibe-knowledge) 为 **MIT**（Copyright (c) 2026 Berryxia (andyhuo520)）。
+  源码随包放在 `tools/库源/开源动效库/vibe-knowledge/`（245 个文件 / 1.71 MB），含上游 `LICENSE`、`NOTICE.md`、`THIRD_PARTY.md`、`ACKNOWLEDGEMENTS.md` 原文与本库的《许可说明.md》。
+  收编边界照上游自己 `NOTICE.md` 的划分：**只收 MIT 覆盖的代码与文档**；字体（65.87 MB）、图标集、第三方插画、vendored 第三方库、44 张画风样片与默认 BGM / 配音音色**不随包分发**。
 - **UI 与设计工具库**：18 个上游逐条授权 —— MIT 10（UI UX Pro Max / Hallmark / Astryx / shadcn-ui / tailwindcss / magicui / excalidraw / rough / WebGL-Fluid / rembg）、Apache-2.0 4（impeccable / design.md / playwright-mcp / leonardo）、ISC 1（lucide），另有 Anthropic 官方的 `frontend-design` 与 `theme-factory` 两个技能（各带 Apache-2.0 的 `LICENSE.txt`）。**tldraw 不是开源许可**（tldraw license：不得作为独立产品分发、生产环境需 License Key），源码**不随包分发**。其余 17 个仓的源码随包放在 `tools/库源/UI与设计工具库/`（76 MB / 12,177 个文件，只收文本代码与文档）。
 - **卡通三维故事短片技能指针**：上游 [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) 为 **MIT**（Copyright 2026 Mr omi）。
   本仓库只收录中文说明（见 [`docs/claude-animated-shorts.md`](docs/claude-animated-shorts.md)），参考帧仅供风格学习，不随包分发。

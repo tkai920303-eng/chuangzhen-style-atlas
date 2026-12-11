@@ -70,6 +70,7 @@ tools/库源/Claude动画短片/        Claude 动画短片的 MIT 代码：SKIL
 tools/库源/JS动效库/            15 个 JS/TS 动效与图形库的源码（14 个随包，Typed.js 为 GPL-3.0 不随包）+ 许可原文 + API 核验表
 tools/库源/UI与设计工具库/        17 个 UI / 设计 / 创作工具上游的源码（tldraw 非开源许可不随包）+ 各仓许可原文
 tools/库源/创作工具库/            4 个创作工具上游的源码（Blender / Audacity / VCV Rack / Vital / Krita 为 GPL 系不随包）+ 各仓许可原文
+tools/库源/开源动效库/            vibe-knowledge 的代码与文档（245 个文件）+ 上游 LICENSE / NOTICE / THIRD_PARTY / ACKNOWLEDGEMENTS + 《许可说明.md》
 我的作品/                    （可选）用户自己扫描的作品索引，在 .gitignore 里，不入库
 ```
 
@@ -486,8 +487,9 @@ node tools/检索.mjs openmotion GPL --limit=5    # 开源动效库（按许可�
 
 - 条目字段：`id`（`om-001` 起）、`name`、`category`（四个赛道）、`summary` / `oneLiner`（一句话能力）、
   `fit` / `unfit`、`tags`、`install`（引入命令）、`credit`（上游署名）、`prompt`（使用指令）
-- **本轮没有上游源码随包**（139 条 `sourceShipped` 全为 `false`）——
-  宽松许可那 106 条的源码入库另开一轮做
+- **1 个上游仓的源码随包**（`andyhuo520/vibe-knowledge`，MIT）：`sourceShipped: true` + `sourceKey: vibe-knowledge`，
+  源码在 `tools/库源/开源动效库/vibe-knowledge/`，许可原文与《许可说明.md》一并保留；
+  其余 138 条 `sourceShipped` 仍为 `false`——宽松许可那批的源码入库另开一轮做
 - **`api` 是空数组、`libVersion` 留空** —— 本轮只做了许可与存在性核验，没逐仓核 API，没核过的不写
 - 参考图是本库**自产能力卡**（136 张），不含任何第三方像素
 - **「不收」档的 3 条例外**：只留事实字段（`id` / `name` / `sourceUrl` / `repo` / `licenseReason` /
@@ -607,7 +609,9 @@ curl -O "http://127.0.0.1:5178/atlas-img/动效预览图/动效预览_motion_pop
 19. **开源动效库的 139 个上游**：条目收自公开网站「视频之王」的「开源动效库」分区，
     但**许可没有照抄站点** —— 139 条全部回上游核验过（GitHub API 109 / LICENSE 正文 14 / 包清单 11 / 未能判定 5）。
     分三档：**可收源码 106**（宽松许可）、**只收条目 30**（copyleft 与非 OSI 条款）、**不收 3**（素材归属待核 / 无许可声明 / 专有 SaaS）。
-    **本轮一份上游源码都没随包分发**；参考图是本库自产的 136 张能力卡，不含任何第三方像素；
+    **1 个上游仓的源码已随包**（`andyhuo520/vibe-knowledge`，MIT，1,150 star）——收它自己声明属于 MIT 的**代码与文档**
+    （245 个文件在 `tools/库源/开源动效库/vibe-knowledge/`），**字体、图标集、第三方插画、样片与默认音频按其 NOTICE 不随包**；
+    参考图是本库自产的 136 张能力卡，不含任何第三方像素；
     **判为「不收」的 3 条只留事实字段**，不落站点描述、安装命令与能力卡。
 
 > 受限主图已在构建时自动剔除；仓库维护者若要再清一次：`npm run strip:restricted`（幂等，先用 `npm run strip:restricted:dry` 看清单）。
