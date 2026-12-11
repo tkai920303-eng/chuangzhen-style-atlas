@@ -54,7 +54,7 @@ assets/短片参考图/           12 张    短片方法库自产规格卡（分
 assets/JS动效参考图/          15 张    JS 动效库自产 API 速查卡（核心 API + 关键参数，无任何第三方画面）
 assets/UI与设计参考图/         18 张    UI 与设计工具库自产能力速查卡（核心能力 + 关键参数，无任何第三方画面）
 assets/创作工具参考图/          9 张     创作工具库自产能力速查卡（核心能力 + 关键参数，无任何第三方画面）
-assets/开源动效参考图/         139 张    开源动效库自产能力卡（赛道 / 许可判定 / 引入命令，无任何第三方画面）
+assets/开源动效参考图/         136 张    开源动效库自产能力卡（赛道 / 许可判定 / 引入命令，无任何第三方画面）
 tools/检索.mjs               离线检索（推荐入口）
 tools/检索Vibe画法.mjs       Vibe 画法库离线检索（两层命中 + --kit 件清单）
 tools/vibe引擎/              上游 MIT 件库源码（vk.js / vk-kit.js）+ 许可 + 说明
@@ -489,7 +489,10 @@ node tools/检索.mjs openmotion GPL --limit=5    # 开源动效库（按许可�
 - **本轮没有上游源码随包**（139 条 `sourceShipped` 全为 `false`）——
   宽松许可那 106 条的源码入库另开一轮做
 - **`api` 是空数组、`libVersion` 留空** —— 本轮只做了许可与存在性核验，没逐仓核 API，没核过的不写
-- 参考图是本库**自产能力卡**（139 张），不含任何第三方像素
+- 参考图是本库**自产能力卡**（136 张），不含任何第三方像素
+- **「不收」档的 3 条例外**：只留事实字段（`id` / `name` / `sourceUrl` / `repo` / `licenseReason` /
+  `licenseEvidence` 等），**没有** `summary` / `oneLiner` / `fit` / `unfit` / `install` / `prompt` / `card`，
+  `refs` 为空、不生成能力卡，条目上带 `contentRedacted: true` 标记
 
 ```sh
 node tools/检索.mjs openmotion Remotion --limit=5   # 按名称 / 许可搜
@@ -602,9 +605,10 @@ curl -O "http://127.0.0.1:5178/atlas-img/动效预览图/动效预览_motion_pop
     **源码不随包** —— copyleft 的源码并进 MIT 授权的仓库会有许可污染风险；只收方法条目，
     需要源码请到上游取并遵守其条款。随包的是 OpenColorIO（BSD-3）、React Spring（MIT）、Godot（MIT）、Penpot（MPL-2.0）。
 19. **开源动效库的 139 个上游**：条目收自公开网站「视频之王」的「开源动效库」分区，
-    但**许可没有照抄站点** —— 139 条全部回上游核验过（GitHub API 109 / LICENSE 正文 15 / 包清单 15）。
+    但**许可没有照抄站点** —— 139 条全部回上游核验过（GitHub API 109 / LICENSE 正文 14 / 包清单 11 / 未能判定 5）。
     分三档：**可收源码 106**（宽松许可）、**只收条目 30**（copyleft 与非 OSI 条款）、**不收 3**（素材归属待核 / 无许可声明 / 专有 SaaS）。
-    **本轮一份上游源码都没随包分发**；参考图是本库自产的 139 张能力卡，不含任何第三方像素。
+    **本轮一份上游源码都没随包分发**；参考图是本库自产的 136 张能力卡，不含任何第三方像素；
+    **判为「不收」的 3 条只留事实字段**，不落站点描述、安装命令与能力卡。
 
 > 受限主图已在构建时自动剔除；仓库维护者若要再清一次：`npm run strip:restricted`（幂等，先用 `npm run strip:restricted:dry` 看清单）。
 

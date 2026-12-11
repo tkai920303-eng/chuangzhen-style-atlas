@@ -34,7 +34,11 @@ if (!fs.existsSync(JSON_PATH)) {
 const doc = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8').replace(/^\uFEFF/, ''));
 const items = doc.items || [];
 
-const specs = items.map((x) => ({
+// 「不收」档不生成能力卡：卡面正文要写站点描述与安装命令，
+// 与「不收就不收」的判定冲突（收了文案还判不收，等于抄了人家的文字）。
+const cardable = items.filter((x) => x.licenseTier !== '不收');
+
+const specs = cardable.map((x) => ({
   id: x.id,
   name: x.name,
   nameEn: x.nameEn,
@@ -258,8 +262,28 @@ for (const r of results) {
 await browser.close();
 console.log(`生成 ${results.length} 张能力卡，合计 ${(bytes / 1024).toFixed(0)} KB → ${OUT_DIR}`);
 
+// 清掉上一轮遗留、本轮不再渲染的能力卡（例如判为「不收」后撤下的那几张），
+// 免得旧 PNG 还留在目录里被导出脚本带进包。
+const keep = new Set(results.map((r) => r.file));
+let stale = 0;
+for (const f of fs.readdirSync(OUT_DIR)) {
+  if (!f.startsWith('能力卡_') || !f.endsWith('.png')) continue;
+  if (keep.has(f)) continue;
+  fs.unlinkSync(path.join(OUT_DIR, f));
+  stale++;
+}
+if (stale) console.log(`清掉 ${stale} 张上一轮遗留、本轮不再渲染的能力卡`);
+
 // 把 refs 写回索引（能力卡是本库唯一随包分发的参考图）
 for (const it of doc.items) {
+  if (it.licenseTier === '不收') {
+    // 不收档没有能力卡，也不带图像授权字段
+    it.refs = [];
+    it.preview = null;
+    delete it.imageLicense;
+    delete it.imageRedistributable;
+    continue;
+  }
   const sp = specs.find((s) => s.id === it.id);
   if (!sp) continue;
   it.refs = [`${IMG_OPENMOTION}/${sp.file}`];

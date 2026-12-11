@@ -584,8 +584,40 @@ if (omExists) {
   check('每条都有上游仓库、许可、档位与署名', O.every((x) => x.sourceUrl && x.license && x.licenseTier && x.credit));
   check('每条都标了许可判定依据（站点口径 + 上游实测）', O.every((x) => x.licenseNote && x.licenseNote.includes('站点口径：') && x.licenseNote.includes('上游实测：')));
   check('每条都有核验依据出处', O.every((x) => x.licenseEvidence && x.licenseEvidence.length > 4));
-  check('每条都挂着自产能力卡', O.every((x) => (x.refs || []).length === 1));
-  check('能力卡 139 张（自产）', (dirs['开源动效参考图'] || 0) === 139, `${dirs['开源动效参考图'] || 0} 张`);
+  // 「不收」档：只留事实字段，不落任何站点文案、安装命令与能力卡
+  const omNone = O.filter((x) => x.licenseTier === '不收');
+  const omCarded = O.filter((x) => x.licenseTier !== '不收');
+  check('「不收」档 3 条', omNone.length === 3, `${omNone.length} 条`);
+  check(
+    '「不收」档不落站点描述文案（无 summary / oneLiner）',
+    omNone.every((x) => !x.summary && !x.oneLiner),
+    omNone.filter((x) => x.summary || x.oneLiner).map((x) => x.id).join(' ')
+  );
+  check(
+    '「不收」档不落安装命令（无 install）',
+    omNone.every((x) => !x.install),
+    omNone.filter((x) => x.install).map((x) => x.id).join(' ')
+  );
+  check(
+    '「不收」档不落提示词与能力卡正文（无 prompt / card）',
+    omNone.every((x) => !x.prompt && !x.card),
+    omNone.filter((x) => x.prompt || x.card).map((x) => x.id).join(' ')
+  );
+  check(
+    '「不收」档不挂能力卡（refs 为空）',
+    omNone.every((x) => (x.refs || []).length === 0),
+    omNone.filter((x) => (x.refs || []).length).map((x) => x.id).join(' ')
+  );
+  check(
+    '「不收」档仍留事实字段（编号 / 名称 / 仓库地址 / 不收原因）',
+    omNone.every((x) => x.id && x.name && x.sourceUrl && x.repo && x.licenseTier === '不收' && x.licenseReason),
+    omNone.filter((x) => !(x.id && x.name && x.sourceUrl && x.repo && x.licenseReason)).map((x) => x.id).join(' ')
+  );
+  const noneIds = omNone.map((x) => x.id);
+  const noneCardImgs = [...imgSet].filter((f) => noneIds.some((id) => f.includes(id)));
+  check('发布包里没有「不收」档的能力卡', noneCardImgs.length === 0, noneCardImgs.slice(0, 3).join(' '));
+  check('可收与只收档都挂着自产能力卡', omCarded.every((x) => (x.refs || []).length === 1), omCarded.filter((x) => (x.refs || []).length !== 1).map((x) => x.id).join(' '));
+  check(`能力卡 ${omCarded.length} 张（自产，不收档不出卡）`, (dirs['开源动效参考图'] || 0) === omCarded.length, `${dirs['开源动效参考图'] || 0} 张`);
   const oRefs = O.flatMap((x) => x.refs || []);
   check('能力卡引用全部存在', oRefs.every((f) => imgSet.has(f)), oRefs.filter((f) => !imgSet.has(f)).slice(0, 3).join(' '));
   check('能力卡路径都在「开源动效参考图」目录下', oRefs.every((f) => f.startsWith('开源动效参考图/')), oRefs.find((f) => !f.startsWith('开源动效参考图/')) || '');
@@ -599,9 +631,9 @@ if (omExists) {
   check('只收条目与不收档的条目都不随包分发源码', O.filter((x) => x.licenseTier !== '可收源码').every((x) => x.sourceShipped === false));
   check('本轮没有任何上游源码随包分发', O.every((x) => x.sourceShipped === false), `${O.filter((x) => x.sourceShipped !== false).length} 条`);
   check('没有编造 API 清单（本轮未逐仓核验 API）', O.every((x) => Array.isArray(x.api) && x.api.length === 0));
-  check('每条都有引入命令或明确的空值', O.every((x) => x.install === '' || typeof x.install === 'string'));
+  check('每条都有引入命令或明确的空值', O.every((x) => (x.licenseTier === '不收' ? !x.install : typeof x.install === 'string')), O.filter((x) => !(x.licenseTier === '不收' ? !x.install : typeof x.install === 'string')).map((x) => x.id).join(' '));
   check('每条都标了来源站点（视频之王）', O.every((x) => (x.source || '').includes('视频之王')), O.find((x) => !(x.source || '').includes('视频之王'))?.name || '');
-  check('能力卡为自产且可再分发', O.every((x) => x.imageRedistributable === true && /自产/.test(x.imageLicense || '')));
+  check('能力卡为自产且可再分发', omCarded.every((x) => x.imageRedistributable === true && /自产/.test(x.imageLicense || '')), omCarded.filter((x) => !(x.imageRedistributable === true && /自产/.test(x.imageLicense || ''))).map((x) => x.id).join(' '));
 }
 
 console.log('\n=== 13. file:// 离线打开的相对路径 ===');
